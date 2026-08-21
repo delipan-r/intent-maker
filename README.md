@@ -6,10 +6,12 @@
 ![Repository](https://img.shields.io/badge/repository-private-17212B)
 
 IntentMaker, the **Intelligent Test Intent Resolution Framework (ITIRF)**,
-turns natural-language test requirements into governed structured-intent JSON.
-It identifies the business domain and journey, resolves approved process steps,
-reports confidence and ambiguity, and routes uncertain interpretations to human
-review instead of silently guessing.
+converts both short natural-language test intents and fully written manual test
+cases into governed structured-intent JSON. It identifies the business domain
+and journey, preserves supplied procedural steps or expands approved templates,
+captures entities, preconditions, and expected results, reports confidence and
+ambiguity, and routes uncertain interpretations to human review instead of
+silently guessing.
 
 AI proposes meaning. Private domain packs, deterministic rules, policy checks,
 and subject-matter experts decide whether that meaning is trustworthy enough
