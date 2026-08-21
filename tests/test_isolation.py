@@ -60,7 +60,7 @@ class ClientIsolationTests(unittest.TestCase):
                     os.symlink(outside_directory, link, target_is_directory=True)
                 except OSError as error:
                     self.skipTest(f"directory symlinks unavailable: {error}")
-                with self.assertRaisesRegex(ValueError, "escapes"):
+                with self.assertRaisesRegex(ValueError, "symlink|escapes"):
                     ClientStorageFactory(
                         root_directory,
                         DeploymentBinding("client-a", "client-a", "a" * 64),
