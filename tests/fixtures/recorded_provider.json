@@ -1,0 +1,30 @@
+{
+  "provider": {
+    "name": "recorded-fixture",
+    "version": "1.0.0"
+  },
+  "fixtures": [
+    {
+      "input": "Submit an insurance claim",
+      "intent": {
+        "intent_mode": "HIGH_LEVEL_JOURNEY",
+        "business_action": "submit",
+        "business_object": "claim",
+        "confidence": 0.95,
+        "entities": [
+          {"name": "claim_id", "value": "CLM-1", "confidence": 0.9}
+        ]
+      }
+    },
+    {
+      "input": "Open the claim and enter details",
+      "intent": {
+        "intent_mode": "DETAILED_PROCEDURAL",
+        "business_action": null,
+        "business_object": null,
+        "confidence": 0.92,
+        "steps": ["Open the claim", "Enter claim details"]
+      }
+    }
+  ]
+}

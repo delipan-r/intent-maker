@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "description": "Cross-domain routing corpus with normalization perturbations",
+  "positive_variants": [
+    "{text}",
+    "{lower}",
+    "{upper}",
+    "{text}.",
+    "Please {text}",
+    "{text} now",
+    "  {text}  "
+  ],
+  "negative_cases": [
+    "Submit an unknown request",
+    "Process a generic record",
+    "Review the item",
+    "Update an unspecified object",
+    "Create something",
+    "Book an unknown resource",
+    "Handle this request now",
+    "Complete the operation"
+  ]
+}
