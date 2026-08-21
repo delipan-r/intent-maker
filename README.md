@@ -131,13 +131,34 @@ $env:ITIRF_DATA_ROOT = "$PWD\.itirf"
 $env:ITIRF_ENVIRONMENT = "development"
 $env:ITIRF_AUTH_MODE = "development"
 $env:ITIRF_DEV_SUBJECT = "developer"
-$env:ITIRF_DEV_BEARER_TOKEN = "replace-with-a-random-token-of-32-characters"
+$env:ITIRF_DEV_BEARER_TOKEN = "IntentMaker-local-login-token-32-chars"
 .\.venv\Scripts\streamlit.exe run streamlit_app.py
 ```
 
-Development mode requires the configured token; there is no unauthenticated
-fallback. Production mode requires OIDC bearer-token validation and does not
-expose the development strategy selector.
+### Log In to the UI
+
+For local development:
+
+1. Set `ITIRF_DEV_BEARER_TOKEN` before starting Streamlit. The value must be at
+    least 32 characters. The example above uses
+    `IntentMaker-local-login-token-32-chars`; choose a different private value
+    for regular use.
+2. Open the URL printed by Streamlit, normally <http://localhost:8501>.
+3. In **Development sign in**, enter the exact value assigned to
+    `ITIRF_DEV_BEARER_TOKEN`.
+4. Select **Sign in**. The comparison is exact, including capitalization.
+
+The token exists only in the environment of the process that starts Streamlit.
+Do not commit a real token to this repository or reuse the example token in a
+shared environment. If the token is lost, stop the UI, set a new value, and
+restart it. A local authentication proxy may alternatively send the same value
+in an `Authorization: Bearer <token>` header.
+
+There is no unauthenticated fallback. In production, users sign in through the
+deployment's OIDC identity provider; the proxy supplies the bearer token and
+the application validates its client identity, subject, and roles. Production
+does not use `ITIRF_DEV_BEARER_TOKEN` or expose the development strategy
+selector.
 
 ## Provider Options
 
