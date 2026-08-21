@@ -6,6 +6,7 @@ from itirf.contracts import (
     ExtractedIntent,
     IntentMode,
 )
+from itirf.kernel.ranking import rank_domains
 from itirf.pipeline import IntentPipeline
 from itirf.providers import MockInsuranceProvider
 from tests.support import TEST_INSURANCE_PACK
@@ -96,6 +97,22 @@ class IntentPipelineTests(unittest.TestCase):
         self.assertEqual(result.conversion_status, ConversionStatus.PASSED)
         assert result.confidence is not None
         self.assertEqual(result.confidence.domain, 0.9)
+
+    def test_domain_confidence_uses_two_strongest_matches(self) -> None:
+        extracted = ExtractedIntent(
+            "insurance premium coverage",
+            IntentMode.DETAILED_PROCEDURAL,
+            None,
+            None,
+        )
+
+        candidates = rank_domains(extracted, (TEST_INSURANCE_PACK,))
+
+        self.assertEqual(candidates[0].confidence, 0.7)
+        self.assertEqual(
+            candidates[0].evidence,
+            ("coverage", "insurance", "premium"),
+        )
 
     def test_routes_missing_business_object_to_review(self) -> None:
         result = self.pipeline.run("Verify submission is successful")

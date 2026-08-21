@@ -58,9 +58,12 @@ def rank_domains(
         matched_terms.sort()
         if not matched_terms:
             continue
-        score = sum(weighted_terms[term] for term in matched_terms)
+        matched_weights = sorted(
+            (weighted_terms[term] for term in matched_terms), reverse=True
+        )
+        score = sum(matched_weights[:2])
         maximum = sum(sorted(weighted_terms.values(), reverse=True)[:2])
-        confidence = min(1.0, score / maximum)
+        confidence = score / maximum
         lexical_candidate = ResolutionCandidate(
             domain_pack.identifier,
             confidence,
