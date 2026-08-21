@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="IntentMaker tools/render_guides.py">
+  <title>Developer Guide</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #17212b;
+  --muted: #566573;
+  --teal: #087f70;
+  --teal-soft: #e4f5f1;
+  --blue: #1769aa;
+  --blue-soft: #e8f2fb;
+  --coral: #c44f4f;
+  --coral-soft: #fff0ed;
+  --gold: #a96d08;
+  --gold-soft: #fff6d9;
+  --line: #cbd6dd;
+  --code: #fff5d6;
+  --page: #ffffff;
+  --canvas: #eaf1f5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+::selection { color: #ffffff; background: var(--blue); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+main {
+  position: relative;
+  overflow: hidden;
+  width: min(100% - 32px, 1040px);
+  margin: 32px auto;
+  padding: clamp(28px, 5vw, 72px);
+  background: var(--page);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px rgb(23 33 43 / 8%);
+}
+main::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  content: "";
+  background: linear-gradient(90deg, var(--teal) 0 28%, var(--blue) 28% 55%, var(--coral) 55% 78%, var(--gold) 78% 100%);
+}
+h1, h2, h3 {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.2;
+  letter-spacing: 0;
+  scroll-margin-top: 20px;
+}
+h1 { margin-top: 0; color: #123c3a; font-size: 2.35rem; border-bottom: 4px solid var(--teal); padding-bottom: 16px; }
+h2 { margin-top: 2.3em; color: var(--blue); font-size: 1.65rem; border-bottom: 2px solid currentColor; padding-bottom: 8px; }
+h2:nth-of-type(4n + 2) { color: var(--teal); }
+h2:nth-of-type(4n + 3) { color: var(--coral); }
+h2:nth-of-type(4n) { color: var(--gold); }
+h3 { margin-top: 1.8em; color: #a33e3e; font-size: 1.25rem; }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--coral); }
+code, pre { font-family: Consolas, "Courier New", monospace; }
+code { padding: 0.12em 0.3em; color: #714b00; background: var(--code); border-radius: 3px; font-size: 0.9em; }
+pre { overflow-x: auto; padding: 18px; background: #172b35; color: #eef7f6; border-left: 5px solid var(--coral); }
+pre code { padding: 0; color: inherit; background: transparent; }
+table { width: 100%; margin: 1.5em 0; border-collapse: collapse; font-size: 0.94em; }
+th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: #ffffff; background: #24566f; font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+tbody tr:nth-child(odd) { background: #f2faf8; }
+tbody tr:nth-child(even) { background: #fffaf0; }
+tbody td:first-child { border-left: 3px solid var(--teal); font-weight: 600; }
+blockquote { margin-left: 0; padding: 8px 20px; border-left: 4px solid var(--blue); background: var(--blue-soft); }
+li { margin: 0.3em 0; }
+.toc { margin: 28px 0 40px; padding: 18px 24px; border: 1px solid #bed5e8; border-left: 5px solid var(--blue); background: var(--blue-soft); }
+.toc ul { columns: 2; padding-left: 20px; }
+.toc li { break-inside: avoid; }
+.toc a { color: var(--ink); }
+.callout {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border: 1px solid;
+  border-left-width: 6px;
+  box-shadow: 0 5px 16px rgb(23 33 43 / 7%);
+}
+.callout strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 1.08rem;
+}
+.callout p { margin: 6px 0 0; }
+.callout--output { color: #104941; border-color: #8ccfc2; border-left-color: var(--teal); background: var(--teal-soft); }
+.callout--future { color: #713838; border-color: #efb7aa; border-left-color: var(--coral); background: var(--coral-soft); }
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  main { width: 100%; margin: 0; padding: 24px 18px 48px; border: 0; box-shadow: none; }
+  h1 { font-size: 1.9rem; }
+  .toc ul { columns: 1; }
+  table { display: block; overflow-x: auto; white-space: normal; }
+}
+@media print {
+  body { background: white; font-size: 11pt; }
+  main { width: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  .toc { break-after: page; }
+  a { color: inherit; }
+  main::before { display: none; }
+  pre, table, blockquote, .callout { break-inside: avoid; }
+}</style>
+</head>
+<body>
+  <main><div class="toc"><span class="toctitle">Contents</span><ul>
+<li><a href="#intentmaker-developer-guide">IntentMaker Developer Guide</a><ul>
+<li><a href="#problem-statement">Problem Statement</a></li>
+<li><a href="#solution">Solution</a></li>
+<li><a href="#high-level-architecture">High-Level Architecture</a></li>
+<li><a href="#ui-correction-and-json-use-cases">UI Correction and JSON Use Cases</a></li>
+<li><a href="#1-what-itirf-does">1. What ITIRF Does</a></li>
+<li><a href="#2-installation">2. Installation</a></li>
+<li><a href="#3-five-minute-sdk-quick-start">3. Five-Minute SDK Quick Start</a></li>
+<li><a href="#4-requests-and-correlation-context">4. Requests and Correlation Context</a></li>
+<li><a href="#5-handling-resolution-results">5. Handling Resolution Results</a></li>
+<li><a href="#6-framework-construction">6. Framework Construction</a><ul>
+<li><a href="#61-builder-methods">6.1 Builder methods</a></li>
+<li><a href="#62-private-multi-domain-construction">6.2 Private multi-domain construction</a></li>
+</ul>
+</li>
+<li><a href="#7-configuration-packs">7. Configuration Packs</a><ul>
+<li><a href="#71-domain-packs">7.1 Domain packs</a></li>
+<li><a href="#72-policy-packs">7.2 Policy packs</a></li>
+<li><a href="#73-framework-manifests">7.3 Framework manifests</a></li>
+</ul>
+</li>
+<li><a href="#8-providers">8. Providers</a><ul>
+<li><a href="#81-custom-provider">8.1 Custom provider</a></li>
+</ul>
+</li>
+<li><a href="#9-review-and-feedback">9. Review and Feedback</a></li>
+<li><a href="#10-serialization-replay-and-diff">10. Serialization, Replay, and Diff</a></li>
+<li><a href="#11-observability">11. Observability</a></li>
+<li><a href="#12-cli-reference">12. CLI Reference</a></li>
+<li><a href="#13-review-application">13. Review Application</a></li>
+<li><a href="#14-evaluation-and-benchmarking-apis">14. Evaluation and Benchmarking APIs</a></li>
+<li><a href="#15-testing">15. Testing</a></li>
+<li><a href="#16-extension-points">16. Extension Points</a></li>
+<li><a href="#17-operational-boundaries">17. Operational Boundaries</a><ul>
+<li><a href="#171-identity-and-roles">17.1 Identity and roles</a></li>
+<li><a href="#172-legacy-migration">17.2 Legacy migration</a></li>
+<li><a href="#173-production-release-evidence">17.3 Production release evidence</a></li>
+</ul>
+</li>
+<li><a href="#18-troubleshooting">18. Troubleshooting</a></li>
+<li><a href="#19-source-map">19. Source Map</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h1 id="intentmaker-developer-guide">IntentMaker Developer Guide<a class="headerlink" href="#intentmaker-developer-guide" title="Permanent link">&para;</a></h1>
+<p>This guide explains how to install, integrate, operate, extend, and test the
+Intelligent Test Intent Resolution Framework (ITIRF). It applies to ITIRF
+<code>0.9.0</code> and Python 3.12 or newer.</p>
+<p>For domain-pack authoring and review procedures, see the
+<a href="SME_GUIDE.html">SME Guide</a>.</p>
+<div class="callout callout--output">
+    <strong>Single-output contract</strong>
+    <p>The UI produces one downloadable artifact: <code>structured-intent JSON</code>. Downstream eligibility is included inside that artifact, not exported as a second file.</p>
+</div>
+
+<h2 id="problem-statement">Problem Statement<a class="headerlink" href="#problem-statement" title="Permanent link">&para;</a></h2>
+<p>Multiple delivery teams in a QE services company are independently pursuing
+automation-script generation from manual test cases. The implementations may
+serve different clients, but they repeatedly solve the same preliminary
+problems: interpreting inconsistent prose, identifying business intent,
+resolving domain terminology, detecting missing information, and deciding
+whether the test is sufficiently clear to automate. Rebuilding those controls
+for every client increases cost, produces inconsistent outcomes, and makes
+quality governance difficult to scale.</p>
+<p>Playwright 1.56 and later provide agent modes that make generating executable
+scripts increasingly accessible. This reduces the value of building another
+standalone script generator, but it does not establish whether the source test
+case is correct, complete, unambiguous, or aligned with the client's business
+process. A generated script can be syntactically valid while automating the
+wrong behavior.</p>
+<p>The product opportunity is therefore the governed stage before script
+generation. ITIRF accepts either a concise natural-language intent or an entire
+manual test case containing preconditions, actions, data, and expected outcomes.
+Natural Language Processing (NLP) proposes structure; private client knowledge,
+deterministic rules, policy checks, and SME review determine whether that
+structure is trustworthy enough for downstream automation.</p>
+<h2 id="solution">Solution<a class="headerlink" href="#solution" title="Permanent link">&para;</a></h2>
+<p>ITIRF is a reusable, client-isolated QE product that separates business-intent
+resolution from test-script generation. A provider extracts candidate action,
+object, mode, entities, procedural details, and confidence. The deterministic
+kernel normalizes those candidates, ranks only the deployment's private domains
+and journeys, applies ambiguity and confidence policy, and expands approved
+business templates. When evidence is insufficient, the result is held for an
+authenticated SME to approve, correct, or reject.</p>
+<p>Approved corrections never overwrite the original result. ITIRF re-runs the
+governed resolution and stores a separate final result. It then exports
+one client-, configuration-, and contract-bound structured-intent JSON artifact.
+This canonical JSON includes any eligible downstream handoff data and is the
+stable boundary for automation.</p>
+<p>This division gives every delivery team the same governed pre-generation
+workflow while allowing each client to retain private domains, vocabulary,
+journeys, policies, reviews, and artifacts. A future adapter can supply the
+approved structured-intent JSON to Playwright agent workflows without moving
+client interpretation and approval logic into the script generator.</p>
+<table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>ITIRF</th>
+<th>Playwright agent workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interpret manual test-case language</td>
+<td>Yes</td>
+<td>Consumes the approved interpretation.</td>
+</tr>
+<tr>
+<td>Apply client-private domain knowledge</td>
+<td>Yes</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Detect ambiguity and missing business detail</td>
+<td>Yes</td>
+<td>Not the governed source of truth.</td>
+</tr>
+<tr>
+<td>Support SME correction and approval</td>
+<td>Yes</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Produce traceable structured-intent JSON</td>
+<td>Yes</td>
+<td>Consumes it.</td>
+</tr>
+<tr>
+<td>Generate executable browser automation</td>
+<td>Future adapter boundary only</td>
+<td>Yes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="high-level-architecture">High-Level Architecture<a class="headerlink" href="#high-level-architecture" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">Short intent or complete natural-language test case
+             |
+             v
+         NLP extraction provider
+             |
+             v
+     Deterministic ITIRF kernel + private client packs
+     normalize -&gt; rank -&gt; policy -&gt; expand
+             |
+          +----------+----------+
+          |                     |
+          v                     v
+       Accepted result     Authenticated SME review
+                    |
+             approve / correct / reject
+                    |
+                    v
+             deterministic re-resolution
+          +---------------------+
+          |
+          v
+    Structured-intent JSON
+  (includes downstream eligibility data)
+          |
+          v
+ Future Playwright 1.56+ agent adapter -&gt; executable test script
+</code></pre>
+<p>OIDC identity and roles protect resolution, review, replay, and export. The
+deployment manifest selects exact private pack and policy versions. Isolated
+review, feedback, artifact, and audit stores retain the client boundary through
+the workflow. Playwright 1.56+ agent-assisted script generation is a future
+downstream integration; it is not implemented by ITIRF <code>0.9.0</code>.</p>
+<div class="callout callout--future">
+    <strong>Future automation boundary</strong>
+    <p>Playwright 1.56+ agent-assisted generation is intentionally downstream. ITIRF ensures that teams supply approved business meaning and one governed JSON contract before executable automation is generated.</p>
+</div>
+
+<h2 id="ui-correction-and-json-use-cases">UI Correction and JSON Use Cases<a class="headerlink" href="#ui-correction-and-json-use-cases" title="Permanent link">&para;</a></h2>
+<p>The UI uses guided controls rather than a raw JSON editor. Corrections are
+recorded as review evidence, then JSON is regenerated only after approved
+re-resolution. The original input, result, and history remain immutable.</p>
+<table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>SME action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear accepted result</td>
+<td>Inspect status, domain, journey, confidence, warnings, and steps.</td>
+<td>No review case is created.</td>
+</tr>
+<tr>
+<td>Review with no correction</td>
+<td>Confirm the proposed meaning against an approved source, record a reason, and approve.</td>
+<td>The unchanged intent can be re-resolved and stored separately.</td>
+</tr>
+<tr>
+<td>Incorrect or unclear source wording</td>
+<td>Correct the source text from the approved requirement or test case.</td>
+<td>The provider extracts the corrected wording again.</td>
+</tr>
+<tr>
+<td>Missing or wrong domain</td>
+<td>Select an available domain confirmed by the approved process source and private manifest.</td>
+<td>Re-resolution is restricted to that configured domain.</td>
+</tr>
+<tr>
+<td>Missing or wrong journey</td>
+<td>Select a journey configured for the chosen domain.</td>
+<td>Its approved action, object, and template semantics are applied.</td>
+</tr>
+<tr>
+<td>Wrong business action</td>
+<td>Enter the normalized action from the journey definition or approved alias.</td>
+<td>The corrected action participates in deterministic journey ranking.</td>
+</tr>
+<tr>
+<td>Wrong business object</td>
+<td>Enter the approved object from the journey, vocabulary, or phrase definition.</td>
+<td>The corrected object participates in domain and journey matching.</td>
+</tr>
+<tr>
+<td>Missing or wrong expected outcome</td>
+<td>Enter the outcome from acceptance criteria or the test-management record.</td>
+<td>The outcome is retained in the final governed intent.</td>
+</tr>
+<tr>
+<td>Several related errors</td>
+<td>Enter all supported corrections before approval.</td>
+<td>Corrections are applied together in a stable order and audited together.</td>
+</tr>
+<tr>
+<td>Requirement is invalid or authority conflicts</td>
+<td>Enter a rejection reason and reject.</td>
+<td>No corrected final JSON is produced.</td>
+</tr>
+<tr>
+<td>Correction cannot resolve safely</td>
+<td>Keep the original case and escalate; do not force approval.</td>
+<td>Failed or ineligible re-resolution does not replace the original result.</td>
+</tr>
+<tr>
+<td>Corrected result is eligible</td>
+<td>Inspect final domain, journey, status, and ordered steps.</td>
+<td>Export the single structured-intent JSON artifact.</td>
+</tr>
+<tr>
+<td>Work is complete</td>
+<td>Archive an approved, resolved, or rejected case.</td>
+<td>History remains available under the client-bound retention policy.</td>
+</tr>
+</tbody>
+</table>
+<p>Domain and journey controls list only values configured in the current private
+deployment. Source text, business action, business object, and expected outcome
+are guided text fields; a blank optional correction means "no correction," not
+"delete this field." Confidence, suggestions, and traces help diagnose a case
+but are not authoritative business sources.</p>
+<h2 id="1-what-itirf-does">1. What ITIRF Does<a class="headerlink" href="#1-what-itirf-does" title="Permanent link">&para;</a></h2>
+<p>ITIRF converts natural-language test intents into deterministic,
+policy-governed <code>StructuredIntent</code> results. A resolution can identify:</p>
+<ul>
+<li>a business domain and journey;</li>
+<li>ordered procedural steps;</li>
+<li>typed entities, preconditions, and expected results;</li>
+<li>confidence scores and ambiguity findings;</li>
+<li>evidence-backed suggestions and an ordered decision trace;</li>
+<li>whether the result can proceed or requires human review.</li>
+</ul>
+<p>The runtime separates probabilistic extraction from deterministic ranking,
+policy decisions, and step expansion:</p>
+<pre><code class="language-text">source text
+  -&gt; provider extraction
+  -&gt; normalization and validation
+  -&gt; domain ranking
+  -&gt; journey ranking
+  -&gt; ambiguity and policy decision
+  -&gt; procedural expansion
+  -&gt; StructuredIntent
+</code></pre>
+<p>Given the same extracted intent, domain packs, policy, and runtime
+configuration, deterministic stages produce the same result and trace.</p>
+<h2 id="2-installation">2. Installation<a class="headerlink" href="#2-installation" title="Permanent link">&para;</a></h2>
+<p>From the repository root in PowerShell:</p>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e .
+</code></pre>
+<p>Optional extras are installed only when needed:</p>
+<pre><code class="language-powershell"># Streamlit review application
+.\.venv\Scripts\python.exe -m pip install -e &quot;.[review-ui]&quot;
+
+# Local GLiNER2 inference
+.\.venv\Scripts\python.exe -m pip install -e &quot;.[gliner2]&quot;
+</code></pre>
+<p>Confirm the package and CLI:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -c &quot;import itirf; print(itirf.__version__)&quot;
+.\.venv\Scripts\itirf.exe --help
+</code></pre>
+<p>When the package is not installed, commands can run from source:</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;$PWD\src&quot;
+python -m itirf.cli --help
+</code></pre>
+<h2 id="3-five-minute-sdk-quick-start">3. Five-Minute SDK Quick Start<a class="headerlink" href="#3-five-minute-sdk-quick-start" title="Permanent link">&para;</a></h2>
+<p>Load composition from an operator-controlled deployment root. The manifest
+binds one client and names exact private pack and policy versions:</p>
+<pre><code class="language-python">from pathlib import Path
+
+from itirf import ClientPrincipal
+from itirf.cli import load_deployment_bundle
+
+deployment_root = Path(r&quot;C:\deployments\client-a&quot;)
+bundle = load_deployment_bundle(deployment_root)
+principal = ClientPrincipal(
+    client_identifier=bundle.manifest.client_identifier,
+    subject=&quot;verified-user-id&quot;,
+    roles=(&quot;resolver&quot;,),
+    issuer=&quot;https://identity.example.com&quot;,
+)
+framework = bundle.build_framework()
+
+result = framework.resolve(
+    &quot;Verify a configured business journey&quot;,
+    principal=principal,
+)
+
+print(result.conversion_status.value)
+print(result.domain, result.journey)
+for step in result.steps:
+    print(step.intent, step.target)
+</code></pre>
+<p><code>IntentFramework</code> is immutable after construction and can be shared between
+concurrent callers. Do not mutate or concurrently share a builder while it is
+being configured. In production, construct <code>ClientPrincipal</code> only from the
+validated OIDC path; never trust identity or roles supplied in request content.</p>
+<h2 id="4-requests-and-correlation-context">4. Requests and Correlation Context<a class="headerlink" href="#4-requests-and-correlation-context" title="Permanent link">&para;</a></h2>
+<p>Use <code>resolve()</code> for ordinary calls:</p>
+<pre><code class="language-python">result = framework.resolve(
+    &quot;Submit a configured business request&quot;,
+    principal=principal,
+    domain_scope=(&quot;configured-domain&quot;,),
+    language=&quot;en&quot;,
+)
+</code></pre>
+<p>Use <code>resolve_request()</code> when the caller needs correlation metadata:</p>
+<pre><code class="language-python">from itirf import ResolutionContext, ResolutionRequest
+
+request = ResolutionRequest(
+    source_text=&quot;Submit a configured business request&quot;,
+    domain_scope=(&quot;configured-domain&quot;,),
+    language=&quot;en&quot;,
+    context=ResolutionContext(
+        request_id=&quot;request-123&quot;,
+        correlation_id=&quot;correlation-456&quot;,
+        client_identifier=bundle.manifest.client_identifier,
+        caller_metadata=((&quot;channel&quot;, &quot;test-authoring&quot;),),
+    ),
+)
+result = framework.resolve_request(request, principal=principal)
+</code></pre>
+<p>The context client may be empty or equal to the deployment client; any request
+body override is rejected. <code>domain_scope</code> filters configured business domains.
+It does not grant client access and must never be used as authorization.</p>
+<p>The default maximum source length is 100,000 characters. Configure a lower
+boundary during construction when required:</p>
+<pre><code class="language-python">framework = (
+    IntentFrameworkBuilder()
+    .with_provider(MockInsuranceProvider())
+    .add_domain_pack(load_domain_pack(&quot;domains/insurance&quot;))
+    .with_max_input_length(10_000)
+    .build()
+)
+</code></pre>
+<p>An unknown domain in <code>domain_scope</code>, an unsupported language, or an oversized
+input raises an exception instead of silently changing the request.</p>
+<h2 id="5-handling-resolution-results">5. Handling Resolution Results<a class="headerlink" href="#5-handling-resolution-results" title="Permanent link">&para;</a></h2>
+<p>Always branch on <code>conversion_status</code> before consuming a result:</p>
+<pre><code class="language-python">from itirf import ConversionStatus
+
+match result.conversion_status:
+    case ConversionStatus.PASSED:
+        execute(result.steps)
+    case ConversionStatus.PASSED_WITH_WARNING:
+        log_warnings(result.ambiguity_findings)
+        execute(result.steps)
+    case ConversionStatus.NEEDS_HUMAN_REVIEW:
+        enqueue_review(result)
+    case ConversionStatus.PROVIDER_FAILURE:
+        handle_provider_failure(result.provider_failure)
+</code></pre>
+<p>The statuses mean:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Caller action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PASSED</code></td>
+<td>Policy accepted the resolved intent.</td>
+<td>Consume the selected journey and steps.</td>
+</tr>
+<tr>
+<td><code>PASSED_WITH_WARNING</code></td>
+<td>Policy accepted the result with soft findings.</td>
+<td>Continue only if the caller accepts the warnings.</td>
+</tr>
+<tr>
+<td><code>NEEDS_HUMAN_REVIEW</code></td>
+<td>Confidence, floors, or hard ambiguities blocked automatic use.</td>
+<td>Create a review case or request more detail.</td>
+</tr>
+<tr>
+<td><code>PROVIDER_FAILURE</code></td>
+<td>Extraction failed and a typed failure was returned.</td>
+<td>Inspect <code>provider_failure.retryable</code> before retrying.</td>
+</tr>
+</tbody>
+</table>
+<p>Important <code>StructuredIntent</code> fields include:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_text</code></td>
+<td>Original caller input. Treat it as potentially sensitive.</td>
+</tr>
+<tr>
+<td><code>domain</code>, <code>journey</code></td>
+<td>Selected identifiers, or <code>None</code> when no safe selection exists.</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>Ordered <code>IntentStep</code> records for the resolved journey.</td>
+</tr>
+<tr>
+<td><code>entities</code></td>
+<td>Typed values extracted by the provider.</td>
+</tr>
+<tr>
+<td><code>confidence</code></td>
+<td>Extraction, domain, journey, and overall scores.</td>
+</tr>
+<tr>
+<td><code>ambiguities</code></td>
+<td>Compatibility list of ambiguity codes.</td>
+</tr>
+<tr>
+<td><code>ambiguity_findings</code></td>
+<td>Findings with severity, message, and evidence.</td>
+</tr>
+<tr>
+<td><code>suggestions</code></td>
+<td>Ranked alternatives for missing or uncertain fields.</td>
+</tr>
+<tr>
+<td><code>trace</code></td>
+<td>Ordered rule outcomes and evidence for audit or diagnosis.</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>Framework, provider, domain, policy, contract, and digest provenance.</td>
+</tr>
+<tr>
+<td><code>ready_for_rag_retrieval</code></td>
+<td>Whether downstream retrieval is permitted.</td>
+</tr>
+<tr>
+<td><code>phase2_handoff</code></td>
+<td>Nested downstream eligibility data; it is not exported as a separate UI artifact.</td>
+</tr>
+<tr>
+<td><code>provider_failure</code></td>
+<td>Typed provider failure details when extraction failed.</td>
+</tr>
+</tbody>
+</table>
+<p>Do not treat the overall confidence score as the only acceptance rule. Policy
+component floors and hard ambiguities can require review even when a weighted
+score appears high.</p>
+<h2 id="6-framework-construction">6. Framework Construction<a class="headerlink" href="#6-framework-construction" title="Permanent link">&para;</a></h2>
+<h3 id="61-builder-methods">6.1 Builder methods<a class="headerlink" href="#61-builder-methods" title="Permanent link">&para;</a></h3>
+<p><code>IntentFrameworkBuilder</code> supports:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>with_provider(provider)</code></td>
+<td>Set a concrete extraction provider.</td>
+</tr>
+<tr>
+<td><code>with_provider_registry(registry)</code></td>
+<td>Set a provider registry before selecting by name.</td>
+</tr>
+<tr>
+<td><code>with_provider_name(name, **configuration)</code></td>
+<td>Instantiate a registered provider.</td>
+</tr>
+<tr>
+<td><code>add_domain_pack(pack)</code></td>
+<td>Add a unique domain pack. At least one is required.</td>
+</tr>
+<tr>
+<td><code>with_policy(policy)</code></td>
+<td>Replace the default <code>DecisionPolicy</code>.</td>
+</tr>
+<tr>
+<td><code>with_feedback_source(source)</code></td>
+<td>Apply stored domain or journey adjustments during ranking.</td>
+</tr>
+<tr>
+<td><code>with_configuration_digest(digest)</code></td>
+<td>Attach a lowercase SHA-256 configuration digest.</td>
+</tr>
+<tr>
+<td><code>with_client_identifier(identifier)</code></td>
+<td>Bind an ad hoc framework to one deployment client.</td>
+</tr>
+<tr>
+<td><code>with_event_sink(sink)</code></td>
+<td>Receive structured lifecycle events.</td>
+</tr>
+<tr>
+<td><code>with_max_input_length(maximum)</code></td>
+<td>Set the positive source-text limit.</td>
+</tr>
+<tr>
+<td><code>build()</code></td>
+<td>Validate compatibility and return an immutable framework.</td>
+</tr>
+</tbody>
+</table>
+<p>Build fails when no provider or domain is configured, when a domain identifier
+is duplicated, or when provider capabilities do not support the current
+contract and structured output.</p>
+<h3 id="62-private-multi-domain-construction">6.2 Private multi-domain construction<a class="headerlink" href="#62-private-multi-domain-construction" title="Permanent link">&para;</a></h3>
+<p>For ad hoc composition, add several packs to one builder. For reproducible
+runtime composition, use exact component references in a framework manifest:</p>
+<pre><code class="language-python">from itirf import (
+    DomainPackRegistry,
+    PolicyRegistry,
+    compile_runtime_bundle,
+    load_domain_pack,
+    load_framework_manifest,
+    load_policy_pack,
+)
+from itirf.adapters import create_default_provider_registry
+
+deployment_root = Path(r&quot;C:\deployments\client-a&quot;)
+manifest = load_framework_manifest(deployment_root / &quot;frameworks/default/manifest.json&quot;)
+domains = DomainPackRegistry()
+for reference in manifest.domain_packs:
+    domains.register(load_domain_pack(deployment_root / &quot;domains&quot; / reference.identifier))
+
+policies = PolicyRegistry().register(
+    load_policy_pack(deployment_root / &quot;policies&quot; / manifest.policy.identifier / &quot;policy.json&quot;)
+)
+
+bundle = compile_runtime_bundle(
+    manifest,
+    create_default_provider_registry(),
+    domains,
+    policies,
+)
+framework = bundle.build_framework()
+</code></pre>
+<p>Prefer <code>load_deployment_bundle()</code> because it additionally constrains component
+paths to the deployment's exact <code>domains</code> and <code>policies</code> roots. Manifest
+compilation resolves exact identifiers and versions, verifies the contract,
+constructs the provider, and produces a stable digest that includes client
+identity. Credentials are rejected in manifests and must be runtime secrets.</p>
+<p>Use <code>domain_scope</code> when the caller knows the relevant configured business
+domains. It reduces ambiguity only; <code>ClientPrincipal</code> and <code>DeploymentBinding</code>
+provide authorization and client isolation.</p>
+<h2 id="7-configuration-packs">7. Configuration Packs<a class="headerlink" href="#7-configuration-packs" title="Permanent link">&para;</a></h2>
+<p>All JSON loaders reject duplicate keys, invalid JSON, and unknown fields.
+Failures raise <code>PackCompileError</code> and include the relevant path.</p>
+<h3 id="71-domain-packs">7.1 Domain packs<a class="headerlink" href="#71-domain-packs" title="Permanent link">&para;</a></h3>
+<p>A domain directory contains four required files and three optional files:</p>
+<pre><code class="language-text">domains/&lt;identifier&gt;/
+  manifest.json             required
+  vocabulary.json           required
+  business_journeys.json    required
+  step_templates.json       required
+  phrases.json              optional
+  entities.json             optional
+  fixtures.json             optional
+</code></pre>
+<p>Domain packs, policies, fixtures, and manifests are private deployment inputs.
+They are not embedded in the Python wheel and must not be shared between client
+deployment roots.</p>
+<p>Use <code>load_domain_pack(path)</code> to compile and validate the directory before
+constructing a framework. Validation covers supported contract versions,
+weights, aliases, journey identifiers and priorities, searchable business
+objects, entity references, template references and cycles, and fixture
+fields. The resulting pack has a canonical content digest.</p>
+<p>See the <a href="SME_GUIDE.html">SME Guide</a> for the field-level schema and authoring
+workflow.</p>
+<h3 id="72-policy-packs">7.2 Policy packs<a class="headerlink" href="#72-policy-packs" title="Permanent link">&para;</a></h3>
+<p><code>load_policy_pack(path)</code> accepts fields defined by <code>DecisionPolicy</code>, including:</p>
+<ul>
+<li>extraction, domain, and journey weights;</li>
+<li>review and pass thresholds;</li>
+<li>component floors;</li>
+<li>the domain candidate margin;</li>
+<li>suggestion limits and floors;</li>
+<li>ambiguity severity mappings;</li>
+<li>detailed and mixed mode requirements;</li>
+<li>minimum and maximum feedback adjustments.</li>
+</ul>
+<p>The default policy uses weights <code>0.4</code>, <code>0.3</code>, and <code>0.3</code>, a review threshold of
+<code>0.8</code>, a pass threshold of <code>0.9</code>, and component floors of <code>0.7</code>. Treat those as
+the defaults in this repository, not universal calibration targets.</p>
+<h3 id="73-framework-manifests">7.3 Framework manifests<a class="headerlink" href="#73-framework-manifests" title="Permanent link">&para;</a></h3>
+<p><code>load_framework_manifest(path)</code> validates a declarative runtime composition:</p>
+<pre><code class="language-json">{
+  &quot;identifier&quot;: &quot;default&quot;,
+    &quot;client_identifier&quot;: &quot;client-a&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;contract_version&quot;: &quot;1.6.0&quot;,
+  &quot;provider&quot;: {
+    &quot;name&quot;: &quot;mock-insurance&quot;,
+    &quot;configuration&quot;: {}
+  },
+  &quot;domain_packs&quot;: [
+    {&quot;identifier&quot;: &quot;insurance&quot;, &quot;version&quot;: &quot;1.1.0&quot;}
+  ],
+  &quot;policy&quot;: {&quot;identifier&quot;: &quot;default&quot;, &quot;version&quot;: &quot;1.1.0&quot;}
+}
+</code></pre>
+<p>The client identifier is required and contributes to the configuration digest.
+A manifest must not contain passwords, tokens, secrets, or API keys.</p>
+<h2 id="8-providers">8. Providers<a class="headerlink" href="#8-providers" title="Permanent link">&para;</a></h2>
+<p>The default registry reports its installed registrations with <code>available()</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Intended use</th>
+<th>Required runtime configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mock-insurance</code></td>
+<td>Deterministic development and tests.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>recorded-fixture</code></td>
+<td>Replay known extraction outputs.</td>
+<td><code>fixtures</code></td>
+</tr>
+<tr>
+<td><code>openai-json</code></td>
+<td>Cloud JSON extraction.</td>
+<td><code>api_key</code></td>
+</tr>
+<tr>
+<td><code>ollama-json</code></td>
+<td>Local Ollama JSON extraction.</td>
+<td>None; model/server options are adapter-specific.</td>
+</tr>
+<tr>
+<td><code>gliner2</code></td>
+<td>Local GLiNER2 extraction.</td>
+<td>Optional package and model availability.</td>
+</tr>
+</tbody>
+</table>
+<p>Providers other than the mock are lazy-loaded. Selecting a missing optional
+dependency raises <code>ProviderUnavailableError</code>; omitting required configuration
+raises <code>ProviderConfigurationError</code>.</p>
+<p>Example registry selection:</p>
+<pre><code class="language-python">import os
+
+from itirf import IntentFrameworkBuilder, load_domain_pack
+from itirf.adapters import create_default_provider_registry
+
+framework = (
+    IntentFrameworkBuilder()
+    .with_provider_registry(create_default_provider_registry())
+    .with_provider_name(&quot;openai-json&quot;, api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+    .add_domain_pack(load_domain_pack(&quot;domains/insurance&quot;))
+    .build()
+)
+</code></pre>
+<p>Never put credentials in source-controlled JSON or examples. External calls
+can incur cost and should be explicitly enabled in tests.</p>
+<h3 id="81-custom-provider">8.1 Custom provider<a class="headerlink" href="#81-custom-provider" title="Permanent link">&para;</a></h3>
+<p>A provider implements the <code>IntentProvider</code> protocol: expose
+<code>ProviderCapabilities</code> and return a validated <code>ExtractedIntent</code> from
+<code>extract(text)</code>.</p>
+<pre><code class="language-python">from itirf import ExtractedIntent, IntentMode, ProviderCapabilities
+
+
+class CompanyProvider:
+    capabilities = ProviderCapabilities(
+        name=&quot;company-json&quot;,
+        version=&quot;1.0.0&quot;,
+        supported_modes=frozenset(IntentMode),
+        supported_languages=frozenset({&quot;en&quot;}),
+        confidence_semantics=&quot;calibrated_probability&quot;,
+    )
+
+    def extract(self, text: str) -&gt; ExtractedIntent:
+        payload = call_company_service(text)
+        return ExtractedIntent(
+            source_text=text,
+            intent_mode=IntentMode(payload[&quot;intent_mode&quot;]),
+            business_action=payload.get(&quot;business_action&quot;),
+            business_object=payload.get(&quot;business_object&quot;),
+            confidence=payload.get(&quot;confidence&quot;),
+        )
+</code></pre>
+<p>Register the factory with matching capability and registration names:</p>
+<pre><code class="language-python">from itirf.adapters.provider_registry import DefaultProviderRegistry
+
+registry = DefaultProviderRegistry().register(
+    &quot;company-json&quot;,
+    lambda **configuration: CompanyProvider(**configuration),
+    CompanyProvider.capabilities,
+)
+</code></pre>
+<p>Normalize transport and response failures to the typed provider exceptions
+from <code>itirf.ports</code>, such as authentication, rate-limit, unavailable, and
+malformed-output errors. Use <code>RetryingIntentProvider</code> when retries are needed;
+it retries typed retryable failures rather than all exceptions.</p>
+<h2 id="9-review-and-feedback">9. Review and Feedback<a class="headerlink" href="#9-review-and-feedback" title="Permanent link">&para;</a></h2>
+<p><code>ReviewService</code> accepts only <code>NEEDS_HUMAN_REVIEW</code> results and derives every
+actor from a verified principal. Use <code>ClientStorageFactory</code> so callers cannot
+choose arbitrary repository paths:</p>
+<pre><code class="language-python">from itirf import ClientStorageFactory, DeploymentBinding
+from itirf.review import ReviewService
+
+binding = DeploymentBinding(
+    bundle.manifest.client_identifier,
+    bundle.manifest.client_identifier,
+    bundle.manifest.content_digest,
+)
+storage = ClientStorageFactory(r&quot;D:\itirf-data&quot;, binding)
+repository = storage.sqlite_store(bundle.manifest.contract_version)
+service = ReviewService(
+    repository,
+    bundle.manifest.client_identifier,
+    reviewer_principal,
+    audit_sink=repository,
+)
+case = service.create(result)
+</code></pre>
+<p>The lifecycle is:</p>
+<pre><code class="language-text">PENDING -&gt; APPROVED -&gt; ARCHIVED
+    |          \-&gt; RESOLVED -&gt; ARCHIVED
+    \-&gt; REJECTED ------------&gt; ARCHIVED
+</code></pre>
+<p>Approval may record advisory corrections. It does not mutate the original
+<code>StructuredIntent</code>. <code>resolve_approved()</code> can explicitly replay approved
+corrections through a <code>RuntimeBundle</code> and stores a separate final result when
+the corrected resolution becomes retrieval-eligible.</p>
+<p>Feedback publication is also explicit and requires an approved case:</p>
+<pre><code class="language-python">from itirf import FeedbackAdjustment
+
+approved_case = service.approve(
+    case.identifier,
+    reason=&quot;Confirmed the configured domain and journey&quot;,
+)
+adjustment = FeedbackAdjustment(
+    identifier=&quot;feedback-001&quot;,
+    client_identifier=bundle.manifest.client_identifier,
+    target_type=&quot;domain&quot;,
+    target_identifier=&quot;configured-domain&quot;,
+    value=0.05,
+    source_decision=approved_case.identifier,
+    provenance=reviewer_principal.subject,
+)
+service.publish_feedback(approved_case.identifier, (adjustment,), repository)
+</code></pre>
+<p>The adjustment value must be in <code>[-1, 1]</code>; policy bounds clamp the amount
+applied during ranking. A feedback identifier is idempotent only when the
+entire adjustment is identical. Feedback does not override baseline hard
+ambiguities.</p>
+<p>Feedback remains inside the deployment-bound store; shared feedback pools are
+prohibited. The Streamlit application supports resolve, approve or reject,
+apply corrections and re-resolve, inspect final steps, export JSON, and archive.
+It does not publish feedback automatically.</p>
+<h2 id="10-serialization-replay-and-diff">10. Serialization, Replay, and Diff<a class="headerlink" href="#10-serialization-replay-and-diff" title="Permanent link">&para;</a></h2>
+<p>Canonical artifact envelopes include client ownership, artifact and contract
+versions, configuration provenance, and an integrity digest. Export through
+<code>ArtifactExportService</code>, which requires an <code>exporter</code> principal and matching
+client/configuration-bound artifact store:</p>
+<pre><code class="language-python">from itirf import ArtifactExportService
+
+artifact_store = storage.artifact_store(
+    bundle.configuration_digest,
+    bundle.manifest.contract_version,
+)
+exports = ArtifactExportService(
+    bundle.manifest.client_identifier,
+    bundle.configuration_digest,
+    exporter_principal,
+    artifact_store,
+    repository,
+)
+full_json = exports.export_structured_intent(&quot;case-123-result&quot;, result)
+</code></pre>
+<p>Use redaction before exporting artifacts outside the source system. Redaction
+removes source text and entity or evidence values; confirm the resulting
+artifact against the receiving system's data policy.</p>
+<p>Deterministic replay starts from a stored <code>ExtractedIntent</code>, not raw text:</p>
+<pre><code class="language-python">from itirf import replay_extraction
+
+replayed = replay_extraction(
+    bundle,
+    extracted_intent,
+    replayer_principal,
+    domain_scope=(&quot;configured-domain&quot;,),
+)
+</code></pre>
+<p>Deserialization and replay require the expected client, configuration digest,
+and contract version. Those checks occur before payload decoding; do not decode
+an envelope first and attempt to authorize it afterward.</p>
+<p>Use <code>semantic_diff(left, right)</code> or <code>itirf diff</code> to compare decoded JSON
+documents by changed field path.</p>
+<h2 id="11-observability">11. Observability<a class="headerlink" href="#11-observability" title="Permanent link">&para;</a></h2>
+<p>Attach an event sink when constructing the framework:</p>
+<pre><code class="language-python">from itirf import ClientEventSink, InMemoryEventSink
+
+events = InMemoryEventSink()
+client_events = ClientEventSink(bundle.manifest.client_identifier, events)
+framework = (
+    IntentFrameworkBuilder()
+    .with_provider(MockInsuranceProvider())
+    .add_domain_pack(load_domain_pack(&quot;domains/insurance&quot;))
+    .with_client_identifier(bundle.manifest.client_identifier)
+    .with_event_sink(client_events)
+    .build()
+)
+</code></pre>
+<p>The framework emits:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolution.started</code></td>
+<td>Present request and correlation identifiers.</td>
+</tr>
+<tr>
+<td><code>resolution.completed</code></td>
+<td>Identifiers plus conversion status.</td>
+</tr>
+<tr>
+<td><code>resolution.failed</code></td>
+<td>Identifiers plus exception type.</td>
+</tr>
+</tbody>
+</table>
+<p>Event attributes use a strict allowlist and must include exactly one matching
+client identifier. Source text and other sensitive payloads are rejected.
+Route each deployment to its own telemetry destination.</p>
+<h2 id="12-cli-reference">12. CLI Reference<a class="headerlink" href="#12-cli-reference" title="Permanent link">&para;</a></h2>
+<p>Install the package to expose <code>itirf</code>, or replace <code>itirf</code> with
+<code>python -m itirf.cli</code> while working from source.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>itirf validate-domain PATH</code></td>
+<td>Compile a domain pack and print identity/version JSON.</td>
+</tr>
+<tr>
+<td><code>itirf validate-policy PATH</code></td>
+<td>Compile a policy pack.</td>
+</tr>
+<tr>
+<td><code>itirf validate-manifest PATH</code></td>
+<td>Compile a framework manifest.</td>
+</tr>
+<tr>
+<td><code>itirf run-fixtures DOMAIN</code></td>
+<td>Evaluate a domain's fixture extraction and expected journeys.</td>
+</tr>
+<tr>
+<td><code>itirf evaluate DOMAIN</code></td>
+<td>Currently runs the same fixture evaluation path as <code>run-fixtures</code>.</td>
+</tr>
+<tr>
+<td><code>itirf benchmark TEXT [--iterations N] [--concurrency N]</code></td>
+<td>Benchmark the deployment-bound runtime bundle.</td>
+</tr>
+<tr>
+<td><code>itirf replay FILE [--domain-scope DOMAIN]...</code></td>
+<td>Replay a canonical <code>extracted_intent</code> artifact.</td>
+</tr>
+<tr>
+<td><code>itirf diff LEFT RIGHT</code></td>
+<td>Produce semantic differences between two JSON files.</td>
+</tr>
+<tr>
+<td><code>itirf migrate-client-data KIND SOURCE DESTINATION --client-id ID</code></td>
+<td>Dry-run or apply explicit client ownership migration.</td>
+</tr>
+<tr>
+<td><code>itirf rollback-client-data REPORT --client-id ID</code></td>
+<td>Verify and roll back an applied client migration.</td>
+</tr>
+<tr>
+<td><code>itirf validate-release-evidence FILE</code></td>
+<td>Enforce the per-client 1.0 production evidence gate.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-create ID PACK SOURCES...</code></td>
+<td>Ingest client source material into an isolated pack draft.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-extract ID BOOTSTRAP [--model MODEL]</code></td>
+<td>Extract constrained GLiNER2 candidates using a published pack as the allowed ontology.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-import-proposals-json ID FILE</code></td>
+<td>Validate recorded AI proposals and exact evidence quotes against ingested sections.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-import-definition ID DOMAIN VERSION</code></td>
+<td>Use an existing validated domain pack as the reviewed definition.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-import-definition-json ID FILE</code></td>
+<td>Apply one SME-reviewed definition JSON artifact.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-approve ID</code></td>
+<td>Attest to the current immutable revision; a distinct subject must approve second.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-validate ID OUTPUT</code></td>
+<td>Deterministically compile and reload the twice-approved definition.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-status [ID]</code></td>
+<td>Show client-bound draft state, source/candidate counts, and approvers.</td>
+</tr>
+<tr>
+<td><code>itirf pack-draft-publish ID EVALUATION CHECKPOINT</code></td>
+<td>Enforce semantic gates and publish an exact version with release evidence.</td>
+</tr>
+<tr>
+<td><code>itirf pack-rollback PACK VERSION</code></td>
+<td>Atomically reactivate a previously validated exact version.</td>
+</tr>
+</tbody>
+</table>
+<p>Commands print machine-readable JSON to standard output. Validation or runtime
+errors are printed as JSON to standard error and return exit code <code>2</code>.</p>
+<p>There is no <code>itirf resolve</code> command. Use the SDK, <code>app.py</code>, or the Streamlit
+application for new raw-text resolutions. <code>evaluate</code> does not accept a policy
+option in version <code>0.9.0</code>.</p>
+<p>Examples:</p>
+<pre><code class="language-powershell">$env:ITIRF_DEPLOYMENT_ROOT = &quot;C:\deployments\client-a&quot;
+$env:ITIRF_DATA_ROOT = &quot;D:\itirf-data&quot;
+$env:ITIRF_OPERATOR_SUBJECT = &quot;operator-123&quot;
+itirf validate-domain C:\deployments\client-a\domains\configured-domain
+itirf validate-manifest C:\deployments\client-a\frameworks\default\manifest.json
+itirf benchmark &quot;Verify a configured journey&quot; --iterations 100 --concurrency 16
+itirf replay extraction.json --domain-scope configured-domain
+itirf diff previous.json current.json
+itirf pack-draft-create draft-1 insurance requirements.md glossary.csv
+itirf pack-draft-import-proposals-json draft-1 ai-proposals.json
+itirf pack-draft-import-definition-json draft-1 reviewed-definition.json
+itirf pack-draft-approve draft-1
+itirf pack-draft-validate draft-1 D:\itirf-data\compiled\draft-1
+</code></pre>
+<p>Benchmark, replay, migration, release-evidence, and Streamlit operations load
+only the operator-selected deployment root. Replay additionally requires the
+data root and writes a client-owned audit event. CLI tenant/client selection is
+not available; migration's <code>--client-id</code> must equal the manifest binding.</p>
+<h2 id="13-review-application">13. Review Application<a class="headerlink" href="#13-review-application" title="Permanent link">&para;</a></h2>
+<p>Start the local UI from the repository root:</p>
+<pre><code class="language-powershell">python -m pip install -e &quot;.[review-ui]&quot;
+$env:ITIRF_DEPLOYMENT_ROOT = &quot;C:\deployments\client-a&quot;
+$env:ITIRF_DATA_ROOT = &quot;D:\itirf-data&quot;
+$env:ITIRF_OIDC_ISSUER = &quot;https://identity.example.com&quot;
+$env:ITIRF_OIDC_AUDIENCE = &quot;itirf-client-a&quot;
+$env:ITIRF_OIDC_JWKS_URL = &quot;https://identity.example.com/.well-known/jwks.json&quot;
+streamlit run streamlit_app.py
+</code></pre>
+<p>The application validates OIDC and uses the JWT <code>org_id</code>, subject, and roles.
+There is no reviewer-name or client selector. Startup fails closed when the
+manifest, storage, OIDC, or JWKS checks fail. Reviews, feedback, audit records,
+and artifacts use the manifest-bound storage namespace.</p>
+<p>Development mode is explicit and still requires the configured bearer token.
+It accepts an <code>Authorization: Bearer</code> header from a local authentication proxy
+or displays a password-style token sign-in form when Streamlit is launched
+directly:</p>
+<pre><code class="language-powershell">$env:ITIRF_ENVIRONMENT = &quot;development&quot;
+$env:ITIRF_AUTH_MODE = &quot;development&quot;
+$env:ITIRF_DEV_SUBJECT = &quot;developer-123&quot;
+$env:ITIRF_DEV_BEARER_TOKEN = &quot;generate-at-least-32-random-characters&quot;
+</code></pre>
+<p>Both paths validate <code>ITIRF_DEV_BEARER_TOKEN</code>. Development authentication is
+rejected outside the development environment.</p>
+<p>After development sign-in, choose <strong>AI semantic mapping</strong> or <strong>Deterministic
+only</strong>. AI semantic mapping runs GLiNER2 first in two stages: select a configured
+private-pack domain, then map only against that domain's journeys, actions, and
+objects using its descriptions, examples, and aliases. The deterministic
+pipeline validates allowed values and journey signatures, completes missing
+non-conflicting canonical fields, calibrates confidence, expands steps, applies
+policy, and routes uncertainty to review. Deterministic extraction is the
+fallback when the governed AI result is weak or fails. Changing modes clears the
+current result and review because strategy selection changes the configuration
+digest. The model loads lazily on the first AI case and is then cached as a
+Streamlit resource. Production does not expose the control and always uses the
+manifest-selected strategy.</p>
+<p>The sidebar also exposes the <strong>Private Pack Builder</strong> workspace. An
+<code>ontology-curator</code> can create drafts from TXT, Markdown, CSV, generic JSON,
+OpenAPI JSON/YAML, DOCX, and XLSX. Each file is limited to 10 MB, 10,000 parsed
+sections, and 100,000 characters per section. Filenames and media types must
+match; macros, embedded Office objects, external Office links, spreadsheet
+formulas, and remote OpenAPI references are rejected.</p>
+<p>For an existing pack, the UI can run ontology-constrained GLiNER2 extraction.
+For a new pack, it can import structured AI proposal JSON. Both paths produce
+draft-only candidates. Imported <code>EVIDENCE_LINKED</code> proposals must quote text
+that exists in the referenced stable section ID. Unknown fields, missing
+evidence, and invented quotes fail before the draft enters review.</p>
+<pre><code class="language-json">{
+    &quot;candidates&quot;: [
+        {
+            &quot;identifier&quot;: &quot;candidate-flight-booking&quot;,
+            &quot;kind&quot;: &quot;JOURNEY&quot;,
+            &quot;canonical_value&quot;: &quot;flight_booking&quot;,
+            &quot;grounding&quot;: &quot;EVIDENCE_LINKED&quot;,
+            &quot;evidence&quot;: [
+                {
+                    &quot;section_identifier&quot;: &quot;section-source-id-1&quot;,
+                    &quot;quote&quot;: &quot;Book a flight&quot;
+                }
+            ],
+            &quot;model_confidence&quot;: 0.91
+        }
+    ],
+    &quot;templates&quot;: []
+}
+</code></pre>
+<p>SMEs then upload one reviewed-definition JSON artifact or download the active
+pack as a starting definition. The UI reports proposed values that were
+accepted, rejected, or added by the SME. <code>ontology-approver</code> requires two
+distinct subjects on the same revision digest. <code>ontology-publisher</code> requires a
+validated draft, passing <code>EvaluationReport</code>, and the 64-character lowercase
+SHA-256 digest of the mandatory private-ontology checkpoint. Publication writes
+an immutable version directory and release-evidence JSON; rollback only switches
+the active manifest reference.</p>
+<p>The governing boundary is unchanged: AI proposes semantic mappings and draft
+content; published private packs define allowed runtime values; deterministic
+code validates, scores, expands approved templates, enforces policy, and routes
+uncertainty to review.</p>
+<h2 id="14-evaluation-and-benchmarking-apis">14. Evaluation and Benchmarking APIs<a class="headerlink" href="#14-evaluation-and-benchmarking-apis" title="Permanent link">&para;</a></h2>
+<p>Use <code>evaluate_framework()</code> with explicit expected cases:</p>
+<pre><code class="language-python">from itirf import ConversionStatus, EvaluationCase, evaluate_framework
+
+report = evaluate_framework(
+    framework,
+    (
+        EvaluationCase(
+            text=&quot;Submit an insurance claim&quot;,
+            expected_domain=&quot;insurance&quot;,
+            expected_journey=&quot;claim_submission&quot;,
+            expected_status=ConversionStatus.PASSED,
+        ),
+    ),
+)
+print(report.domain_accuracy, report.journey_accuracy)
+</code></pre>
+<p>Use <code>benchmark_framework()</code> for deterministic latency and throughput checks:</p>
+<pre><code class="language-python">from itirf import benchmark_framework
+
+report = benchmark_framework(
+    framework,
+    (&quot;Submit an insurance claim&quot;,),
+    iterations=100,
+    concurrency=16,
+)
+print(report.median_latency_ms, report.p95_latency_ms)
+</code></pre>
+<p>Do not compare cloud-provider latency or accuracy to deterministic mock
+baselines without recording provider model, version, configuration, network
+conditions, and runtime digest.</p>
+<h2 id="15-testing">15. Testing<a class="headerlink" href="#15-testing" title="Permanent link">&para;</a></h2>
+<p>Run the standard suite without external provider calls:</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;$PWD\src&quot;
+python -m unittest discover -s tests -v
+</code></pre>
+<p>Focused suites:</p>
+<pre><code class="language-powershell">python -m unittest tests.test_cli -v
+python -m unittest tests.test_configuration -v
+python -m unittest tests.test_framework -v
+python -m unittest tests.test_review -v
+python -m unittest tests.test_feedback -v
+python -m unittest tests.test_replay -v
+python -m unittest tests.test_isolation tests.test_isolation_e2e -v
+python -m unittest tests.test_auth tests.test_streamlit_auth -v
+python -m unittest tests.test_migration tests.test_distribution -v
+python -m unittest tests.test_performance -v
+python -m unittest tests.test_private_ontology_checkpoint -v
+python -m unittest tests.test_source_ingestion tests.test_ontology_candidate_provider -v
+python -m unittest tests.test_ontology_review tests.test_pack_compiler tests.test_pack_publication -v
+</code></pre>
+<p>Live providers are opt-in:</p>
+<pre><code class="language-powershell">$env:ITIRF_RUN_LIVE_TESTS = &quot;1&quot;
+$env:OPENAI_API_KEY = &quot;...&quot;                       # only when testing OpenAI
+$env:ITIRF_OPENAI_MODEL = &quot;gpt-4.1-mini&quot;          # optional
+$env:ITIRF_OLLAMA_MODEL = &quot;llama3.2&quot;              # optional
+$env:ITIRF_OLLAMA_BASE_URL = &quot;http://localhost:11434&quot; # optional
+$env:ITIRF_GLINER2_MODEL = &quot;fastino/gliner2-base-v1&quot;  # optional
+python -m unittest tests.test_provider_live_integration -v
+</code></pre>
+<p>Live calls may incur API cost or download large models. Missing prerequisites
+are skipped; configured but failing services cause test failures.</p>
+<h2 id="16-extension-points">16. Extension Points<a class="headerlink" href="#16-extension-points" title="Permanent link">&para;</a></h2>
+<p>Protocols under <code>itirf.ports</code> support replacement implementations for:</p>
+<ul>
+<li>providers and provider registries;</li>
+<li>domain and journey ranking;</li>
+<li>confidence strategies and ambiguity rules;</li>
+<li>journey expansion;</li>
+<li>feedback sources and sinks;</li>
+<li>decision sinks and event sinks;</li>
+<li>review repositories.</li>
+</ul>
+<p>Prefer a narrow protocol implementation over subclassing the framework or
+pipeline. Preserve immutable contracts, deterministic ordering, typed failures,
+and evidence provenance. New providers should run the reusable provider
+conformance tests before registration.</p>
+<h2 id="17-operational-boundaries">17. Operational Boundaries<a class="headerlink" href="#17-operational-boundaries" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Treat domain packs, policies, provider/model versions, and framework
+    manifests as immutable, private, client-specific deployment inputs.</li>
+<li>Bind requests, metadata, reviews, feedback, artifacts, replay, events, and
+    storage to the same verified client, configuration digest, and contract.</li>
+<li>Pass provider credentials at runtime and keep them out of manifests, logs,
+  traces, and review data.</li>
+<li>Treat <code>domain_scope</code> only as business filtering, never authorization.</li>
+<li>Use <code>SqliteClientStore</code> for the transactional single-instance baseline and a
+    production durable-storage adapter for multi-instance workloads. JSON stores
+    are development/migration compatibility adapters only.</li>
+<li>Run migration dry first, quarantine unprovable ownership, canary one client,
+    and verify rollback before client-by-client production migration.</li>
+<li>Check provider failure retryability and use bounded retry behavior.</li>
+<li>Review redacted artifact output against organizational data requirements.</li>
+<li>Calibrate policy thresholds using representative evaluation data rather than
+  changing them to make individual fixtures pass.</li>
+</ul>
+<h3 id="171-identity-and-roles">17.1 Identity and roles<a class="headerlink" href="#171-identity-and-roles" title="Permanent link">&para;</a></h3>
+<p>OIDC validation covers signature, algorithm allowlist, issuer, audience,
+expiry, issued-at time, subject, <code>org_id</code>, and non-empty roles. The verified
+<code>org_id</code> must equal the manifest client. Grant only the required roles:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Permitted operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolver</code></td>
+<td>Resolve an intent in the bound deployment.</td>
+</tr>
+<tr>
+<td><code>reviewer</code></td>
+<td>Create, inspect, decide, re-resolve, and archive review cases.</td>
+</tr>
+<tr>
+<td><code>replayer</code></td>
+<td>Replay a bound extracted-intent artifact; <code>resolver</code> is also required.</td>
+</tr>
+<tr>
+<td><code>exporter</code></td>
+<td>Persist and download the canonical structured-intent artifact.</td>
+</tr>
+<tr>
+<td><code>migration-admin</code></td>
+<td>Run client-data migration and rollback operations.</td>
+</tr>
+</tbody>
+</table>
+<p>Service constructors call centralized authorization and reject mismatched
+clients or missing roles. Request metadata, <code>domain_scope</code>, object identifiers,
+and storage paths cannot elevate permission.</p>
+<h3 id="172-legacy-migration">17.2 Legacy migration<a class="headerlink" href="#172-legacy-migration" title="Permanent link">&para;</a></h3>
+<p>Migration is dry-run-first and requires an explicit operator subject, target
+client, deployment manifest, and destination inside the bound storage root:</p>
+<pre><code class="language-powershell">$env:ITIRF_DEPLOYMENT_ROOT = &quot;C:\deployments\client-a&quot;
+$env:ITIRF_DATA_ROOT = &quot;D:\itirf-data&quot;
+$env:ITIRF_OPERATOR_SUBJECT = &quot;migration-operator-123&quot;
+itirf migrate-client-data reviews legacy-reviews.json `
+    D:\itirf-data\client-a\reviews.json --client-id client-a
+itirf migrate-client-data reviews legacy-reviews.json `
+    D:\itirf-data\client-a\reviews.json --client-id client-a --canary --apply
+</code></pre>
+<p>Review the source digest, backup digest, counts, and quarantine report. Any
+record whose ownership cannot be proven blocks destination replacement. After
+canary verification, rehearse rollback with the generated report before
+migrating each remaining client separately. See <a href="MIGRATIONS.md">MIGRATIONS.md</a>.</p>
+<h3 id="173-production-release-evidence">17.3 Production release evidence<a class="headerlink" href="#173-production-release-evidence" title="Permanent link">&para;</a></h3>
+<p>Version <code>0.9.0</code> is a breaking preview. Before <code>1.0.0</code>, fill a per-client copy of
+<code>PRODUCTION_RELEASE_EVIDENCE.template.json</code> and validate it against the same
+deployment root:</p>
+<pre><code class="language-powershell">itirf validate-release-evidence production-evidence.json
+</code></pre>
+<p>The gate requires approved production storage and encryption, tested backup
+restore, canary and rollback evidence, named client acceptance, an independent
+security report, report digests, and zero unresolved high or critical findings.
+Repository tests cannot substitute for those external attestations.</p>
+<h2 id="18-troubleshooting">18. Troubleshooting<a class="headerlink" href="#18-troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PackCompileError</code></td>
+<td>Missing file, invalid JSON, unknown field, or bad reference.</td>
+<td>Read the path/message, fix the pack, and rerun validation.</td>
+</tr>
+<tr>
+<td><code>an extraction provider is required</code></td>
+<td>Builder has no provider.</td>
+<td>Call <code>with_provider()</code> or select one from a configured registry.</td>
+</tr>
+<tr>
+<td><code>at least one domain pack is required</code></td>
+<td>Builder has no domains.</td>
+<td>Compile and add at least one pack.</td>
+</tr>
+<tr>
+<td><code>unknown provider</code></td>
+<td>Registration name is absent.</td>
+<td>Inspect <code>registry.available()</code> and registration spelling.</td>
+</tr>
+<tr>
+<td><code>ProviderConfigurationError</code></td>
+<td>Required adapter setting is missing.</td>
+<td>Supply runtime configuration, never manifest credentials.</td>
+</tr>
+<tr>
+<td><code>ProviderUnavailableError</code></td>
+<td>Lazy adapter or optional dependency cannot load.</td>
+<td>Install the relevant extra and verify its runtime service/model.</td>
+</tr>
+<tr>
+<td><code>NEEDS_HUMAN_REVIEW</code></td>
+<td>Hard ambiguity, component floor, or threshold blocked acceptance.</td>
+<td>Inspect findings, suggestions, confidence components, and trace.</td>
+</tr>
+<tr>
+<td>Unexpected cross-domain ambiguity</td>
+<td>Input matches several loaded domains.</td>
+<td>Pass a valid <code>domain_scope</code> when the caller knows the boundary.</td>
+</tr>
+<tr>
+<td>Feedback has no visible effect</td>
+<td>Target ID/type mismatch or policy clamp.</td>
+<td>Inspect the adjustment, policy bounds, and decision-trace evidence.</td>
+</tr>
+<tr>
+<td>Replay differs</td>
+<td>Runtime bundle, scope, or extraction differs.</td>
+<td>Compare configuration digests and semantic-diff the artifacts.</td>
+</tr>
+<tr>
+<td>Principal mismatch or unauthorized operation</td>
+<td>JWT client or roles do not match the deployment/operation.</td>
+<td>Verify OIDC <code>org_id</code>, deployment binding, and least-privilege role mapping; do not override identity.</td>
+</tr>
+<tr>
+<td>Startup readiness fails</td>
+<td>Manifest, storage, OIDC, or JWKS is unavailable or inconsistent.</td>
+<td>Correct the deployment input; never bypass readiness in production.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="19-source-map">19. Source Map<a class="headerlink" href="#19-source-map" title="Permanent link">&para;</a></h2>
+<p>Use these modules when extending or diagnosing behavior:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public exports</td>
+<td><code>itirf.__init__</code></td>
+</tr>
+<tr>
+<td>Requests and result contracts</td>
+<td><code>itirf.contracts</code></td>
+</tr>
+<tr>
+<td>Framework builder/runtime</td>
+<td><code>itirf.framework</code></td>
+</tr>
+<tr>
+<td>Deterministic processing</td>
+<td><code>itirf.pipeline</code>, <code>itirf.kernel</code></td>
+</tr>
+<tr>
+<td>JSON compilation</td>
+<td><code>itirf.configuration</code></td>
+</tr>
+<tr>
+<td>Runtime composition</td>
+<td><code>itirf.composition</code></td>
+</tr>
+<tr>
+<td>Decision policy</td>
+<td><code>itirf.policy</code></td>
+</tr>
+<tr>
+<td>Providers and adapters</td>
+<td><code>itirf.providers</code>, <code>itirf.adapters</code>, <code>itirf.ports</code></td>
+</tr>
+<tr>
+<td>Review and feedback</td>
+<td><code>itirf.review</code>, <code>itirf.feedback</code></td>
+</tr>
+<tr>
+<td>Client identity and authorization</td>
+<td><code>itirf.contracts</code>, <code>itirf.auth</code></td>
+</tr>
+<tr>
+<td>Client storage and migration</td>
+<td><code>itirf.storage</code>, <code>itirf.sqlite_storage</code>, <code>itirf.migration</code></td>
+</tr>
+<tr>
+<td>Artifacts, export, and replay</td>
+<td><code>itirf.serialization</code>, <code>itirf.artifact_store</code>, <code>itirf.exporting</code>, <code>itirf.replay</code></td>
+</tr>
+<tr>
+<td>Readiness and release governance</td>
+<td><code>itirf.readiness</code>, <code>itirf.governance</code></td>
+</tr>
+<tr>
+<td>Evaluation and performance</td>
+<td><code>itirf.evaluation</code>, <code>itirf.benchmark</code></td>
+</tr>
+<tr>
+<td>Operator CLI</td>
+<td><code>itirf.cli</code></td>
+</tr>
+</tbody>
+</table>
+<p>The test suite is the executable behavior reference for these contracts.</p></main>
+</body>
+</html>

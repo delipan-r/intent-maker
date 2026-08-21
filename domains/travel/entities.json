@@ -1,0 +1,4 @@
+[
+  {"name": "traveler_id", "type": "string", "description": "Traveler identifier"},
+  {"name": "departure_date", "type": "date", "description": "Travel departure date"}
+]

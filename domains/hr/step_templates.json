@@ -1,0 +1,20 @@
+{
+  "open_hr_workspace": [
+    {"intent": "navigate", "target": "HR workspace"}
+  ],
+  "employee_onboarding": [
+    {"include": "open_hr_workspace"},
+    {"intent": "enter_data", "target": "employee details"},
+    {"intent": "submit", "target": "employee onboarding"}
+  ],
+  "leave_request": [
+    {"include": "open_hr_workspace"},
+    {"intent": "enter_data", "target": "leave details"},
+    {"intent": "submit", "target": "leave request"}
+  ],
+  "employee_termination": [
+    {"include": "open_hr_workspace"},
+    {"intent": "select", "target": "employee"},
+    {"intent": "submit", "target": "employee termination"}
+  ]
+}

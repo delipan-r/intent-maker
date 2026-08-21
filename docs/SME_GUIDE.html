@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="IntentMaker tools/render_guides.py">
+  <title>Sme Guide</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #17212b;
+  --muted: #566573;
+  --teal: #087f70;
+  --teal-soft: #e4f5f1;
+  --blue: #1769aa;
+  --blue-soft: #e8f2fb;
+  --coral: #c44f4f;
+  --coral-soft: #fff0ed;
+  --gold: #a96d08;
+  --gold-soft: #fff6d9;
+  --line: #cbd6dd;
+  --code: #fff5d6;
+  --page: #ffffff;
+  --canvas: #eaf1f5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+::selection { color: #ffffff; background: var(--blue); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+main {
+  position: relative;
+  overflow: hidden;
+  width: min(100% - 32px, 1040px);
+  margin: 32px auto;
+  padding: clamp(28px, 5vw, 72px);
+  background: var(--page);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px rgb(23 33 43 / 8%);
+}
+main::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  content: "";
+  background: linear-gradient(90deg, var(--teal) 0 28%, var(--blue) 28% 55%, var(--coral) 55% 78%, var(--gold) 78% 100%);
+}
+h1, h2, h3 {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.2;
+  letter-spacing: 0;
+  scroll-margin-top: 20px;
+}
+h1 { margin-top: 0; color: #123c3a; font-size: 2.35rem; border-bottom: 4px solid var(--teal); padding-bottom: 16px; }
+h2 { margin-top: 2.3em; color: var(--blue); font-size: 1.65rem; border-bottom: 2px solid currentColor; padding-bottom: 8px; }
+h2:nth-of-type(4n + 2) { color: var(--teal); }
+h2:nth-of-type(4n + 3) { color: var(--coral); }
+h2:nth-of-type(4n) { color: var(--gold); }
+h3 { margin-top: 1.8em; color: #a33e3e; font-size: 1.25rem; }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--coral); }
+code, pre { font-family: Consolas, "Courier New", monospace; }
+code { padding: 0.12em 0.3em; color: #714b00; background: var(--code); border-radius: 3px; font-size: 0.9em; }
+pre { overflow-x: auto; padding: 18px; background: #172b35; color: #eef7f6; border-left: 5px solid var(--coral); }
+pre code { padding: 0; color: inherit; background: transparent; }
+table { width: 100%; margin: 1.5em 0; border-collapse: collapse; font-size: 0.94em; }
+th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: #ffffff; background: #24566f; font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+tbody tr:nth-child(odd) { background: #f2faf8; }
+tbody tr:nth-child(even) { background: #fffaf0; }
+tbody td:first-child { border-left: 3px solid var(--teal); font-weight: 600; }
+blockquote { margin-left: 0; padding: 8px 20px; border-left: 4px solid var(--blue); background: var(--blue-soft); }
+li { margin: 0.3em 0; }
+.toc { margin: 28px 0 40px; padding: 18px 24px; border: 1px solid #bed5e8; border-left: 5px solid var(--blue); background: var(--blue-soft); }
+.toc ul { columns: 2; padding-left: 20px; }
+.toc li { break-inside: avoid; }
+.toc a { color: var(--ink); }
+.callout {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border: 1px solid;
+  border-left-width: 6px;
+  box-shadow: 0 5px 16px rgb(23 33 43 / 7%);
+}
+.callout strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 1.08rem;
+}
+.callout p { margin: 6px 0 0; }
+.callout--output { color: #104941; border-color: #8ccfc2; border-left-color: var(--teal); background: var(--teal-soft); }
+.callout--future { color: #713838; border-color: #efb7aa; border-left-color: var(--coral); background: var(--coral-soft); }
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  main { width: 100%; margin: 0; padding: 24px 18px 48px; border: 0; box-shadow: none; }
+  h1 { font-size: 1.9rem; }
+  .toc ul { columns: 1; }
+  table { display: block; overflow-x: auto; white-space: normal; }
+}
+@media print {
+  body { background: white; font-size: 11pt; }
+  main { width: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  .toc { break-after: page; }
+  a { color: inherit; }
+  main::before { display: none; }
+  pre, table, blockquote, .callout { break-inside: avoid; }
+}</style>
+</head>
+<body>
+  <main><div class="toc"><span class="toctitle">Contents</span><ul>
+<li><a href="#intentmaker-sme-guide">IntentMaker SME Guide</a><ul>
+<li><a href="#problem-statement">Problem Statement</a></li>
+<li><a href="#solution">Solution</a></li>
+<li><a href="#high-level-architecture">High-Level Architecture</a></li>
+<li><a href="#ui-correction-and-json-use-cases">UI Correction and JSON Use Cases</a></li>
+<li><a href="#1-your-role-in-intentmaker">1. Your Role in IntentMaker</a></li>
+<li><a href="#2-core-terms">2. Core Terms</a></li>
+<li><a href="#3-how-resolution-works">3. How Resolution Works</a></li>
+<li><a href="#4-before-you-edit">4. Before You Edit</a><ul>
+<li><a href="#41-install-the-local-tools">4.1 Install the local tools</a></li>
+<li><a href="#42-start-from-a-working-pack">4.2 Start from a working pack</a></li>
+<li><a href="#43-use-the-ai-assisted-private-pack-builder">4.3 Use the AI-assisted Private Pack Builder</a></li>
+</ul>
+</li>
+<li><a href="#5-domain-pack-layout">5. Domain Pack Layout</a></li>
+<li><a href="#6-authoring-workflow">6. Authoring Workflow</a></li>
+<li><a href="#7-manifestjson">7. manifest.json</a><ul>
+<li><a href="#versioning-guidance">Versioning guidance</a></li>
+</ul>
+</li>
+<li><a href="#8-vocabularyjson">8. vocabulary.json</a></li>
+<li><a href="#9-phrasesjson">9. phrases.json</a></li>
+<li><a href="#10-entitiesjson">10. entities.json</a></li>
+<li><a href="#11-business_journeysjson">11. business_journeys.json</a><ul>
+<li><a href="#journey-design-checklist">Journey design checklist</a></li>
+</ul>
+</li>
+<li><a href="#12-step_templatesjson">12. step_templates.json</a><ul>
+<li><a href="#reusing-steps-with-includes">Reusing steps with includes</a></li>
+</ul>
+</li>
+<li><a href="#13-fixturesjson">13. fixtures.json</a><ul>
+<li><a href="#fixture-coverage">Fixture coverage</a></li>
+</ul>
+</li>
+<li><a href="#14-validate-and-evaluate">14. Validate and Evaluate</a><ul>
+<li><a href="#141-validate-structure">14.1 Validate structure</a></li>
+<li><a href="#142-run-fixtures">14.2 Run fixtures</a></li>
+<li><a href="#143-evaluate">14.3 Evaluate</a></li>
+</ul>
+</li>
+<li><a href="#15-test-a-raw-intent">15. Test a Raw Intent</a><ul>
+<li><a href="#command-line-example">Command-line example</a></li>
+<li><a href="#review-ui">Review UI</a></li>
+</ul>
+</li>
+<li><a href="#16-understand-outcomes">16. Understand Outcomes</a></li>
+<li><a href="#17-diagnose-review-cases">17. Diagnose Review Cases</a></li>
+<li><a href="#18-use-the-review-ui">18. Use the Review UI</a><ul>
+<li><a href="#181-choose-the-authoritative-source-first">18.1 Choose the authoritative source first</a></li>
+<li><a href="#182-field-by-field-correction-guide">18.2 Field-by-field correction guide</a></li>
+<li><a href="#183-walkthrough-approve-without-corrections">18.3 Walkthrough: approve without corrections</a></li>
+<li><a href="#184-walkthrough-correct-source-text">18.4 Walkthrough: correct source text</a></li>
+<li><a href="#185-walkthrough-correct-domain">18.5 Walkthrough: correct domain</a></li>
+<li><a href="#186-walkthrough-correct-journey">18.6 Walkthrough: correct journey</a></li>
+<li><a href="#187-walkthrough-correct-business-action">18.7 Walkthrough: correct business action</a></li>
+<li><a href="#188-walkthrough-correct-business-object">18.8 Walkthrough: correct business object</a></li>
+<li><a href="#189-walkthrough-correct-expected-outcome">18.9 Walkthrough: correct expected outcome</a></li>
+<li><a href="#1810-walkthrough-combine-corrections">18.10 Walkthrough: combine corrections</a></li>
+<li><a href="#1811-fields-that-cannot-be-corrected-directly">18.11 Fields that cannot be corrected directly</a></li>
+<li><a href="#1812-reject-or-escalate-instead-of-correcting">18.12 Reject or escalate instead of correcting</a></li>
+<li><a href="#resolve-and-create-a-case">Resolve and create a case</a></li>
+<li><a href="#approve">Approve</a></li>
+<li><a href="#apply-corrections-and-export">Apply corrections and export</a></li>
+<li><a href="#reject">Reject</a></li>
+<li><a href="#archive">Archive</a></li>
+</ul>
+</li>
+<li><a href="#19-common-validation-errors">19. Common Validation Errors</a></li>
+<li><a href="#20-quality-checklist">20. Quality Checklist</a></li>
+<li><a href="#21-change-review-guidance">21. Change Review Guidance</a></li>
+<li><a href="#22-when-to-escalate">22. When to Escalate</a></li>
+<li><a href="#23-command-quick-reference">23. Command Quick Reference</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h1 id="intentmaker-sme-guide">IntentMaker SME Guide<a class="headerlink" href="#intentmaker-sme-guide" title="Permanent link">&para;</a></h1>
+<p>This guide is for subject-matter experts, business analysts, QA leads, and
+domain authors who define how natural-language test intents map to business
+journeys. It assumes you can edit JSON files and run basic PowerShell commands.</p>
+<p>For application integration, provider development, deployment, and Python API
+reference, see the <a href="DEVELOPER_GUIDE.html">Developer Guide</a>.</p>
+<div class="callout callout--output">
+  <strong>Single-output contract</strong>
+  <p>The UI produces one downloadable artifact: <code>structured-intent JSON</code>. Downstream eligibility is included inside that artifact, not exported as a second file.</p>
+</div>
+
+<h2 id="problem-statement">Problem Statement<a class="headerlink" href="#problem-statement" title="Permanent link">&para;</a></h2>
+<p>Multiple delivery teams in a QE services company are independently pursuing
+automation-script generation from manual test cases. The implementations may
+serve different clients, but they repeatedly solve the same preliminary
+problems: interpreting inconsistent prose, identifying business intent,
+resolving domain terminology, detecting missing information, and deciding
+whether the test is sufficiently clear to automate. Rebuilding those controls
+for every client increases cost, produces inconsistent outcomes, and makes
+quality governance difficult to scale.</p>
+<p>Playwright 1.56 and later provide agent modes that make generating executable
+scripts increasingly accessible. This reduces the value of building another
+standalone script generator, but it does not establish whether the source test
+case is correct, complete, unambiguous, or aligned with the client's business
+process. A generated script can be syntactically valid while automating the
+wrong behavior.</p>
+<p>The product opportunity is therefore the governed stage before script
+generation. ITIRF accepts either a concise natural-language intent or an entire
+manual test case containing preconditions, actions, data, and expected outcomes.
+Natural Language Processing (NLP) proposes structure; private client knowledge,
+deterministic rules, policy checks, and SME review determine whether that
+structure is trustworthy enough for downstream automation.</p>
+<h2 id="solution">Solution<a class="headerlink" href="#solution" title="Permanent link">&para;</a></h2>
+<p>ITIRF is a reusable, client-isolated QE product that separates business-intent
+resolution from test-script generation. A provider extracts candidate action,
+object, mode, entities, procedural details, and confidence. The deterministic
+kernel normalizes those candidates, ranks only the deployment's private domains
+and journeys, applies ambiguity and confidence policy, and expands approved
+business templates. When evidence is insufficient, the result is held for an
+authenticated SME to approve, correct, or reject.</p>
+<p>Approved corrections never overwrite the original result. ITIRF re-runs the
+governed resolution and stores a separate final result. It then exports
+one client-, configuration-, and contract-bound structured-intent JSON artifact.
+This canonical JSON includes any eligible downstream handoff data and is the
+stable boundary for automation.</p>
+<p>This division gives every delivery team the same governed pre-generation
+workflow while allowing each client to retain private domains, vocabulary,
+journeys, policies, reviews, and artifacts. A future adapter can supply the
+approved structured-intent JSON to Playwright agent workflows without moving
+client interpretation and approval logic into the script generator.</p>
+<table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>ITIRF</th>
+<th>Playwright agent workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interpret manual test-case language</td>
+<td>Yes</td>
+<td>Consumes the approved interpretation.</td>
+</tr>
+<tr>
+<td>Apply client-private domain knowledge</td>
+<td>Yes</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Detect ambiguity and missing business detail</td>
+<td>Yes</td>
+<td>Not the governed source of truth.</td>
+</tr>
+<tr>
+<td>Support SME correction and approval</td>
+<td>Yes</td>
+<td>No.</td>
+</tr>
+<tr>
+<td>Produce traceable structured-intent JSON</td>
+<td>Yes</td>
+<td>Consumes it.</td>
+</tr>
+<tr>
+<td>Generate executable browser automation</td>
+<td>Future adapter boundary only</td>
+<td>Yes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="high-level-architecture">High-Level Architecture<a class="headerlink" href="#high-level-architecture" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">Short intent or complete natural-language test case
+                         |
+                         v
+             NLP extraction provider
+                         |
+                         v
+     Deterministic ITIRF kernel + private client packs
+     normalize -&gt; rank -&gt; policy -&gt; expand
+                         |
+              +----------+----------+
+              |                     |
+              v                     v
+       Accepted result     Authenticated SME review
+                                    |
+                         approve / correct / reject
+                                    |
+                                    v
+                         deterministic re-resolution
+              +---------------------+
+              |
+              v
+        Structured-intent JSON
+  (includes downstream eligibility data)
+              |
+              v
+ Future Playwright 1.56+ agent adapter -&gt; executable test script
+</code></pre>
+<p>OIDC identity and roles protect resolution, review, replay, and export. The
+deployment manifest selects exact private pack and policy versions. Isolated
+review, feedback, artifact, and audit stores retain the client boundary through
+the workflow. Playwright 1.56+ agent-assisted script generation is a future
+downstream integration; it is not implemented by ITIRF <code>0.9.0</code>.</p>
+<div class="callout callout--future">
+  <strong>Future automation boundary</strong>
+  <p>Playwright 1.56+ agent-assisted generation is intentionally downstream. ITIRF ensures that teams supply approved business meaning and one governed JSON contract before executable automation is generated.</p>
+</div>
+
+<h2 id="ui-correction-and-json-use-cases">UI Correction and JSON Use Cases<a class="headerlink" href="#ui-correction-and-json-use-cases" title="Permanent link">&para;</a></h2>
+<p>The UI uses guided controls rather than a raw JSON editor. Corrections are
+recorded as review evidence, then JSON is regenerated only after approved
+re-resolution. The original input, result, and history remain immutable.</p>
+<table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>SME action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear accepted result</td>
+<td>Inspect status, domain, journey, confidence, warnings, and steps.</td>
+<td>No review case is created.</td>
+</tr>
+<tr>
+<td>Review with no correction</td>
+<td>Confirm the proposed meaning against an approved source, record a reason, and approve.</td>
+<td>The unchanged intent can be re-resolved and stored separately.</td>
+</tr>
+<tr>
+<td>Incorrect or unclear source wording</td>
+<td>Correct the source text from the approved requirement or test case.</td>
+<td>The provider extracts the corrected wording again.</td>
+</tr>
+<tr>
+<td>Missing or wrong domain</td>
+<td>Select an available domain confirmed by the approved process source and private manifest.</td>
+<td>Re-resolution is restricted to that configured domain.</td>
+</tr>
+<tr>
+<td>Missing or wrong journey</td>
+<td>Select a journey configured for the chosen domain.</td>
+<td>Its approved action, object, and template semantics are applied.</td>
+</tr>
+<tr>
+<td>Wrong business action</td>
+<td>Enter the normalized action from the journey definition or approved alias.</td>
+<td>The corrected action participates in deterministic journey ranking.</td>
+</tr>
+<tr>
+<td>Wrong business object</td>
+<td>Enter the approved object from the journey, vocabulary, or phrase definition.</td>
+<td>The corrected object participates in domain and journey matching.</td>
+</tr>
+<tr>
+<td>Missing or wrong expected outcome</td>
+<td>Enter the outcome from acceptance criteria or the test-management record.</td>
+<td>The outcome is retained in the final governed intent.</td>
+</tr>
+<tr>
+<td>Several related errors</td>
+<td>Enter all supported corrections before approval.</td>
+<td>Corrections are applied together in a stable order and audited together.</td>
+</tr>
+<tr>
+<td>Requirement is invalid or authority conflicts</td>
+<td>Enter a rejection reason and reject.</td>
+<td>No corrected final JSON is produced.</td>
+</tr>
+<tr>
+<td>Correction cannot resolve safely</td>
+<td>Keep the original case and escalate; do not force approval.</td>
+<td>Failed or ineligible re-resolution does not replace the original result.</td>
+</tr>
+<tr>
+<td>Corrected result is eligible</td>
+<td>Inspect final domain, journey, status, and ordered steps.</td>
+<td>Export the single structured-intent JSON artifact.</td>
+</tr>
+<tr>
+<td>Work is complete</td>
+<td>Archive an approved, resolved, or rejected case.</td>
+<td>History remains available under the client-bound retention policy.</td>
+</tr>
+</tbody>
+</table>
+<p>Domain and journey controls list only values configured in the current private
+deployment. Source text, business action, business object, and expected outcome
+are guided text fields; a blank optional correction means "no correction," not
+"delete this field." Confidence, suggestions, and traces help diagnose a case
+but are not authoritative business sources.</p>
+<h2 id="1-your-role-in-intentmaker">1. Your Role in IntentMaker<a class="headerlink" href="#1-your-role-in-intentmaker" title="Permanent link">&para;</a></h2>
+<p>IntentMaker, also called ITIRF, turns a sentence such as:</p>
+<blockquote>
+<p>Submit an insurance claim</p>
+</blockquote>
+<p>into a structured result containing a business domain, a journey, ordered
+steps, confidence information, and any issues requiring review.</p>
+<p>As a domain author, you own the business meaning:</p>
+<ul>
+<li>which words identify your domain;</li>
+<li>which actions and business objects form supported journeys;</li>
+<li>which steps belong to each journey;</li>
+<li>which entities are required or optional;</li>
+<li>which realistic examples must resolve correctly.</li>
+</ul>
+<p>Developers own provider integration, Python code, runtime composition,
+authentication, deployment, and custom storage or telemetry.</p>
+<p>Each deployment belongs to exactly one client. Work only in the private pack
+and deployment root assigned to that client. Do not copy vocabulary, fixtures,
+reviews, feedback, source intents, artifacts, or evaluation examples between
+clients.</p>
+<h2 id="2-core-terms">2. Core Terms<a class="headerlink" href="#2-core-terms" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Insurance example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain</td>
+<td>A business area containing related processes.</td>
+<td><code>insurance</code></td>
+</tr>
+<tr>
+<td>Journey</td>
+<td>A named business process.</td>
+<td><code>claim_submission</code></td>
+</tr>
+<tr>
+<td>Action</td>
+<td>The normalized operation the user requests.</td>
+<td><code>submit</code></td>
+</tr>
+<tr>
+<td>Business object</td>
+<td>The thing being acted on.</td>
+<td><code>claim</code></td>
+</tr>
+<tr>
+<td>Step</td>
+<td>One ordered activity in a journey.</td>
+<td><code>upload</code> supporting documents</td>
+</tr>
+<tr>
+<td>Entity</td>
+<td>A typed value used by a journey.</td>
+<td><code>claim_id</code></td>
+</tr>
+<tr>
+<td>Vocabulary</td>
+<td>Weighted terms that identify a domain.</td>
+<td><code>claim</code>, <code>policy</code></td>
+</tr>
+<tr>
+<td>Phrase</td>
+<td>A weighted multiword domain signal.</td>
+<td><code>insurance claim</code></td>
+</tr>
+<tr>
+<td>Fixture</td>
+<td>A repeatable example with an expected journey.</td>
+<td>“Submit an insurance claim”</td>
+</tr>
+<tr>
+<td>Provider</td>
+<td>The component that extracts action, object, mode, entities, and confidence from text.</td>
+<td>Mock, OpenAI, Ollama, or GLiNER2</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>Rules for confidence, ambiguity, warnings, and review.</td>
+<td>Default thresholds and component floors</td>
+</tr>
+<tr>
+<td>Domain scope</td>
+<td>A business filter restricting which configured domains can match; it does not authorize client access.</td>
+<td>Only <code>insurance</code></td>
+</tr>
+<tr>
+<td>Review case</td>
+<td>A result that a person must approve or reject.</td>
+<td>An ambiguous claim request</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-how-resolution-works">3. How Resolution Works<a class="headerlink" href="#3-how-resolution-works" title="Permanent link">&para;</a></h2>
+<p>The framework performs these stages:</p>
+<ol>
+<li>A provider extracts an action, business object, intent mode, confidence, and
+   optional entities from the source sentence.</li>
+<li>Domain vocabulary and phrases rank the eligible domains.</li>
+<li>The action and business object rank journeys within the selected domain.</li>
+<li>Policy rules inspect confidence components and ambiguities.</li>
+<li>If accepted, the journey's template expands into ordered steps.</li>
+<li>If unsafe or unclear, the result is routed to human review.</li>
+</ol>
+<p>Domain files strongly influence stages 2, 3, and 5. They cannot repair a
+provider that consistently extracts the wrong meaning; that requires developer
+or model-owner involvement.</p>
+<h2 id="4-before-you-edit">4. Before You Edit<a class="headerlink" href="#4-before-you-edit" title="Permanent link">&para;</a></h2>
+<h3 id="41-install-the-local-tools">4.1 Install the local tools<a class="headerlink" href="#41-install-the-local-tools" title="Permanent link">&para;</a></h3>
+<p>From the repository root in PowerShell:</p>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e &quot;.[review-ui]&quot;
+</code></pre>
+<p>Confirm that the CLI is available:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\itirf.exe --help
+</code></pre>
+<p>The examples below use <code>itirf</code>. If it is not on your path, use
+<code>.\.venv\Scripts\itirf.exe</code> instead.</p>
+<h3 id="42-start-from-a-working-pack">4.2 Start from a working pack<a class="headerlink" href="#42-start-from-a-working-pack" title="Permanent link">&para;</a></h3>
+<p>Your deployment owner may provide private starter packs such as:</p>
+<ul>
+<li><code>domains/insurance</code></li>
+<li><code>domains/customer-management</code></li>
+<li><code>domains/travel</code></li>
+<li><code>domains/hr</code></li>
+</ul>
+<p>Use only a starter pack approved for the same client. Copy it inside that
+client's deployment <code>domains/</code> directory and give it a unique lower-case
+identifier, such as <code>claims-operations</code>. Do not use another client's pack as a
+template. Do not edit generated files under <code>build/</code> or package private packs
+inside the Python distribution.</p>
+<h3 id="43-use-the-ai-assisted-private-pack-builder">4.3 Use the AI-assisted Private Pack Builder<a class="headerlink" href="#43-use-the-ai-assisted-private-pack-builder" title="Permanent link">&para;</a></h3>
+<p>Use the Streamlit <strong>Private Pack Builder</strong> when the client supplies many test
+cases, requirements, glossaries, spreadsheets, or OpenAPI documents. The
+workflow is:</p>
+<ol>
+<li>Create a client-bound draft and upload TXT, Markdown, CSV, JSON, YAML, DOCX,
+   or XLSX source files.</li>
+<li>Inspect parsed sections and their stable evidence IDs.</li>
+<li>Run constrained GLiNER2 for an existing domain, or import AI proposal JSON
+   for a new domain.</li>
+<li>Review every proposed domain, journey, action, object, alias, entity,
+   example, fixture, and template against the quoted client evidence.</li>
+<li>Upload one reviewed-definition JSON artifact. AI confidence is advisory;
+   the reviewed definition is the SME-owned content.</li>
+<li>Inspect the disposition view: accepted AI values, rejected AI values, and
+   values added by the SME.</li>
+<li>Obtain two approvals from distinct subjects on the identical revision.</li>
+<li>Deterministically validate, evaluate, and publish the exact version.</li>
+</ol>
+<p>Uploads are limited to 10 MB per file, 10,000 sections, and 100,000 characters
+per section. Unsafe filenames, mismatched media types, macros, embedded or
+externally linked Office content, spreadsheet formulas, and remote OpenAPI
+references are rejected.</p>
+<p>AI proposals never become runtime ontology directly. An evidence-linked
+proposal must name a displayed section ID and quote text present in that
+section. AI-inferred templates are explicitly marked as requiring SME
+authorship. Reject unsupported concepts rather than editing evidence to make a
+proposal appear grounded.</p>
+<p>The reviewed-definition JSON is a single authoring artifact. A minimal example
+is shown below; real definitions normally add aliases, phrases, entities, and
+fixtures.</p>
+<pre><code class="language-json">{
+  &quot;identifier&quot;: &quot;travel&quot;,
+  &quot;version&quot;: &quot;1.2.0&quot;,
+  &quot;description&quot;: &quot;Approved travel booking journeys&quot;,
+  &quot;vocabulary&quot;: [[&quot;travel&quot;, 5], [&quot;flight&quot;, 4]],
+  &quot;journeys&quot;: [
+    {
+      &quot;identifier&quot;: &quot;flight_booking&quot;,
+      &quot;action&quot;: &quot;book&quot;,
+      &quot;business_object&quot;: &quot;flight&quot;,
+      &quot;steps&quot;: [
+        {&quot;intent&quot;: &quot;navigate&quot;, &quot;target&quot;: &quot;travel search&quot;},
+        {&quot;intent&quot;: &quot;submit&quot;, &quot;target&quot;: &quot;flight booking&quot;}
+      ],
+      &quot;template_id&quot;: &quot;flight_booking&quot;,
+      &quot;priority&quot;: 0,
+      &quot;required_entities&quot;: [],
+      &quot;optional_entities&quot;: [],
+      &quot;description&quot;: &quot;Book an available flight&quot;,
+      &quot;examples&quot;: [&quot;Book a flight&quot;]
+    }
+  ],
+  &quot;action_aliases&quot;: [],
+  &quot;object_aliases&quot;: [],
+  &quot;phrases&quot;: [[&quot;book a flight&quot;, 6]],
+  &quot;entities&quot;: [],
+  &quot;fixtures&quot;: [],
+  &quot;contract_version&quot;: &quot;1.6.0&quot;,
+  &quot;priority&quot;: 0
+}
+</code></pre>
+<p>Versions must use canonical <code>MAJOR.MINOR.PATCH</code> form. Any edit changes the
+revision digest and clears prior approvals. Publication additionally requires
+passing semantic quality gates and records the approvers, evaluation metrics,
+pack digest, checkpoint digest, publisher, and timestamp in release evidence.</p>
+<h2 id="5-domain-pack-layout">5. Domain Pack Layout<a class="headerlink" href="#5-domain-pack-layout" title="Permanent link">&para;</a></h2>
+<p>Each domain has four required JSON files and up to three optional files:</p>
+<pre><code class="language-text">domains/&lt;domain-name&gt;/
+  manifest.json             required: identity, version, aliases
+  vocabulary.json           required: weighted domain terms
+  business_journeys.json    required: supported business processes
+  step_templates.json       required: reusable ordered steps
+  phrases.json              optional: weighted multiword signals
+  entities.json             optional: entity definitions
+  fixtures.json             optional but strongly recommended: tests
+</code></pre>
+<p>JSON rules apply everywhere:</p>
+<ul>
+<li>property names and string values use double quotes;</li>
+<li>comments are not allowed;</li>
+<li>trailing commas are not allowed;</li>
+<li>duplicate property names are rejected;</li>
+<li>unknown fields are rejected;</li>
+<li>identifiers and references are case-sensitive unless stated otherwise.</li>
+</ul>
+<p>Run validation after every small edit. This makes errors easier to locate.</p>
+<h2 id="6-authoring-workflow">6. Authoring Workflow<a class="headerlink" href="#6-authoring-workflow" title="Permanent link">&para;</a></h2>
+<p>Use this loop for a new domain or any meaningful change:</p>
+<ol>
+<li>Define the domain identity in <code>manifest.json</code>.</li>
+<li>Add unique, meaningful signals to <code>vocabulary.json</code> and <code>phrases.json</code>.</li>
+<li>Define entities that journeys can reference.</li>
+<li>Define one journey for each supported action and business-object outcome.</li>
+<li>Define or reuse a step template for every journey.</li>
+<li>Add positive fixtures for every journey and representative wording.</li>
+<li>Validate the pack.</li>
+<li>Run fixtures and inspect metrics.</li>
+<li>Test uncertain wording in the review UI.</li>
+<li>Ask the deployment owner to select the exact new version in the
+  client-bound framework manifest.</li>
+<li>Submit the pack, examples, and evaluation output through the client's
+  approved review channel.</li>
+</ol>
+<p>The following sections describe every file.</p>
+<h2 id="7-manifestjson">7. <code>manifest.json</code><a class="headerlink" href="#7-manifestjson" title="Permanent link">&para;</a></h2>
+<p>The manifest identifies and versions the pack:</p>
+<pre><code class="language-json">{
+  &quot;identifier&quot;: &quot;insurance&quot;,
+  &quot;version&quot;: &quot;1.1.0&quot;,
+  &quot;contract_version&quot;: &quot;1.6.0&quot;,
+  &quot;priority&quot;: 0,
+  &quot;action_aliases&quot;: {
+    &quot;filing&quot;: {
+      &quot;action&quot;: &quot;submit&quot;,
+      &quot;confidence&quot;: 0.85
+    }
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identifier</code></td>
+<td>Yes</td>
+<td>Unique domain name used in scopes and results.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>Yes</td>
+<td>Pack version selected by framework manifests.</td>
+</tr>
+<tr>
+<td><code>contract_version</code></td>
+<td>No</td>
+<td>Contract version; defaults to <code>1.5.0</code>. Supported values are <code>1.5.0</code> and <code>1.6.0</code>.</td>
+</tr>
+<tr>
+<td><code>priority</code></td>
+<td>No</td>
+<td>Integer tie-break priority between domain candidates. Defaults to <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>action_aliases</code></td>
+<td>No</td>
+<td>Maps provider wording to a normalized journey action.</td>
+</tr>
+</tbody>
+</table>
+<p>An alias entry has only:</p>
+<ul>
+<li><code>action</code>: a non-empty normalized action such as <code>submit</code>;</li>
+<li><code>confidence</code>: a numeric confidence supplied for that normalization.</li>
+</ul>
+<p>Alias phrases must not conflict after case normalization. Use aliases for true
+business-language equivalents, not as a general way to raise scores.</p>
+<h3 id="versioning-guidance">Versioning guidance<a class="headerlink" href="#versioning-guidance" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Increment the version whenever a published pack changes.</li>
+<li>Treat an identifier plus version as an immutable release.</li>
+<li>Coordinate version changes with the developer maintaining the framework
+  manifest; it selects exact domain versions.</li>
+<li>Use the contract version already used by current repository packs unless a
+  developer confirms a migration.</li>
+</ul>
+<h2 id="8-vocabularyjson">8. <code>vocabulary.json</code><a class="headerlink" href="#8-vocabularyjson" title="Permanent link">&para;</a></h2>
+<p>Vocabulary is a JSON object mapping one term to a positive integer weight:</p>
+<pre><code class="language-json">{
+  &quot;claim&quot;: 10,
+  &quot;policy&quot;: 10,
+  &quot;insurance&quot;: 8,
+  &quot;premium&quot;: 6,
+  &quot;coverage&quot;: 6
+}
+</code></pre>
+<p>Vocabulary helps rank domains. Follow these rules:</p>
+<ul>
+<li>use terms a user is likely to write;</li>
+<li>prefer words that distinguish this domain from every other loaded domain;</li>
+<li>assign larger weights to stronger domain signals;</li>
+<li>use only positive integers;</li>
+<li>avoid empty, duplicated, or case-only duplicate terms;</li>
+<li>include every journey's business object in either vocabulary or phrases.</li>
+</ul>
+<p>A journey whose business object is not searchable is rejected during
+validation. For example, a journey with <code>"business_object": "claim"</code> requires
+<code>claim</code> to appear in <code>vocabulary.json</code> or <code>phrases.json</code>.</p>
+<p>Avoid adding generic words such as <code>create</code>, <code>update</code>, <code>request</code>, <code>details</code>, or
+<code>submit</code> as strong domain signals. Actions belong in journey matching, while
+vocabulary should distinguish the business area.</p>
+<h2 id="9-phrasesjson">9. <code>phrases.json</code><a class="headerlink" href="#9-phrasesjson" title="Permanent link">&para;</a></h2>
+<p>Phrases use the same positive-integer format as vocabulary but represent
+multiword domain signals:</p>
+<pre><code class="language-json">{
+  &quot;insurance claim&quot;: 10,
+  &quot;policy coverage&quot;: 8
+}
+</code></pre>
+<p>Use phrases when the combined words carry more meaning than each word alone.
+Punctuation-safe matching is built in. Phrase keys are compared without case,
+so case-only duplicates are invalid.</p>
+<p>This file is optional. Use <code>{}</code> or omit the file when the domain has no useful
+phrases.</p>
+<h2 id="10-entitiesjson">10. <code>entities.json</code><a class="headerlink" href="#10-entitiesjson" title="Permanent link">&para;</a></h2>
+<p>Entities describe values that journeys may require or optionally use:</p>
+<pre><code class="language-json">[
+  {
+    &quot;name&quot;: &quot;claim_id&quot;,
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;Stable insurance claim identifier&quot;
+  },
+  {
+    &quot;name&quot;: &quot;policy_number&quot;,
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;Policy associated with the claim&quot;
+  }
+]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Yes</td>
+<td>Unique entity name.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>No</td>
+<td>Non-empty type label; defaults to <code>string</code>.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>No</td>
+<td>Human-readable meaning.</td>
+</tr>
+</tbody>
+</table>
+<p>Entity names must be unique without regard to case. Every name listed in a
+journey's <code>required_entities</code> or <code>optional_entities</code> must be defined here.</p>
+<p>Use required entities only when the journey is unsafe or unusable without the
+value. Missing required entities create a hard ambiguity and route the result
+to review. Optional entities enrich a result without blocking it.</p>
+<p>This file is optional when no journeys reference entities.</p>
+<h2 id="11-business_journeysjson">11. <code>business_journeys.json</code><a class="headerlink" href="#11-business_journeysjson" title="Permanent link">&para;</a></h2>
+<p>This non-empty array defines supported business processes:</p>
+<pre><code class="language-json">[
+  {
+    &quot;identifier&quot;: &quot;claim_submission&quot;,
+    &quot;action&quot;: &quot;submit&quot;,
+    &quot;business_object&quot;: &quot;claim&quot;,
+    &quot;template&quot;: &quot;claim_submission&quot;,
+    &quot;priority&quot;: 10,
+    &quot;required_entities&quot;: [],
+    &quot;optional_entities&quot;: [&quot;claim_id&quot;, &quot;policy_number&quot;]
+  }
+]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identifier</code></td>
+<td>Yes</td>
+<td>Unique journey name within the domain.</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>Yes</td>
+<td>Normalized action expected from extraction.</td>
+</tr>
+<tr>
+<td><code>business_object</code></td>
+<td>Yes</td>
+<td>Object expected from extraction and searchable in the pack.</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>Yes</td>
+<td>Existing key in <code>step_templates.json</code>.</td>
+</tr>
+<tr>
+<td><code>priority</code></td>
+<td>No</td>
+<td>Integer tie-break priority; defaults to <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>required_entities</code></td>
+<td>No</td>
+<td>Entity names whose absence blocks acceptance.</td>
+</tr>
+<tr>
+<td><code>optional_entities</code></td>
+<td>No</td>
+<td>Entity names that enrich the journey.</td>
+</tr>
+</tbody>
+</table>
+<p>Journey identifiers are unique without regard to case. Two journeys cannot
+have the same action, business object, and priority; that creates an ambiguous
+priority and is rejected.</p>
+<h3 id="journey-design-checklist">Journey design checklist<a class="headerlink" href="#journey-design-checklist" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The identifier describes one stable business outcome.</li>
+<li>The action is a normalized verb, not a sentence.</li>
+<li>The business object is a stable noun used by real users.</li>
+<li>The object appears in vocabulary or phrases.</li>
+<li>The referenced template exists and represents the process.</li>
+<li>Required entities are truly blocking.</li>
+<li>Fixtures cover the action-object combination.</li>
+</ul>
+<p>Priority breaks ties; it should not replace clear journey definitions. If two
+journeys share the same action and object but differ only by subtle context,
+discuss provider extraction or additional entities with a developer.</p>
+<h2 id="12-step_templatesjson">12. <code>step_templates.json</code><a class="headerlink" href="#12-step_templatesjson" title="Permanent link">&para;</a></h2>
+<p>Templates map a template identifier to a non-empty ordered list of steps:</p>
+<pre><code class="language-json">{
+  &quot;claim_submission&quot;: [
+    {&quot;intent&quot;: &quot;navigate&quot;, &quot;target&quot;: &quot;claim submission&quot;},
+    {&quot;intent&quot;: &quot;enter_data&quot;, &quot;target&quot;: &quot;claim details&quot;},
+    {&quot;intent&quot;: &quot;upload&quot;, &quot;target&quot;: &quot;supporting documents&quot;},
+    {&quot;intent&quot;: &quot;submit&quot;, &quot;target&quot;: &quot;insurance claim&quot;}
+  ]
+}
+</code></pre>
+<p>A normal step has:</p>
+<ul>
+<li><code>intent</code>: required, non-empty activity name;</li>
+<li><code>target</code>: optional string describing what the activity operates on.</li>
+</ul>
+<p>Use stable, reusable intent names such as <code>navigate</code>, <code>enter_data</code>, <code>validate</code>,
+<code>upload</code>, and <code>submit</code>. Targets should describe business meaning rather than a
+fragile screen coordinate or selector.</p>
+<h3 id="reusing-steps-with-includes">Reusing steps with includes<a class="headerlink" href="#reusing-steps-with-includes" title="Permanent link">&para;</a></h3>
+<p>One template can include another:</p>
+<pre><code class="language-json">{
+  &quot;shared_validation&quot;: [
+    {&quot;intent&quot;: &quot;validate&quot;, &quot;target&quot;: &quot;required fields&quot;}
+  ],
+  &quot;claim_submission&quot;: [
+    {&quot;intent&quot;: &quot;navigate&quot;, &quot;target&quot;: &quot;claim submission&quot;},
+    {&quot;include&quot;: &quot;shared_validation&quot;},
+    {&quot;intent&quot;: &quot;submit&quot;, &quot;target&quot;: &quot;insurance claim&quot;}
+  ]
+}
+</code></pre>
+<p>An include object may contain only <code>include</code>. Included steps are expanded at
+compile time. Missing templates, empty templates, and circular chains such as
+<code>A -&gt; B -&gt; A</code> are rejected.</p>
+<h2 id="13-fixturesjson">13. <code>fixtures.json</code><a class="headerlink" href="#13-fixturesjson" title="Permanent link">&para;</a></h2>
+<p>Fixtures are deterministic examples used by <code>run-fixtures</code> and <code>evaluate</code>:</p>
+<pre><code class="language-json">[
+  {
+    &quot;text&quot;: &quot;Submit an insurance claim&quot;,
+    &quot;expected_journey&quot;: &quot;claim_submission&quot;,
+    &quot;business_action&quot;: &quot;submit&quot;,
+    &quot;business_object&quot;: &quot;claim&quot;,
+    &quot;intent_mode&quot;: &quot;HIGH_LEVEL_JOURNEY&quot;
+  }
+]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>Yes</td>
+<td>Natural-language example.</td>
+</tr>
+<tr>
+<td><code>expected_journey</code></td>
+<td>Yes</td>
+<td>Journey that must be selected.</td>
+</tr>
+<tr>
+<td><code>business_action</code></td>
+<td>Yes</td>
+<td>Deterministic extracted action for this fixture.</td>
+</tr>
+<tr>
+<td><code>business_object</code></td>
+<td>Yes</td>
+<td>Deterministic extracted object for this fixture.</td>
+</tr>
+<tr>
+<td><code>intent_mode</code></td>
+<td>No</td>
+<td>Defaults to <code>HIGH_LEVEL_JOURNEY</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Valid modes are:</p>
+<ul>
+<li><code>HIGH_LEVEL_JOURNEY</code>: resolve a business journey and expand its template;</li>
+<li><code>DETAILED_PROCEDURAL</code>: preserve detailed provider steps;</li>
+<li><code>MIXED</code>: merge high-level and detailed intent information.</li>
+</ul>
+<p>Fixtures do not test how a live model extracts the action and object. The CLI
+creates a deterministic fixture provider from the values in each fixture and
+then tests domain/journey resolution. Live-provider behavior requires separate
+integration tests owned with developers.</p>
+<h3 id="fixture-coverage">Fixture coverage<a class="headerlink" href="#fixture-coverage" title="Permanent link">&para;</a></h3>
+<p>At minimum, add:</p>
+<ul>
+<li>one clear fixture for every journey;</li>
+<li>common approved wording variants;</li>
+<li>wording containing the domain's strongest vocabulary and phrases;</li>
+<li>modes that the journey is expected to support.</li>
+</ul>
+<p>Keep ambiguous, unsupported, and negative examples in a separately agreed
+evaluation process; the built-in domain fixture command expects each fixture
+to produce <code>PASSED</code> and its named journey.</p>
+<h2 id="14-validate-and-evaluate">14. Validate and Evaluate<a class="headerlink" href="#14-validate-and-evaluate" title="Permanent link">&para;</a></h2>
+<h3 id="141-validate-structure">14.1 Validate structure<a class="headerlink" href="#141-validate-structure" title="Permanent link">&para;</a></h3>
+<pre><code class="language-powershell">itirf validate-domain domains/insurance
+</code></pre>
+<p>Success is machine-readable JSON:</p>
+<pre><code class="language-json">{&quot;identifier&quot;: &quot;insurance&quot;, &quot;valid&quot;: true, &quot;version&quot;: &quot;1.1.0&quot;}
+</code></pre>
+<p>Failure is JSON on the error stream and returns exit code <code>2</code>. Fix the named
+path and message before continuing.</p>
+<h3 id="142-run-fixtures">14.2 Run fixtures<a class="headerlink" href="#142-run-fixtures" title="Permanent link">&para;</a></h3>
+<pre><code class="language-powershell">itirf run-fixtures domains/insurance
+</code></pre>
+<p>The current insurance pack reports:</p>
+<pre><code class="language-json">{
+  &quot;case_count&quot;: 2,
+  &quot;confidence_brier_score&quot;: 0.0025,
+  &quot;domain_accuracy&quot;: 1.0,
+  &quot;false_pass_rate&quot;: 0.0,
+  &quot;false_review_rate&quot;: 0.0,
+  &quot;journey_accuracy&quot;: 1.0
+}
+</code></pre>
+<p>Interpret the fields as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>case_count</code></td>
+<td>Number of fixtures evaluated.</td>
+</tr>
+<tr>
+<td><code>domain_accuracy</code></td>
+<td>Fraction selecting the expected domain.</td>
+</tr>
+<tr>
+<td><code>journey_accuracy</code></td>
+<td>Fraction selecting the expected journey.</td>
+</tr>
+<tr>
+<td><code>false_pass_rate</code></td>
+<td>Fraction incorrectly accepted against expected status.</td>
+</tr>
+<tr>
+<td><code>false_review_rate</code></td>
+<td>Fraction incorrectly sent to review.</td>
+</tr>
+<tr>
+<td><code>confidence_brier_score</code></td>
+<td>Calibration error; lower is better for this dataset.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="143-evaluate">14.3 Evaluate<a class="headerlink" href="#143-evaluate" title="Permanent link">&para;</a></h3>
+<pre><code class="language-powershell">itirf evaluate domains/insurance
+</code></pre>
+<p>In version <code>0.9.0</code>, <code>evaluate</code> runs the same domain-fixture evaluation path as
+<code>run-fixtures</code>. It does not accept <code>--policy</code>. Developers can use the Python
+evaluation API for custom cross-domain cases and expected statuses.</p>
+<h2 id="15-test-a-raw-intent">15. Test a Raw Intent<a class="headerlink" href="#15-test-a-raw-intent" title="Permanent link">&para;</a></h2>
+<p>The CLI has no <code>resolve</code> command. Use one of these supported paths.</p>
+<h3 id="command-line-example">Command-line example<a class="headerlink" href="#command-line-example" title="Permanent link">&para;</a></h3>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;$PWD\src&quot;
+python app.py &quot;Verify insurance claim submission is successful&quot;
+</code></pre>
+<p>The checked-in <code>app.py</code> is an insurance example, not a general authoring UI.</p>
+<h3 id="review-ui">Review UI<a class="headerlink" href="#review-ui" title="Permanent link">&para;</a></h3>
+<pre><code class="language-powershell">$env:ITIRF_DEPLOYMENT_ROOT = &quot;C:\deployments\client-a&quot;
+$env:ITIRF_DATA_ROOT = &quot;D:\itirf-data&quot;
+$env:ITIRF_OIDC_ISSUER = &quot;https://identity.example.com&quot;
+$env:ITIRF_OIDC_AUDIENCE = &quot;itirf-client-a&quot;
+$env:ITIRF_OIDC_JWKS_URL = &quot;https://identity.example.com/.well-known/jwks.json&quot;
+streamlit run streamlit_app.py
+</code></pre>
+<p>Open the UI through the approved authentication proxy. The signed identity
+must belong to the manifest-bound client and include the roles needed for the
+action. There is no client or reviewer selector. The UI loads only packs named
+at exact versions by that client's manifest. Enter an intent, select
+<strong>Resolve</strong>, and inspect:</p>
+<ul>
+<li>conversion status;</li>
+<li>selected domain and journey;</li>
+<li>overall confidence;</li>
+<li>ambiguity codes;</li>
+<li>suggested values;</li>
+<li>expanded step intents.</li>
+</ul>
+<p>The UI does not expose every trace or result field. Ask a developer for the
+full serialized result when deeper evidence is needed.</p>
+<h2 id="16-understand-outcomes">16. Understand Outcomes<a class="headerlink" href="#16-understand-outcomes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>SME action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PASSED</code></td>
+<td>The policy accepted the domain and journey.</td>
+<td>Confirm the business meaning and steps are correct.</td>
+</tr>
+<tr>
+<td><code>PASSED_WITH_WARNING</code></td>
+<td>The result is accepted but has a soft finding.</td>
+<td>Review the warning and decide whether downstream use is appropriate.</td>
+</tr>
+<tr>
+<td><code>NEEDS_HUMAN_REVIEW</code></td>
+<td>A hard ambiguity, low component, or threshold blocked acceptance.</td>
+<td>Review suggestions and evidence; correct or reject the case.</td>
+</tr>
+<tr>
+<td><code>PROVIDER_FAILURE</code></td>
+<td>The extraction provider failed.</td>
+<td>Escalate service, credential, model-output, or retry issues to a developer.</td>
+</tr>
+</tbody>
+</table>
+<p>Confidence has extraction, domain, journey, and overall components. The
+default policy uses an overall pass threshold of <code>0.9</code>, a review threshold of
+<code>0.8</code>, and component floors of <code>0.7</code>. A high overall score does not override a
+hard ambiguity or a failed component floor.</p>
+<p>Do not tune vocabulary or policy merely to push one score above a threshold.
+Use a representative fixture/evaluation set and investigate the failed stage.</p>
+<h2 id="17-diagnose-review-cases">17. Diagnose Review Cases<a class="headerlink" href="#17-diagnose-review-cases" title="Permanent link">&para;</a></h2>
+<p>Use this order:</p>
+<ol>
+<li>Read the conversion status.</li>
+<li>Check whether domain and journey are present.</li>
+<li>Read ambiguity codes and suggestions.</li>
+<li>Compare extraction terms to the journey's action and object.</li>
+<li>Confirm the object is searchable in vocabulary or phrases.</li>
+<li>Confirm required entities are present or truly required.</li>
+<li>Check for another domain or journey with a similar signal.</li>
+<li>Inspect the full trace with a developer when the visible result is not
+   enough.</li>
+</ol>
+<p>Common findings:</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Typical cause</th>
+<th>Appropriate response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MISSING_BUSINESS_ACTION</code></td>
+<td>Provider found no usable action.</td>
+<td>Add a genuine action alias or escalate extraction quality.</td>
+</tr>
+<tr>
+<td><code>MISSING_BUSINESS_OBJECT</code></td>
+<td>Provider found no usable object.</td>
+<td>Clarify input wording; verify provider extraction and domain terminology.</td>
+</tr>
+<tr>
+<td><code>MULTIPLE_DOMAIN_MATCH</code></td>
+<td>Several domains have close signals.</td>
+<td>Use a caller domain scope or improve distinctive terminology.</td>
+</tr>
+<tr>
+<td><code>MULTIPLE_JOURNEY_MATCH</code></td>
+<td>Several journeys match too closely.</td>
+<td>Review action/object design and priorities; do not hide a real ambiguity.</td>
+</tr>
+<tr>
+<td><code>MISSING_REQUIRED_ENTITY</code></td>
+<td>A required value was not extracted.</td>
+<td>Supply it, make it optional if non-blocking, or improve entity extraction.</td>
+</tr>
+<tr>
+<td><code>MISSING_PROCEDURAL_STEPS</code></td>
+<td>Detailed or mixed mode lacks required steps.</td>
+<td>Correct the provider input/mode or escalate to provider owners.</td>
+</tr>
+<tr>
+<td><code>PROCEDURAL_TEMPLATE_CONFLICT</code></td>
+<td>Provider and template details conflict.</td>
+<td>Review template meaning and extracted steps with a developer.</td>
+</tr>
+<tr>
+<td><code>INSUFFICIENT_DETAIL</code></td>
+<td>The intent lacks useful procedural detail.</td>
+<td>Ask for clarification or accept the warning according to process.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="18-use-the-review-ui">18. Use the Review UI<a class="headerlink" href="#18-use-the-review-ui" title="Permanent link">&para;</a></h2>
+<p>The bundled UI supports one active result and case in the current browser
+session. Review actions use the authenticated subject for audit history; never
+share accounts or bearer tokens.</p>
+<p>The identity needs <code>resolver</code> to resolve, <code>reviewer</code> to manage cases, and
+<code>exporter</code> to export final artifacts. Missing roles fail closed; ask the
+deployment owner for least-privilege access rather than changing request data.</p>
+<h3 id="181-choose-the-authoritative-source-first">18.1 Choose the authoritative source first<a class="headerlink" href="#181-choose-the-authoritative-source-first" title="Permanent link">&para;</a></h3>
+<p>Do not correct a field from memory or simply accept the highest UI suggestion.
+Use the first applicable approved source in this order:</p>
+<ol>
+<li>The client-approved requirement, user story, acceptance criteria, or test
+  case in the system of record.</li>
+<li>The client's approved business-process repository or named process owner.</li>
+<li>The current private domain pack selected by the deployment manifest:
+  - <code>manifest.json</code> for the domain identity and approved action aliases;
+  - <code>business_journeys.json</code> for journey, action, business object, and entity
+    requirements;
+  - <code>vocabulary.json</code> and <code>phrases.json</code> for approved domain and object terms;
+  - <code>step_templates.json</code> for ordered business steps;
+  - <code>entities.json</code> for entity names and meanings.</li>
+<li>Provider evidence, confidence, suggestions, ambiguities, and trace for
+  diagnosis only. These can identify what may be wrong but cannot establish
+  the correct business answer.</li>
+</ol>
+<p>Use only sources belonging to the current client and approved pack version.
+Never consult another client's pack, review, feedback, artifact, or example.
+When two approved sources disagree, reject or pause the case and ask the source
+owners to resolve the conflict.</p>
+<h3 id="182-field-by-field-correction-guide">18.2 Field-by-field correction guide<a class="headerlink" href="#182-field-by-field-correction-guide" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>UI field</th>
+<th>Correct it when</th>
+<th>Source to consult</th>
+<th>Incorrect or missing example</th>
+<th>Example correction</th>
+<th>Decision reason evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corrected source text</strong></td>
+<td>The submitted wording has a typo, omits a material condition, or differs from the approved test case.</td>
+<td>Requirement, user story, acceptance criteria, or test-management record.</td>
+<td><code>Update cliam CLM-100</code></td>
+<td><code>Update insurance claim CLM-100</code></td>
+<td>Record the requirement/test-case ID and the corrected clause.</td>
+</tr>
+<tr>
+<td><strong>Corrected domain</strong></td>
+<td>The result chose the wrong business area or could not select one.</td>
+<td>Approved process repository, process owner, and private domain <code>manifest.json</code>.</td>
+<td>Result: <code>customer-management</code>; requirement concerns a policy claim.</td>
+<td><code>insurance</code></td>
+<td>Record the process reference and manifest domain identifier.</td>
+</tr>
+<tr>
+<td><strong>Corrected journey</strong></td>
+<td>The domain is right but the selected process outcome is wrong or missing.</td>
+<td><code>business_journeys.json</code> in the selected private domain and the approved process definition.</td>
+<td>Result: <code>claim_submission</code>; requirement updates an existing claim.</td>
+<td><code>claim_update</code></td>
+<td>Record the journey identifier and process/requirement reference.</td>
+</tr>
+<tr>
+<td><strong>Corrected business action</strong></td>
+<td>The provider normalized the verb incorrectly and no selected journey correction already supplies the intended semantics.</td>
+<td>Journey <code>action</code>, approved <code>action_aliases</code>, and requirement wording.</td>
+<td>Extracted intent means <code>submit</code>; approved process says amend an existing record.</td>
+<td><code>update</code></td>
+<td>Record the journey action or alias and source clause.</td>
+</tr>
+<tr>
+<td><strong>Corrected business object</strong></td>
+<td>The provider identified the wrong object or used wording not matching the approved domain model.</td>
+<td>Journey <code>business_object</code>, <code>vocabulary.json</code>, <code>phrases.json</code>, and process glossary.</td>
+<td>Extracted object: <code>policy</code>; test acts on a claim.</td>
+<td><code>claim</code></td>
+<td>Record the journey/object definition and glossary reference.</td>
+</tr>
+<tr>
+<td><strong>Corrected expected outcome</strong></td>
+<td>The outcome is missing, too vague, or conflicts with acceptance criteria.</td>
+<td>Approved acceptance criteria or expected result in the test-management record.</td>
+<td><code>Request succeeds</code></td>
+<td><code>Claim status changes to Submitted and a confirmation is displayed</code></td>
+<td>Record the acceptance-criterion/test-step ID.</td>
+</tr>
+</tbody>
+</table>
+<p>Blank business action, business object, or expected outcome means no correction.
+It does not delete the original or derived field. Domain and journey values are
+selected from the current deployment, which prevents inventing an unconfigured
+identifier.</p>
+<h3 id="183-walkthrough-approve-without-corrections">18.3 Walkthrough: approve without corrections<a class="headerlink" href="#183-walkthrough-approve-without-corrections" title="Permanent link">&para;</a></h3>
+<p>Use this path when the result was routed to review because of a threshold or
+warning, but the proposed business meaning agrees with the authoritative source.</p>
+<ol>
+<li>Compare source text, domain, journey, and visible steps with the requirement
+  and approved process definition.</li>
+<li>Confirm that no correction control needs a different value.</li>
+<li>Enter a reason such as: <code>Confirmed against AC-204 and Claims Process 4.2;
+  proposed domain and journey are correct.</code></li>
+<li>Select <strong>Approve</strong>, then <strong>Apply corrections and re-resolve</strong>.</li>
+<li>Inspect the separate final result before export.</li>
+</ol>
+<p>Do not approve merely because confidence is close to the pass threshold.</p>
+<h3 id="184-walkthrough-correct-source-text">18.4 Walkthrough: correct source text<a class="headerlink" href="#184-walkthrough-correct-source-text" title="Permanent link">&para;</a></h3>
+<p>Example: the submitted sentence is <code>Cancel booking after payment</code>, but approved
+test case <code>TC-881</code> says <code>Cancel booking before payment</code>.</p>
+<ol>
+<li>Open <code>TC-881</code> in the client's test-management system.</li>
+<li>Enter the exact approved wording in <strong>Corrected source text</strong>.</li>
+<li>Leave other correction fields unchanged unless their own approved sources
+  also prove they are wrong.</li>
+<li>Record: <code>Corrected timing condition to match TC-881 step 2.</code></li>
+<li>Approve and re-resolve. The provider runs again against the corrected text.</li>
+</ol>
+<p>If the requirement itself is unclear, reject or escalate instead of rewriting it.</p>
+<h3 id="185-walkthrough-correct-domain">18.5 Walkthrough: correct domain<a class="headerlink" href="#185-walkthrough-correct-domain" title="Permanent link">&para;</a></h3>
+<p>Example: the UI proposes <code>customer-management</code>, while the approved process is
+the insurance claim lifecycle.</p>
+<ol>
+<li>Confirm the process in the approved business repository.</li>
+<li>Confirm the exact domain identifier in the current private <code>manifest.json</code>.</li>
+<li>Select <code>insurance</code> in <strong>Corrected domain</strong>.</li>
+<li>Select a journey valid for that domain if the journey also needs correction.</li>
+<li>Record: <code>Domain confirmed by Claims Process CP-12 and insurance manifest.</code></li>
+</ol>
+<p>If the required domain is not offered, do not type or substitute another one.
+The deployment manifest or private pack needs developer review.</p>
+<h3 id="186-walkthrough-correct-journey">18.6 Walkthrough: correct journey<a class="headerlink" href="#186-walkthrough-correct-journey" title="Permanent link">&para;</a></h3>
+<p>Example: the UI proposes <code>claim_submission</code>, but the requirement modifies an
+existing claim.</p>
+<ol>
+<li>Open the selected domain's <code>business_journeys.json</code> or approved process view.</li>
+<li>Verify that <code>claim_update</code> represents the required outcome.</li>
+<li>Select <code>claim_update</code> in <strong>Corrected journey</strong>.</li>
+<li>Record: <code>REQ-410 modifies an existing claim; mapped to claim_update.</code></li>
+<li>Re-resolve and verify the final steps match the update process.</li>
+</ol>
+<p>If no configured journey matches, reject or escalate for a domain-pack change.</p>
+<h3 id="187-walkthrough-correct-business-action">18.7 Walkthrough: correct business action<a class="headerlink" href="#187-walkthrough-correct-business-action" title="Permanent link">&para;</a></h3>
+<p>Example: the source says <code>Amend claim details</code>, the provider proposes <code>submit</code>,
+and the approved journey defines the action as <code>update</code>.</p>
+<ol>
+<li>Verify <code>update</code> in the journey definition or approved action alias.</li>
+<li>Enter <code>update</code> in <strong>Corrected business action</strong>.</li>
+<li>Record the journey identifier and relevant requirement wording.</li>
+<li>Re-resolve and confirm the selected journey and steps remain consistent.</li>
+</ol>
+<p>Do not invent a verb to make ranking pass. If the journey and action definition
+disagree, ask the process owner and domain author to correct the source model.</p>
+<h3 id="188-walkthrough-correct-business-object">18.8 Walkthrough: correct business object<a class="headerlink" href="#188-walkthrough-correct-business-object" title="Permanent link">&para;</a></h3>
+<p>Example: the provider proposes <code>policy</code>, while the action operates on a <code>claim</code>.</p>
+<ol>
+<li>Verify the journey's <code>business_object</code> and the approved glossary term in
+  <code>vocabulary.json</code> or <code>phrases.json</code>.</li>
+<li>Enter <code>claim</code> in <strong>Corrected business object</strong>.</li>
+<li>Record: <code>Object confirmed by claim_update business_object and glossary.</code></li>
+<li>Re-resolve and inspect both domain and journey because object changes can
+  affect both rankings.</li>
+</ol>
+<p>Escalate when the business uses a new object that is absent from the private pack.</p>
+<h3 id="189-walkthrough-correct-expected-outcome">18.9 Walkthrough: correct expected outcome<a class="headerlink" href="#189-walkthrough-correct-expected-outcome" title="Permanent link">&para;</a></h3>
+<p>Example: the result says only <code>Request succeeds</code>, but acceptance criterion
+<code>AC-205</code> requires a status transition and confirmation.</p>
+<ol>
+<li>Open the approved acceptance criterion or expected test result.</li>
+<li>Enter a concise business outcome, not implementation details or selectors.</li>
+<li>Example: <code>Claim status changes to Submitted and a confirmation is displayed</code>.</li>
+<li>Record: <code>Expected outcome copied from AC-205.</code></li>
+<li>Re-resolve and verify the final JSON retains the intended outcome.</li>
+</ol>
+<p>Do not infer an outcome from current application behavior when it conflicts
+with the approved requirement; that may be a product defect.</p>
+<h3 id="1810-walkthrough-combine-corrections">18.10 Walkthrough: combine corrections<a class="headerlink" href="#1810-walkthrough-combine-corrections" title="Permanent link">&para;</a></h3>
+<p>Use combined corrections when one source proves several fields are related.
+For <code>Update cliam CLM-100</code>, approved requirement <code>REQ-410</code> and the private pack
+may support all of these together:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source text</td>
+<td><code>Update insurance claim CLM-100</code></td>
+</tr>
+<tr>
+<td>Domain</td>
+<td><code>insurance</code></td>
+</tr>
+<tr>
+<td>Journey</td>
+<td><code>claim_update</code></td>
+</tr>
+<tr>
+<td>Business action</td>
+<td><code>update</code></td>
+</tr>
+<tr>
+<td>Business object</td>
+<td><code>claim</code></td>
+</tr>
+<tr>
+<td>Expected outcome</td>
+<td><code>Claim changes are saved and the updated status is displayed</code></td>
+</tr>
+</tbody>
+</table>
+<p>Record one reason that cites every authority used. Review the controls as a set
+before approval; contradictory corrections can produce an ineligible result.</p>
+<h3 id="1811-fields-that-cannot-be-corrected-directly">18.11 Fields that cannot be corrected directly<a class="headerlink" href="#1811-fields-that-cannot-be-corrected-directly" title="Permanent link">&para;</a></h3>
+<p>Some exported JSON fields are evidence or governed output and therefore have no
+manual UI editor:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to do when it is wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confidence, ambiguities, suggestions, trace</td>
+<td>Correct the proven input field or escalate provider/policy behavior. Never type a preferred score.</td>
+</tr>
+<tr>
+<td>Entities</td>
+<td>Correct source text when the value is wrong or missing; escalate extraction or <code>entities.json</code> when the approved text is already clear.</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>Refer to the requirement and domain model; request a pack/provider change when missing.</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>First verify the selected journey. If the journey is correct but steps are wrong, request a reviewed <code>step_templates.json</code> change. Do not edit exported steps manually.</td>
+</tr>
+<tr>
+<td>Metadata, client ID, configuration digest, contract version</td>
+<td>Never alter them. They prove deployment ownership and provenance. Escalate any mismatch immediately.</td>
+</tr>
+<tr>
+<td>Confidence policy or ranking weights</td>
+<td>Use representative evaluation and the governed policy-change process; never change them to force one case through review.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1812-reject-or-escalate-instead-of-correcting">18.12 Reject or escalate instead of correcting<a class="headerlink" href="#1812-reject-or-escalate-instead-of-correcting" title="Permanent link">&para;</a></h3>
+<p>Reject or pause the case when:</p>
+<ul>
+<li>the approved requirement is contradictory, incomplete, or not yet approved;</li>
+<li>two authoritative sources disagree;</li>
+<li>the needed domain or journey is not configured;</li>
+<li>the correction would require inventing an action, object, outcome, or step;</li>
+<li>required entities cannot be established from an approved source;</li>
+<li>re-resolution remains ineligible or does not match the approved correction;</li>
+<li>the result appears to expose another client's data or configuration.</li>
+</ul>
+<p>A useful rejection reason identifies the source and the blocker without copying
+sensitive payloads, for example: <code>REQ-410 and Process CP-12 disagree on whether
+the claim is submitted or updated; process-owner decision required.</code></p>
+<h3 id="resolve-and-create-a-case">Resolve and create a case<a class="headerlink" href="#resolve-and-create-a-case" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Sign in through the deployment's identity provider.</li>
+<li>Enter the test intent.</li>
+<li>Select <strong>Resolve</strong>.</li>
+<li>If the result is <code>NEEDS_HUMAN_REVIEW</code>, the UI creates a <code>PENDING</code> case in
+  the client-bound transactional review store.</li>
+</ol>
+<h3 id="approve">Approve<a class="headerlink" href="#approve" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Enter corrected domain and journey values when needed.</li>
+<li>Enter a useful decision reason.</li>
+<li>Select <strong>Approve</strong>.</li>
+</ol>
+<p>Corrections are advisory history attached to the approval. Approval does not
+change the original result.</p>
+<h3 id="apply-corrections-and-export">Apply corrections and export<a class="headerlink" href="#apply-corrections-and-export" title="Permanent link">&para;</a></h3>
+<ol>
+<li>After approval, select <strong>Apply corrections and re-resolve</strong>.</li>
+<li>Confirm the final status, domain, journey, and ordered final steps.</li>
+<li>Select <strong>Export structured-intent JSON</strong>. This is the only downloadable
+  output and includes downstream eligibility data when applicable.</li>
+</ol>
+<p>Re-resolution stores a separate final result and preserves the original result
+and approval history. Export requires the <code>exporter</code> role and saves only to the
+same client and configuration-bound artifact store. Do not move downloaded
+artifacts to another client deployment.</p>
+<h3 id="reject">Reject<a class="headerlink" href="#reject" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Enter the reason the intent should not be accepted.</li>
+<li>Select <strong>Reject</strong>.</li>
+</ol>
+<p>A rejection reason is required.</p>
+<h3 id="archive">Archive<a class="headerlink" href="#archive" title="Permanent link">&para;</a></h3>
+<p>After approval, resolution, or rejection, select <strong>Archive</strong> to move the case
+to its final archived state. The complete transition history is displayed in
+the UI.</p>
+<p>The UI does not automatically publish feedback. A developer must explicitly
+publish approved adjustments to this deployment's client-bound feedback store.
+Feedback must never be pooled or learned across clients.</p>
+<h2 id="19-common-validation-errors">19. Common Validation Errors<a class="headerlink" href="#19-common-validation-errors" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Error text or category</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required file is missing</code></td>
+<td>One of the four required files is absent.</td>
+<td>Restore the file with the exact expected name.</td>
+</tr>
+<tr>
+<td><code>invalid JSON at line ..., column ...</code></td>
+<td>Quote, comma, bracket, or other JSON syntax error.</td>
+<td>Open the named file and correct the indicated location.</td>
+</tr>
+<tr>
+<td><code>duplicate JSON key</code></td>
+<td>A property appears twice in one object.</td>
+<td>Keep one property and merge the intended content.</td>
+</tr>
+<tr>
+<td><code>unknown ... fields</code></td>
+<td>A misspelled or unsupported property was added.</td>
+<td>Use only fields listed in this guide.</td>
+</tr>
+<tr>
+<td><code>unsupported contract version</code></td>
+<td>The pack names an unsupported contract.</td>
+<td>Use <code>1.5.0</code> or <code>1.6.0</code> after confirming with a developer.</td>
+</tr>
+<tr>
+<td><code>duplicate or empty vocabulary/phrase term</code></td>
+<td>Term is blank or duplicates another after case normalization.</td>
+<td>Remove or rename the term.</td>
+</tr>
+<tr>
+<td><code>weight ... must be a positive integer</code></td>
+<td>Weight is zero, negative, decimal, boolean, or text.</td>
+<td>Use an integer greater than zero.</td>
+</tr>
+<tr>
+<td><code>missing template</code></td>
+<td>A journey/include references an absent template.</td>
+<td>Add the template or fix the reference.</td>
+</tr>
+<tr>
+<td><code>circular template reference</code></td>
+<td>Includes form a cycle.</td>
+<td>Break the include chain.</td>
+</tr>
+<tr>
+<td><code>duplicate journey</code></td>
+<td>Journey identifiers duplicate without regard to case.</td>
+<td>Give each journey a unique identifier.</td>
+</tr>
+<tr>
+<td><code>ambiguous journey priority</code></td>
+<td>Same action, object, and priority occur twice.</td>
+<td>Correct the model or assign intentional distinct priorities.</td>
+</tr>
+<tr>
+<td><code>unreachable journey</code></td>
+<td>Business object is absent from vocabulary and phrases.</td>
+<td>Add a searchable domain term or correct the object.</td>
+</tr>
+<tr>
+<td><code>unknown required/optional entity</code></td>
+<td>Journey references an undefined entity.</td>
+<td>Add it to <code>entities.json</code> or remove the reference.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="20-quality-checklist">20. Quality Checklist<a class="headerlink" href="#20-quality-checklist" title="Permanent link">&para;</a></h2>
+<p>Before requesting a domain release, confirm:</p>
+<ul>
+<li>[ ] The identifier is unique and matches the intended domain scope.</li>
+<li>[ ] The version was incremented for a published-pack change.</li>
+<li>[ ] Vocabulary emphasizes distinctive business terms.</li>
+<li>[ ] Generic terms do not dominate domain ranking.</li>
+<li>[ ] Every journey has a unique, stable identifier.</li>
+<li>[ ] Every journey's business object is searchable.</li>
+<li>[ ] Every journey references an existing, non-empty template.</li>
+<li>[ ] Required entities are genuinely blocking.</li>
+<li>[ ] Every referenced entity is defined.</li>
+<li>[ ] Includes are reusable and acyclic.</li>
+<li>[ ] Every journey has at least one clear fixture.</li>
+<li>[ ] Common approved wording variants have fixtures.</li>
+<li>[ ] <code>validate-domain</code> succeeds.</li>
+<li>[ ] <code>run-fixtures</code> reports the expected case count and perfect expected-match
+      accuracy for release fixtures.</li>
+<li>[ ] Raw-intent checks were performed with the intended provider.</li>
+<li>[ ] Ambiguous results were reviewed rather than hidden through weights.</li>
+<li>[ ] A developer updated and validated the framework manifest when the pack
+      version changed.</li>
+<li>[ ] The pack, fixtures, outputs, and review evidence remain inside the
+  assigned client's approved systems.</li>
+</ul>
+<h2 id="21-change-review-guidance">21. Change Review Guidance<a class="headerlink" href="#21-change-review-guidance" title="Permanent link">&para;</a></h2>
+<p>Include these items in a domain-pack change request:</p>
+<ul>
+<li>business reason and affected journeys;</li>
+<li>old and new pack versions;</li>
+<li>files and identifiers changed;</li>
+<li>new or updated fixtures;</li>
+<li><code>validate-domain</code> output;</li>
+<li><code>run-fixtures</code> or evaluation output;</li>
+<li>examples of raw intents checked with the target provider;</li>
+<li>known ambiguities or expected review behavior;</li>
+<li>framework manifest update when applicable.</li>
+</ul>
+<p>Reviewers should look for business correctness first, then overlap with other
+domains, fixture coverage, required-entity impact, and template stability.</p>
+<h2 id="22-when-to-escalate">22. When to Escalate<a class="headerlink" href="#22-when-to-escalate" title="Permanent link">&para;</a></h2>
+<p>Ask a developer or platform owner for help when:</p>
+<ul>
+<li>the provider extracts the wrong action, object, mode, entity, or confidence;</li>
+<li>a live provider fails, times out, or requires credentials or a model;</li>
+<li>policy thresholds or ambiguity severities need changing;</li>
+<li>the framework must load a new pack version or domain;</li>
+<li>domain scoping must be enforced by an application;</li>
+<li>full trace, artifact replay, or semantic diff is required;</li>
+<li>review corrections must be re-resolved or published as feedback;</li>
+<li>authentication, authorization, client-bound review storage, or deployment is needed;</li>
+<li>the verified client or role does not permit the requested review or export;</li>
+<li>a custom evaluation dataset or expected non-pass status is required.</li>
+</ul>
+<p>Provide the source intent, pack version, provider/model identity, configuration
+digest when available, conversion status, ambiguities, and expected business
+outcome. Do not include credentials in the report.</p>
+<h2 id="23-command-quick-reference">23. Command Quick Reference<a class="headerlink" href="#23-command-quick-reference" title="Permanent link">&para;</a></h2>
+<pre><code class="language-powershell"># Compile a domain pack
+itirf validate-domain C:\deployments\client-a\domains\insurance
+
+# Run deterministic domain fixtures
+itirf run-fixtures C:\deployments\client-a\domains\insurance
+
+# Run the current fixture evaluation path
+itirf evaluate C:\deployments\client-a\domains\insurance
+
+# Validate developer-owned configuration
+itirf validate-policy C:\deployments\client-a\policies\default\policy.json
+itirf validate-manifest C:\deployments\client-a\frameworks\default\manifest.json
+
+# Start the review application
+$env:ITIRF_DEPLOYMENT_ROOT = &quot;C:\deployments\client-a&quot;
+$env:ITIRF_DATA_ROOT = &quot;D:\itirf-data&quot;
+streamlit run streamlit_app.py
+</code></pre>
+<p>IntentMaker <code>0.9.0</code> does not provide a raw-text <code>itirf resolve</code> command. Use
+the authenticated review UI, <code>app.py</code>, or a deployment-bound developer SDK
+integration. Validation commands may read an explicitly named private pack;
+runtime commands must use the operator-controlled deployment root.</p></main>
+</body>
+</html>

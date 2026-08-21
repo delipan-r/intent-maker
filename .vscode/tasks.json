@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start ITIRF Review UI",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\streamlit.exe",
+      "args": [
+        "run",
+        "streamlit_app.py",
+        "--server.address",
+        "localhost",
+        "--server.port",
+        "8501",
+        "--server.headless",
+        "true",
+        "--server.fileWatcherType",
+        "none"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "ITIRF_DEPLOYMENT_ROOT": "${workspaceFolder}",
+          "ITIRF_DATA_ROOT": "${workspaceFolder}\\.itirf",
+          "ITIRF_ENVIRONMENT": "development",
+          "ITIRF_AUTH_MODE": "development",
+          "ITIRF_DEV_SUBJECT": "developer",
+          "ITIRF_DEV_BEARER_TOKEN": "${input:itirfDevBearerToken}",
+          "ITIRF_GLINER2_MODEL": "fastino/gliner2-base-v1"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "itirfDevBearerToken",
+      "type": "promptString",
+      "description": "Development bearer token (at least 32 characters)",
+      "password": true
+    }
+  ]
+}

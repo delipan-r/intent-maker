@@ -1,0 +1,21 @@
+{
+  "open_travel_search": [
+    {"intent": "navigate", "target": "travel search"}
+  ],
+  "flight_booking": [
+    {"include": "open_travel_search"},
+    {"intent": "enter_data", "target": "flight criteria"},
+    {"intent": "select", "target": "flight"},
+    {"intent": "submit", "target": "flight booking"}
+  ],
+  "hotel_booking": [
+    {"include": "open_travel_search"},
+    {"intent": "enter_data", "target": "hotel criteria"},
+    {"intent": "select", "target": "hotel"},
+    {"intent": "submit", "target": "hotel booking"}
+  ],
+  "booking_cancellation": [
+    {"intent": "navigate", "target": "existing travel booking"},
+    {"intent": "submit", "target": "booking cancellation"}
+  ]
+}

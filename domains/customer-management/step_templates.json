@@ -1,0 +1,21 @@
+{
+  "open_customer_workspace": [
+    {"intent": "navigate", "target": "customer management"}
+  ],
+  "customer_creation": [
+    {"include": "open_customer_workspace"},
+    {"intent": "enter_data", "target": "customer details"},
+    {"intent": "submit", "target": "new customer"}
+  ],
+  "customer_update": [
+    {"include": "open_customer_workspace"},
+    {"intent": "select", "target": "existing customer"},
+    {"intent": "enter_data", "target": "updated customer details"},
+    {"intent": "submit", "target": "customer update"}
+  ],
+  "customer_deactivation": [
+    {"include": "open_customer_workspace"},
+    {"intent": "select", "target": "existing customer"},
+    {"intent": "submit", "target": "customer deactivation"}
+  ]
+}

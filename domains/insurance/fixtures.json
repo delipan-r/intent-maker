@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Submit an insurance claim",
+    "expected_journey": "claim_submission",
+    "business_action": "submit",
+    "business_object": "claim",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  },
+  {
+    "text": "Update an insurance claim",
+    "expected_journey": "claim_update",
+    "business_action": "update",
+    "business_object": "claim",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  },
+  {
+    "text": "Ensure a policyholder can lodge a request for reimbursement after an insured loss",
+    "expected_journey": "claim_submission",
+    "business_action": "submit",
+    "business_object": "claim",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  },
+  {
+    "text": "Withdraw the policyholder's reimbursement claim",
+    "expected_journey": "claim_cancellation",
+    "business_action": "cancel",
+    "business_object": "claim",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  }
+]

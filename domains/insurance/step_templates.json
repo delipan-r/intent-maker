@@ -1,0 +1,18 @@
+{
+  "claim_submission": [
+    {"intent": "navigate", "target": "claim submission"},
+    {"intent": "enter_data", "target": "claim details"},
+    {"intent": "upload", "target": "supporting documents"},
+    {"intent": "submit", "target": "insurance claim"}
+  ],
+  "claim_update": [
+    {"intent": "navigate", "target": "existing claim"},
+    {"intent": "enter_data", "target": "updated claim details"},
+    {"intent": "submit", "target": "claim update"}
+  ],
+  "claim_cancellation": [
+    {"intent": "navigate", "target": "existing claim"},
+    {"intent": "enter_data", "target": "cancellation reason"},
+    {"intent": "submit", "target": "claim cancellation"}
+  ]
+}

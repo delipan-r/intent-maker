@@ -1,0 +1,4 @@
+[
+  {"name": "customer_id", "type": "string", "description": "Customer identifier"},
+  {"name": "email", "type": "email", "description": "Customer email address"}
+]

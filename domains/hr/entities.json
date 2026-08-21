@@ -1,0 +1,4 @@
+[
+  {"name": "employee_id", "type": "string", "description": "Employee identifier"},
+  {"name": "start_date", "type": "date", "description": "Employment start date"}
+]

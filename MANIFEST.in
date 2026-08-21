@@ -1,0 +1,6 @@
+prune .itirf
+prune domains
+prune frameworks
+prune policies
+prune tests
+global-exclude *.db *.sqlite *.sqlite3 *.docx

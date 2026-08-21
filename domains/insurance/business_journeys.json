@@ -1,0 +1,38 @@
+[
+  {
+    "identifier": "claim_submission",
+    "action": "submit",
+    "business_object": "claim",
+    "description": "A policyholder reports an insured loss and requests compensation or reimbursement.",
+    "examples": [
+      "Submit an insurance claim",
+      "Lodge a request for reimbursement after an insured loss"
+    ],
+    "template": "claim_submission",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["claim_id", "policy_number"]
+  },
+  {
+    "identifier": "claim_update",
+    "action": "update",
+    "business_object": "claim",
+    "description": "Change information on an existing insurance claim.",
+    "examples": ["Update an insurance claim"],
+    "template": "claim_update",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["claim_id"]
+  },
+  {
+    "identifier": "claim_cancellation",
+    "action": "cancel",
+    "business_object": "claim",
+    "description": "Withdraw or cancel an existing insurance claim.",
+    "examples": ["Cancel an insurance claim"],
+    "template": "claim_cancellation",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["claim_id"]
+  }
+]

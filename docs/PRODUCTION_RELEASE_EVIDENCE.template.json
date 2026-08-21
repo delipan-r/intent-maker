@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "client_identifier": "replace-with-client-id",
+  "target_version": "1.0.0",
+  "production_storage": {
+    "adapter": "replace-with-approved-adapter",
+    "encryption_at_rest": false,
+    "backup_restore_tested": false,
+    "tested_at": ""
+  },
+  "canary": {
+    "completed": false,
+    "rollback_rehearsed": false,
+    "completed_at": "",
+    "report_digest": ""
+  },
+  "client_acceptance": {
+    "accepted": false,
+    "accepted_by": "",
+    "accepted_at": ""
+  },
+  "security_review": {
+    "completed": false,
+    "independent": false,
+    "reviewer": "",
+    "completed_at": "",
+    "report_digest": "",
+    "unresolved_high": 0,
+    "unresolved_critical": 0
+  }
+}

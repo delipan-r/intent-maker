@@ -1,0 +1,16 @@
+[
+  {
+    "text": "Onboard an HR employee",
+    "expected_journey": "employee_onboarding",
+    "business_action": "onboard",
+    "business_object": "employee",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  },
+  {
+    "text": "Submit an HR leave request",
+    "expected_journey": "leave_request",
+    "business_action": "submit",
+    "business_object": "leave",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "identifier": "default",
+  "client_identifier": "local-demo",
+  "version": "1.0.0",
+  "contract_version": "1.6.0",
+  "provider": {
+    "name": "mock-insurance",
+    "configuration": {}
+  },
+  "domain_packs": [
+    {"identifier": "insurance", "version": "1.1.0"},
+    {"identifier": "customer-management", "version": "1.0.0"},
+    {"identifier": "travel", "version": "1.0.0"},
+    {"identifier": "hr", "version": "1.0.0"}
+  ],
+  "policy": {"identifier": "default", "version": "1.1.0"}
+}

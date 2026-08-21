@@ -1,0 +1,16 @@
+[
+  {
+    "text": "Create a CRM customer account",
+    "expected_journey": "customer_creation",
+    "business_action": "create",
+    "business_object": "customer",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  },
+  {
+    "text": "Update a CRM customer profile",
+    "expected_journey": "customer_update",
+    "business_action": "update",
+    "business_object": "customer",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  }
+]

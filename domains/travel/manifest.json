@@ -1,0 +1,9 @@
+{
+  "identifier": "travel",
+  "version": "1.0.0",
+  "contract_version": "1.6.0",
+  "priority": 0,
+  "action_aliases": {
+    "reservation": {"action": "book", "confidence": 0.85}
+  }
+}

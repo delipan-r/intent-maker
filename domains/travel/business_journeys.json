@@ -1,0 +1,29 @@
+[
+  {
+    "identifier": "flight_booking",
+    "action": "book",
+    "business_object": "flight",
+    "template": "flight_booking",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["traveler_id", "departure_date"]
+  },
+  {
+    "identifier": "hotel_booking",
+    "action": "book",
+    "business_object": "hotel",
+    "template": "hotel_booking",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["traveler_id"]
+  },
+  {
+    "identifier": "booking_cancellation",
+    "action": "cancel",
+    "business_object": "booking",
+    "template": "booking_cancellation",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["traveler_id"]
+  }
+]

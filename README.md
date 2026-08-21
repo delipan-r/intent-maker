@@ -1,0 +1,249 @@
+# IntentMaker
+
+[![CI](https://github.com/delipan-r/intent-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/delipan-r/intent-maker/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB)
+![Version](https://img.shields.io/badge/version-0.9.0-087F70)
+![Repository](https://img.shields.io/badge/repository-private-17212B)
+
+IntentMaker, the **Intelligent Test Intent Resolution Framework (ITIRF)**,
+turns natural-language test requirements into governed structured-intent JSON.
+It identifies the business domain and journey, resolves approved process steps,
+reports confidence and ambiguity, and routes uncertain interpretations to human
+review instead of silently guessing.
+
+AI proposes meaning. Private domain packs, deterministic rules, policy checks,
+and subject-matter experts decide whether that meaning is trustworthy enough
+for downstream automation.
+
+> IntentMaker `0.9.0` is a pre-1.0 project. It produces approved structured
+> intent; executable Playwright or other automation-script generation is a
+> future downstream integration and is not included today.
+
+## Why IntentMaker
+
+Automation can be technically valid while implementing the wrong business
+behavior. IntentMaker introduces a controlled interpretation layer between
+manual test cases and script-generation tools. It provides:
+
+- consistent mapping from prose to configured business journeys;
+- client-private vocabulary, aliases, entities, examples, and step templates;
+- deterministic validation after provider extraction;
+- confidence thresholds, ambiguity detection, and fail-closed review routing;
+- traceable JSON with configuration, provider, policy, and decision provenance;
+- authenticated review, correction, replay, evaluation, and feedback workflows.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[Test case or prose] --> B[AI or deterministic provider]
+    P[Private domain packs] --> B
+    P --> C[Deterministic kernel]
+    B --> C
+    C --> D[Policy decision]
+    D -->|Clear and confident| E[Structured-intent JSON]
+    D -->|Uncertain| F[SME review]
+    F --> C
+```
+
+1. A provider extracts candidate intent mode, domain, journey, action, object,
+   entities, procedural details, and confidence.
+2. Private domain packs constrain the allowed business vocabulary and journeys.
+3. The kernel canonicalizes aliases, ranks configured candidates, detects
+   ambiguity, calculates confidence, and resolves approved templates.
+4. Policy returns a pass, warning, human-review requirement, or provider failure.
+5. The result is exported as traceable structured-intent JSON.
+
+Given the same extracted intent, domain packs, policy, and runtime
+configuration, kernel resolution and its decision trace are deterministic.
+Live model extraction can still vary by provider.
+
+## Private Domain Packs
+
+A domain pack is the approved business dictionary for one area such as
+insurance, travel, HR, or customer management. It contains:
+
+| File | Purpose |
+| --- | --- |
+| `manifest.json` | Pack identity, version, contract, priority, and aliases |
+| `vocabulary.json` | Weighted terms used for domain recognition |
+| `business_journeys.json` | Supported action-object journeys and entity requirements |
+| `step_templates.json` | Approved steps for high-level journey expansion |
+| `phrases.json` | Optional weighted business phrases |
+| `entities.json` | Optional entity names, types, and descriptions |
+| `fixtures.json` | Optional examples used for validation and evaluation |
+
+Without a pack, a general-purpose model can misunderstand organization-specific
+terminology or invent unsupported processes. Packs constrain interpretation to
+configured values and make results testable, versioned, and reviewable.
+
+IntentMaker also provides a private-pack authoring workflow. AI can propose
+ontology candidates and templates from source documents, but proposals cannot
+enter the runtime directly. SMEs curate the definition, two distinct approvals
+are required, and deterministic validation plus semantic quality gates run
+before publication.
+
+## Included Domains
+
+- `insurance`: claim submission, update, and cancellation;
+- `customer-management`: customer creation, update, and deactivation;
+- `travel`: flight booking, hotel booking, and booking cancellation;
+- `hr`: employee onboarding, leave requests, and employee termination.
+
+These packs are examples and starting points. Deployment-specific packs should
+be reviewed against the owning organization's approved business sources.
+
+## Requirements
+
+- Python 3.12 or newer;
+- PowerShell commands below assume Windows;
+- optional provider and UI dependencies are installed through project extras;
+- live OpenAI, Ollama, and GLiNER2 use must be enabled and configured separately.
+
+## Quick Start
+
+Create an environment, install the package, and validate a domain:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\itirf.exe validate-domain domains/insurance
+```
+
+Run the included deterministic example:
+
+```powershell
+$env:PYTHONPATH = "$PWD\src"
+.\.venv\Scripts\python.exe app.py "Verify insurance claim submission is successful"
+```
+
+### Review UI
+
+Install and launch the optional Streamlit application:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[review-ui]"
+$env:ITIRF_DEPLOYMENT_ROOT = $PWD
+$env:ITIRF_DATA_ROOT = "$PWD\.itirf"
+$env:ITIRF_ENVIRONMENT = "development"
+$env:ITIRF_AUTH_MODE = "development"
+$env:ITIRF_DEV_SUBJECT = "developer"
+$env:ITIRF_DEV_BEARER_TOKEN = "replace-with-a-random-token-of-32-characters"
+.\.venv\Scripts\streamlit.exe run streamlit_app.py
+```
+
+Development mode requires the configured token; there is no unauthenticated
+fallback. Production mode requires OIDC bearer-token validation and does not
+expose the development strategy selector.
+
+## Provider Options
+
+| Provider | Intended use | Requirement |
+| --- | --- | --- |
+| `mock-insurance` | Deterministic development and tests | Core installation |
+| `recorded-fixture` | Replay known extraction outputs | Recorded fixture mapping |
+| `gliner2` | Local constrained semantic extraction | `.[gliner2]` and model availability |
+| `ollama-json` | Local HTTP JSON extraction | Running Ollama endpoint and selected model |
+| `openai-json` | Cloud JSON extraction | Runtime API key and network access |
+
+Optional providers are loaded only when selected. Provider failures are
+normalized into typed authentication, rate-limit, availability, and malformed
+output errors. Routine tests do not make live external calls.
+
+## SDK Example
+
+```python
+from pathlib import Path
+
+from itirf import ConversionStatus, IntentFrameworkBuilder, load_domain_pack
+from itirf.providers import MockInsuranceProvider
+
+root = Path.cwd()
+framework = (
+    IntentFrameworkBuilder()
+    .with_provider(MockInsuranceProvider())
+    .add_domain_pack(load_domain_pack(root / "domains" / "insurance"))
+    .build()
+)
+
+result = framework.resolve("Submit an insurance claim")
+
+match result.conversion_status:
+    case ConversionStatus.PASSED | ConversionStatus.PASSED_WITH_WARNING:
+        consume(result)
+    case ConversionStatus.NEEDS_HUMAN_REVIEW:
+        create_review_case(result)
+    case ConversionStatus.PROVIDER_FAILURE:
+        handle_provider_failure(result.provider_failure)
+```
+
+For multi-domain, manifest-based, request-context, and custom-provider examples,
+see the [Developer Guide](docs/DEVELOPER_GUIDE.md).
+
+## Result Statuses
+
+| Status | Meaning | Expected action |
+| --- | --- | --- |
+| `PASSED` | Confidence and policy checks succeeded | Use the structured result |
+| `PASSED_WITH_WARNING` | Usable result with soft findings | Use with the reported warnings |
+| `NEEDS_HUMAN_REVIEW` | Ambiguity, missing detail, or confidence blocked automatic use | Review, correct, or reject |
+| `PROVIDER_FAILURE` | Extraction failed with a typed provider error | Inspect retryability and provider configuration |
+
+Every successful resolution can include domain and journey candidates, ordered
+steps, entities, preconditions, expected results, confidence components,
+ambiguity findings, policy reasons, suggestions, metadata, and a decision trace.
+
+## Validation and Tests
+
+Validate the included configuration:
+
+```powershell
+.\.venv\Scripts\itirf.exe validate-policy policies/default/policy.json
+.\.venv\Scripts\itirf.exe validate-manifest frameworks/default/manifest.json
+.\.venv\Scripts\itirf.exe run-fixtures domains/insurance
+.\.venv\Scripts\itirf.exe evaluate domains/insurance
+```
+
+Run the complete test suite:
+
+```powershell
+$env:PYTHONPATH = "$PWD\src"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Live provider tests are opt-in through `ITIRF_RUN_LIVE_TESTS=1`; see the
+[Developer Guide](docs/DEVELOPER_GUIDE.md) before enabling network calls or
+model downloads.
+
+## Current Limitations
+
+- IntentMaker does not generate executable browser or API automation scripts.
+- Built-in provider capabilities currently support English input.
+- Semantic accuracy depends on provider quality and domain-pack coverage.
+- Private business packs require SME ownership and ongoing validation.
+- Uncertain or conflicting interpretations intentionally require human review.
+- Feedback remains within its client-bound deployment; there is no cross-client learning.
+- SQLite is the included transactional storage baseline; other deployment
+  topologies require custom storage adapters.
+
+## Documentation
+
+- [Developer Guide](docs/DEVELOPER_GUIDE.md): SDK, architecture, providers,
+  extension points, operations, and troubleshooting.
+- [SME Guide](docs/SME_GUIDE.md): domain-pack authoring, fixtures, review,
+  quality gates, and escalation.
+- [Client Isolation](docs/CLIENT_ISOLATION.md): identity, deployment, storage,
+  and client-bound data flows.
+- [Security Policy](SECURITY.md): supported security boundaries and reporting.
+- [Release Guide](docs/RELEASE.md): validation and release procedures.
+- [Migration Guide](docs/MIGRATIONS.md): stored-artifact migrations.
+- [Traceability Matrix](docs/TRACEABILITY.md): requirements mapped to tests.
+- [Changelog](CHANGELOG.md): version history.
+
+## Repository Safety
+
+Do not commit credentials, local `.itirf` runtime state, databases, client
+documents, audit/feedback data, virtual environments, model caches, or built
+distributions. Provider credentials belong in runtime environment variables or
+an external secret manager, never in framework manifests or domain packs.

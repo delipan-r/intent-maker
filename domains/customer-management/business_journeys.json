@@ -1,0 +1,29 @@
+[
+  {
+    "identifier": "customer_creation",
+    "action": "create",
+    "business_object": "customer",
+    "template": "customer_creation",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["email"]
+  },
+  {
+    "identifier": "customer_update",
+    "action": "update",
+    "business_object": "customer",
+    "template": "customer_update",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["customer_id", "email"]
+  },
+  {
+    "identifier": "customer_deactivation",
+    "action": "deactivate",
+    "business_object": "customer",
+    "template": "customer_deactivation",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["customer_id"]
+  }
+]

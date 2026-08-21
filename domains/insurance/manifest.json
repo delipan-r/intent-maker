@@ -1,0 +1,39 @@
+{
+  "identifier": "insurance",
+  "version": "1.1.0",
+  "contract_version": "1.6.0",
+  "priority": 0,
+  "description": "Insurance servicing, including policyholder claims after insured loss or damage.",
+  "action_aliases": {
+    "lodge": {
+      "action": "submit",
+      "confidence": 0.9
+    },
+    "filing": {
+      "action": "submit",
+      "confidence": 0.85
+    },
+    "creation": {
+      "action": "submit",
+      "confidence": 0.72
+    },
+    "withdraw": {
+      "action": "cancel",
+      "confidence": 0.9
+    }
+  },
+  "object_aliases": {
+    "request for reimbursement": {
+      "business_object": "claim",
+      "confidence": 0.9
+    },
+    "reimbursement request": {
+      "business_object": "claim",
+      "confidence": 0.9
+    },
+    "insured loss": {
+      "business_object": "claim",
+      "confidence": 0.75
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "identifier": "hr",
+  "version": "1.0.0",
+  "contract_version": "1.6.0",
+  "priority": 0,
+  "action_aliases": {
+    "hire": {"action": "onboard", "confidence": 0.85},
+    "offboard": {"action": "terminate", "confidence": 0.85}
+  }
+}

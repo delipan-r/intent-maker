@@ -1,0 +1,10 @@
+{
+  "identifier": "customer-management",
+  "version": "1.0.0",
+  "contract_version": "1.6.0",
+  "priority": 0,
+  "action_aliases": {
+    "registration": {"action": "create", "confidence": 0.85},
+    "modification": {"action": "update", "confidence": 0.8}
+  }
+}

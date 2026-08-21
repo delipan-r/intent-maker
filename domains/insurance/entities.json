@@ -1,0 +1,12 @@
+[
+  {
+    "name": "claim_id",
+    "type": "string",
+    "description": "Stable insurance claim identifier"
+  },
+  {
+    "name": "policy_number",
+    "type": "string",
+    "description": "Insurance policy number"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "identifier": "default",
+  "version": "1.1.0",
+  "extraction_weight": 0.4,
+  "domain_weight": 0.3,
+  "journey_weight": 0.3,
+  "review_threshold": 0.8,
+  "pass_threshold": 0.9,
+  "extraction_floor": 0.7,
+  "domain_floor": 0.7,
+  "journey_floor": 0.7,
+  "domain_candidate_margin": 0.05,
+  "suggestion_limit": 3,
+  "suggestion_floor": 0.6,
+  "ambiguity_severities": {
+    "MISSING_BUSINESS_ACTION": "HARD",
+    "MISSING_BUSINESS_OBJECT": "HARD",
+    "MISSING_PROCEDURAL_STEPS": "HARD",
+    "MISSING_EXTRACTION_CONFIDENCE": "HARD",
+    "MULTIPLE_DOMAIN_MATCH": "HARD",
+    "MULTIPLE_JOURNEY_MATCH": "HARD",
+    "CONFLICTING_INTENT": "HARD",
+    "MISSING_REQUIRED_ENTITY": "HARD",
+    "PROCEDURAL_TEMPLATE_CONFLICT": "HARD",
+    "INSUFFICIENT_DETAIL": "SOFT"
+  },
+  "require_detailed_steps": true,
+  "require_mixed_steps": true,
+  "feedback_min_adjustment": -0.1,
+  "feedback_max_adjustment": 0.1
+}

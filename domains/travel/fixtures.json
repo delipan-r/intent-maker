@@ -1,0 +1,16 @@
+[
+  {
+    "text": "Book a travel flight",
+    "expected_journey": "flight_booking",
+    "business_action": "book",
+    "business_object": "flight",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  },
+  {
+    "text": "Book a travel hotel",
+    "expected_journey": "hotel_booking",
+    "business_action": "book",
+    "business_object": "hotel",
+    "intent_mode": "HIGH_LEVEL_JOURNEY"
+  }
+]

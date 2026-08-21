@@ -1,0 +1,29 @@
+[
+  {
+    "identifier": "employee_onboarding",
+    "action": "onboard",
+    "business_object": "employee",
+    "template": "employee_onboarding",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["employee_id", "start_date"]
+  },
+  {
+    "identifier": "leave_request",
+    "action": "submit",
+    "business_object": "leave",
+    "template": "leave_request",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["employee_id"]
+  },
+  {
+    "identifier": "employee_termination",
+    "action": "terminate",
+    "business_object": "employee",
+    "template": "employee_termination",
+    "priority": 10,
+    "required_entities": [],
+    "optional_entities": ["employee_id"]
+  }
+]
