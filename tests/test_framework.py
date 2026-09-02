@@ -137,6 +137,9 @@ class IntentFrameworkTests(unittest.TestCase):
             [record.stage for record in result.trace],
             [
                 "input_validation",
+                "spelling_normalization",
+                "grammar_rewrite",
+                "semantic_equivalence",
                 "extraction",
                 "normalization",
                 "suggestion_generation",

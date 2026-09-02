@@ -46,7 +46,12 @@ class FeedbackTests(unittest.TestCase):
 
         result = framework.resolve("Verify insurance claim submission")
 
-        self.assertTrue(any("feedback=feedback-1" in item for item in result.trace[7].evidence))
+        confidence_trace = next(
+            record for record in result.trace if record.stage == "confidence_evaluation"
+        )
+        self.assertTrue(
+            any("feedback=feedback-1" in item for item in confidence_trace.evidence)
+        )
         self.assertLessEqual(result.domain_candidates[0].confidence, 1.0)
 
     def test_feedback_ids_are_deduplicated(self) -> None:
