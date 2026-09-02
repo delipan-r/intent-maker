@@ -304,6 +304,51 @@ class EvidenceReference:
 
 
 @dataclass(frozen=True)
+class TextCorrection:
+    original: str
+    corrected: str
+    start: int
+    end: int
+    edit_distance: int
+    source: str
+
+    def __post_init__(self) -> None:
+        if not self.original or not self.corrected:
+            raise ValueError("text correction values must not be empty")
+        if self.start < 0 or self.end <= self.start:
+            raise ValueError("text correction span must be valid")
+        if self.edit_distance < 1:
+            raise ValueError("text correction edit distance must be positive")
+        if not self.source.strip():
+            raise ValueError("text correction source must not be empty")
+
+
+@dataclass(frozen=True)
+class TextNormalizationResult:
+    original_text: str
+    corrected_text: str
+    corrections: tuple[TextCorrection, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.original_text.strip() or not self.corrected_text.strip():
+            raise ValueError("normalization text must not be empty")
+        if (self.original_text == self.corrected_text) != (not self.corrections):
+            raise ValueError("normalization corrections must match the text change")
+
+
+@dataclass(frozen=True)
+class RewriteCandidate:
+    text: str
+    confidence: float
+    model: str
+
+    def __post_init__(self) -> None:
+        if not self.text.strip() or not self.model.strip():
+            raise ValueError("rewrite text and model must not be empty")
+        _validate_score(self.confidence, "rewrite confidence")
+
+
+@dataclass(frozen=True)
 class AmbiguityFinding:
     code: str
     severity: AmbiguitySeverity
@@ -502,6 +547,10 @@ class StructuredIntent:
     review_requirement: ReviewRequirement | None = None
     provider_failure: ProviderFailure | None = None
     phase2_handoff: Phase2Handoff | None = None
+
+    @property
+    def eligible_for_automation(self) -> bool:
+        return self.ready_for_rag_retrieval
 
 
 @dataclass(frozen=True)

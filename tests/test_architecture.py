@@ -6,6 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_STAGES = (
     "input_validation",
+    "spelling_normalization",
+    "grammar_rewrite",
+    "semantic_equivalence",
     "extraction",
     "normalization",
     "suggestion_generation",

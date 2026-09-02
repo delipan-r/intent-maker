@@ -13,7 +13,7 @@ from itirf.domain import DomainPack
 from itirf.pipeline import CONTRACT_VERSION, IntentPipeline
 from itirf.policy import DecisionPolicy
 from itirf.ports import IntentProvider, ProviderCompatibilityError, ProviderRegistry
-from itirf.ports.extensions import FeedbackSource
+from itirf.ports.extensions import FeedbackSource, GrammarRewriter, IntentNormalizer
 from itirf.observability import EventSink, ObservabilityEvent
 
 
@@ -110,6 +110,8 @@ class IntentFrameworkBuilder:
         self._configuration_digest = ""
         self._event_sink: EventSink | None = None
         self._max_input_length = 100_000
+        self._normalizer: IntentNormalizer | None = None
+        self._grammar_rewriter: GrammarRewriter | None = None
 
     def with_provider(self, provider: IntentProvider) -> IntentFrameworkBuilder:
         self._provider = provider
@@ -143,6 +145,18 @@ class IntentFrameworkBuilder:
         self, feedback_source: FeedbackSource
     ) -> IntentFrameworkBuilder:
         self._feedback_source = feedback_source
+        return self
+
+    def with_normalizer(
+        self, normalizer: IntentNormalizer
+    ) -> IntentFrameworkBuilder:
+        self._normalizer = normalizer
+        return self
+
+    def with_grammar_rewriter(
+        self, grammar_rewriter: GrammarRewriter
+    ) -> IntentFrameworkBuilder:
+        self._grammar_rewriter = grammar_rewriter
         return self
 
     def with_configuration_digest(self, digest: str) -> IntentFrameworkBuilder:
@@ -197,6 +211,8 @@ class IntentFrameworkBuilder:
                 feedback_source=self._feedback_source,
                 client_identifier=self._client_identifier,
                 configuration_digest=self._configuration_digest,
+                normalizer=self._normalizer,
+                grammar_rewriter=self._grammar_rewriter,
             ),
             _client_identifier=self._client_identifier,
             _event_sink=self._event_sink,

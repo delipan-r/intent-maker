@@ -7,11 +7,19 @@ name = "itirf"
 version = "0.9.0"
 description = "Intelligent Test Intent Resolution Framework"
 requires-python = ">=3.12"
-dependencies = ["PyJWT[crypto]>=2.10,<3"]
+dependencies = [
+	"PyJWT[crypto]>=2.10,<3",
+	"pyspellchecker>=0.8,<1",
+]
 
 [project.optional-dependencies]
 docs = ["Markdown>=3.7,<4", "python-pptx>=1.0,<2"]
 gliner2 = ["gliner2[local]>=1.3.2,<2"]
+grammar-rewrite = [
+	"sentencepiece>=0.2,<1",
+	"torch>=2.2,<3",
+	"transformers>=4.40,<5",
+]
 review-ui = ["streamlit>=1.40,<2"]
 domain-authoring = [
 	"openpyxl>=3.1,<4",

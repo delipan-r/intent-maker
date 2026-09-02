@@ -29,11 +29,14 @@ from itirf.contracts import (
     ReviewHistoryEntry,
     ReviewRequirement,
     ReviewStatus,
+    RewriteCandidate,
     SourceDocument,
     SourceEvidence,
     SourceSection,
     StructuredIntent,
     TemplateProposal,
+    TextCorrection,
+    TextNormalizationResult,
     authorize_principal,
 )
 from itirf.configuration import (
@@ -54,6 +57,12 @@ from itirf.composition import (
 )
 from itirf.benchmark import BenchmarkReport, benchmark_framework
 from itirf.auth import OidcAuthenticator, OidcConfiguration
+from itirf.automation import (
+    AutomationBrief,
+    AutomationEntity,
+    AutomationStep,
+    create_automation_brief,
+)
 from itirf.artifact_store import SqliteArtifactStore
 from itirf.audit import AuditEvent, AuditSink, InMemoryAuditStore, JsonAuditStore
 from itirf.domain import DomainFixture, DomainPack, EntityDefinition, JourneyDefinition
@@ -103,6 +112,7 @@ from itirf.pipeline import IntentPipeline
 from itirf.policy import DecisionPolicy, PolicyDecision
 from itirf.serialization import (
     ArtifactEnvelope,
+    artifact_payload_digest,
     deserialize_review_case,
     deserialize_structured_intent,
     migrate_artifact,
@@ -132,6 +142,9 @@ __all__ = [
     "ApprovalAttestation",
     "ArtifactEnvelope",
     "ArtifactExportService",
+    "AutomationBrief",
+    "AutomationEntity",
+    "AutomationStep",
     "AuditEvent",
     "AuditSink",
     "BenchmarkReport",
@@ -208,6 +221,7 @@ __all__ = [
     "ReviewHistoryEntry",
     "ReviewRequirement",
     "ReviewStatus",
+    "RewriteCandidate",
     "RuntimeBundle",
     "StructuredIntent",
     "SourceDocument",
@@ -217,6 +231,8 @@ __all__ = [
     "StrategyComparisonReport",
     "StrategyMetrics",
     "TemplateProposal",
+    "TextCorrection",
+    "TextNormalizationResult",
     "SemanticQualityGates",
     "SqliteClientStore",
     "SqliteArtifactStore",
@@ -224,10 +240,12 @@ __all__ = [
     "benchmark_framework",
     "build_hybrid_runtime_bundle",
     "authorize_principal",
+    "artifact_payload_digest",
     "compile_pack_definition",
     "compare_proposals_to_definition",
     "compile_runtime_bundle",
     "compare_resolution_strategies",
+    "create_automation_brief",
     "enforce_evaluation_gates",
     "enforce_strategy_gates",
     "ontology_provider_configuration",

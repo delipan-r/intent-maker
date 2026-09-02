@@ -10,7 +10,7 @@ from itirf.domain import DomainPack
 from itirf.contracts import _validate_client_identifier
 from itirf.policy import DecisionPolicy
 from itirf.ports import IntentProvider, ProviderRegistry
-from itirf.ports.extensions import FeedbackSource
+from itirf.ports.extensions import FeedbackSource, GrammarRewriter
 
 
 def _freeze_json(value: Any) -> Any:
@@ -137,6 +137,7 @@ class RuntimeBundle:
     policy: DecisionPolicy
     configuration_digest: str
     feedback_source: FeedbackSource | None = None
+    grammar_rewriter: GrammarRewriter | None = None
 
     def build_framework(self):
         from itirf.framework import IntentFrameworkBuilder
@@ -151,10 +152,17 @@ class RuntimeBundle:
         )
         if self.feedback_source is not None:
             configured.with_feedback_source(self.feedback_source)
+        if self.grammar_rewriter is not None:
+            configured.with_grammar_rewriter(self.grammar_rewriter)
         return configured.build()
 
     def with_feedback_source(self, feedback_source: FeedbackSource) -> RuntimeBundle:
         return replace(self, feedback_source=feedback_source)
+
+    def with_grammar_rewriter(
+        self, grammar_rewriter: GrammarRewriter
+    ) -> RuntimeBundle:
+        return replace(self, grammar_rewriter=grammar_rewriter)
 
 
 def ontology_provider_configuration(
@@ -203,6 +211,14 @@ def ontology_provider_configuration(
                     journey.identifier
                     for journey in sorted(pack.journeys, key=lambda item: item.identifier)
                 ),
+                "journey_signatures": tuple(
+                    {
+                        "journey": journey.identifier,
+                        "action": journey.action,
+                        "object": journey.business_object,
+                    }
+                    for journey in sorted(pack.journeys, key=lambda item: item.identifier)
+                ),
                 "actions": tuple(sorted({journey.action for journey in pack.journeys})),
                 "objects": tuple(
                     sorted({journey.business_object for journey in pack.journeys})
@@ -232,6 +248,11 @@ def compile_runtime_bundle(
     )
     policy = policy_registry.resolve(manifest.policy)
     configuration = _thaw_json(manifest.provider_configuration)
+    if manifest.provider_name == "mock-insurance":
+        configuration = {
+            **ontology_provider_configuration(domain_packs),
+            **configuration,
+        }
     configuration.update(provider_overrides)
     provider = provider_registry.create(manifest.provider_name, **configuration)
     capabilities = provider_registry.capabilities(manifest.provider_name)
@@ -284,4 +305,5 @@ def override_runtime_provider(
         bundle.policy,
         configuration_digest,
         bundle.feedback_source,
+        bundle.grammar_rewriter,
     )

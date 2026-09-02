@@ -129,6 +129,22 @@ class FrameworkCompositionTests(unittest.TestCase):
         self.assertEqual(result.metadata.configuration_digest, first.configuration_digest)
         self.assertEqual(result.metadata.client_identifier, "local-demo")
 
+    def test_default_runtime_resolves_customer_creation_deterministically(self) -> None:
+        bundle = load_deployment_bundle(ROOT)
+        principal = ClientPrincipal(
+            "local-demo", "resolver", ("resolver",), "test-issuer"
+        )
+
+        result = bundle.build_framework().resolve(
+            "Please can you make sure that the custmer account gets created successfully?",
+            principal=principal,
+        )
+
+        self.assertEqual(result.domain, "customer-management")
+        self.assertEqual(result.journey, "customer_creation")
+        self.assertIsNotNone(result.confidence)
+        self.assertIsNone(result.provider_failure)
+
     def test_client_identity_changes_runtime_digest(self) -> None:
         manifest = load_framework_manifest(
             ROOT / "frameworks" / "default" / "manifest.json"

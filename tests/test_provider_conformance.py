@@ -16,6 +16,7 @@ from itirf.contracts import IntentMode
 from itirf.ports import MalformedProviderOutputError
 from itirf.ports import MalformedProviderOutputError
 from itirf.providers import MockInsuranceProvider
+from itirf import load_domain_pack, ontology_provider_configuration
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,6 +103,37 @@ class ProviderConformanceTests(unittest.TestCase):
         )
 
         self.assertEqual(results[0].business_action, "submit")
+
+    def test_mock_provider_uses_configured_customer_ontology(self) -> None:
+        pack = load_domain_pack(ROOT / "domains" / "customer-management")
+        provider = MockInsuranceProvider(**ontology_provider_configuration((pack,)))
+
+        result = provider.extract(
+            "Please make sure that the customer account gets created successfully"
+        )
+
+        self.assertEqual(result.business_action, "create")
+        self.assertEqual(result.business_object, "customer")
+        self.assertEqual(result.proposed_domain, "customer-management")
+
+    def test_mock_provider_disambiguates_configured_journey_signatures(self) -> None:
+        packs = tuple(
+            load_domain_pack(ROOT / "domains" / identifier)
+            for identifier in ("hr", "travel")
+        )
+        provider = MockInsuranceProvider(**ontology_provider_configuration(packs))
+
+        booking = provider.extract("Cancel my booking")
+        leave = provider.extract("Submit employee leave")
+
+        self.assertEqual(
+            (booking.business_action, booking.business_object, booking.proposed_domain),
+            ("cancel", "booking", "travel"),
+        )
+        self.assertEqual(
+            (leave.business_action, leave.business_object, leave.proposed_domain),
+            ("submit", "leave", "hr"),
+        )
 
     def test_recorded_provider_replays_all_modes_deterministically(self) -> None:
         provider = RecordedFixtureProvider.from_json(

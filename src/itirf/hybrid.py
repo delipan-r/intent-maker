@@ -163,6 +163,7 @@ class HybridRuntimeBundle(RuntimeBundle):
             self.challenger_bundle,
             configuration_digest=self.configuration_digest,
             feedback_source=self.feedback_source,
+            grammar_rewriter=self.grammar_rewriter,
         )
         return HybridIntentFramework(
             RuntimeBundle.build_framework(baseline),
@@ -194,5 +195,6 @@ def build_hybrid_runtime_bundle(
         policy=baseline.policy,
         configuration_digest=configuration_digest,
         feedback_source=baseline.feedback_source,
+        grammar_rewriter=baseline.grammar_rewriter,
         challenger_bundle=challenger,
     )

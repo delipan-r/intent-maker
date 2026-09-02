@@ -4,14 +4,20 @@ from itirf.contracts import (
     AmbiguityFinding,
     ExtractedIntent,
     IntentStep,
+    RewriteCandidate,
     ResolutionCandidate,
     StructuredIntent,
+    TextNormalizationResult,
 )
 from itirf.domain import DomainPack
 
 
 class IntentNormalizer(Protocol):
-    def normalize(self, value: str) -> str: ...
+    def normalize(self, value: str) -> TextNormalizationResult: ...
+
+
+class GrammarRewriter(Protocol):
+    def rewrite(self, value: str) -> RewriteCandidate | None: ...
 
 
 class DomainRanker(Protocol):

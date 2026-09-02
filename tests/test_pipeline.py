@@ -5,6 +5,7 @@ from itirf.contracts import (
     ConversionStatus,
     ExtractedIntent,
     IntentMode,
+    RewriteCandidate,
 )
 from itirf.kernel.ranking import rank_domains
 from itirf.pipeline import IntentPipeline
@@ -35,6 +36,41 @@ class StaticProvider:
         )
 
 
+class CapturingProvider:
+    def __init__(self) -> None:
+        self.received_text = ""
+        self._provider = MockInsuranceProvider()
+
+    def extract(self, text: str) -> ExtractedIntent:
+        self.received_text = text
+        return self._provider.extract(text)
+
+
+class RecordingProvider:
+    def __init__(self) -> None:
+        self.received_texts: list[str] = []
+        self._provider = MockInsuranceProvider()
+
+    def extract(self, text: str) -> ExtractedIntent:
+        self.received_texts.append(text)
+        return self._provider.extract(text)
+
+
+class StaticGrammarRewriter:
+    def __init__(self, rewritten: str) -> None:
+        self.rewritten = rewritten
+
+    def rewrite(self, value: str) -> RewriteCandidate:
+        return RewriteCandidate(self.rewritten, 0.95, "test-grammar-model")
+
+
+class FailingCandidateProvider(RecordingProvider):
+    def extract(self, text: str) -> ExtractedIntent:
+        if len(self.received_texts) == 1:
+            raise RuntimeError("candidate failed")
+        return super().extract(text)
+
+
 class IntentPipelineTests(unittest.TestCase):
     def setUp(self) -> None:
         self.pipeline = IntentPipeline(MockInsuranceProvider(), (TEST_INSURANCE_PACK,))
@@ -48,6 +84,97 @@ class IntentPipelineTests(unittest.TestCase):
         self.assertEqual(result.domain, "insurance")
         self.assertEqual(result.journey, "claim_submission")
         self.assertEqual(len(result.steps), 4)
+
+    def test_corrects_spelling_before_provider_and_preserves_original(self) -> None:
+        provider = CapturingProvider()
+        pipeline = IntentPipeline(provider, (TEST_INSURANCE_PACK,))
+
+        result = pipeline.run("Verify cleiam is created")
+
+        self.assertEqual(provider.received_text, "Verify claim is created")
+        self.assertEqual(result.source_text, "Verify cleiam is created")
+        trace = {record.stage: record for record in result.trace}
+        self.assertEqual(trace["spelling_normalization"].outcome, "CORRECTED")
+        self.assertIn(
+            "cleiam->claim:distance=2",
+            trace["spelling_normalization"].evidence,
+        )
+
+    def test_accepts_grammar_rewrite_when_canonical_extractions_agree(self) -> None:
+        provider = RecordingProvider()
+        pipeline = IntentPipeline(
+            provider,
+            (TEST_INSURANCE_PACK,),
+            grammar_rewriter=StaticGrammarRewriter(
+                "Submit a claim and verify that it is created."
+            ),
+        )
+
+        result = pipeline.run("Submit claim and verify it is created")
+
+        self.assertEqual(
+            provider.received_texts,
+            [
+                "Submit claim and verify it is created",
+                "Submit a claim and verify that it is created.",
+            ],
+        )
+        self.assertEqual(result.source_text, "Submit claim and verify it is created")
+        trace = {record.stage: record for record in result.trace}
+        self.assertEqual(trace["semantic_equivalence"].outcome, "ACCEPTED")
+
+    def test_rejects_rewrite_when_canonical_extractions_disagree(self) -> None:
+        provider = RecordingProvider()
+        pipeline = IntentPipeline(
+            provider,
+            (TEST_INSURANCE_PACK,),
+            grammar_rewriter=StaticGrammarRewriter("Cancel the claim"),
+        )
+
+        result = pipeline.run("Submit the claim")
+
+        self.assertEqual(provider.received_texts, ["Submit the claim", "Cancel the claim"])
+        trace = {record.stage: record for record in result.trace}
+        self.assertEqual(trace["semantic_equivalence"].outcome, "REJECTED")
+        self.assertEqual(
+            trace["semantic_equivalence"].references[0].value,
+            "Submit the claim",
+        )
+
+    def test_rejects_negation_change_before_second_extraction(self) -> None:
+        provider = RecordingProvider()
+        pipeline = IntentPipeline(
+            provider,
+            (TEST_INSURANCE_PACK,),
+            grammar_rewriter=StaticGrammarRewriter("Submit the claim"),
+        )
+
+        result = pipeline.run("Do not submit the claim")
+
+        self.assertEqual(provider.received_texts, ["Do not submit the claim"])
+        trace = {record.stage: record for record in result.trace}
+        self.assertEqual(trace["semantic_equivalence"].outcome, "REJECTED")
+        self.assertIn("negation_changed", trace["semantic_equivalence"].evidence)
+
+    def test_candidate_extraction_failure_keeps_baseline_result(self) -> None:
+        provider = FailingCandidateProvider()
+        pipeline = IntentPipeline(
+            provider,
+            (TEST_INSURANCE_PACK,),
+            grammar_rewriter=StaticGrammarRewriter(
+                "Submit a claim and verify that it is created."
+            ),
+        )
+
+        result = pipeline.run("Submit claim and verify it is created")
+
+        self.assertNotEqual(result.conversion_status, ConversionStatus.PROVIDER_FAILURE)
+        trace = {record.stage: record for record in result.trace}
+        self.assertEqual(trace["semantic_equivalence"].outcome, "REJECTED")
+        self.assertIn(
+            "candidate_extraction_failed:RuntimeError",
+            trace["semantic_equivalence"].evidence,
+        )
 
     def test_private_ontology_canonicalizes_business_paraphrase(self) -> None:
         result = self.pipeline.run(

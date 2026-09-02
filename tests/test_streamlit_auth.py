@@ -4,13 +4,20 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from itirf.cli import load_deployment_bundle
-from itirf import ConversionStatus, StructuredIntent
+from itirf import (
+    ConversionStatus,
+    DecisionTraceRecord,
+    ProviderFailure,
+    StructuredIntent,
+)
 from streamlit_app import (
     _authenticated_principal,
     _build_corrections,
     _development_mode,
     _load_hybrid_bundle,
+    _provider_failure_message,
     _record_active_provider,
+    _spelling_corrections,
 )
 from tests.test_cli import ROOT
 
@@ -132,6 +139,44 @@ class StreamlitAuthenticationTests(unittest.TestCase):
         self.assertEqual(
             streamlit.session_state,
             {"_itirf_active_provider": "AI semantic mapping"},
+        )
+
+    def test_spelling_corrections_are_read_from_trace(self) -> None:
+        result = StructuredIntent(
+            "Verify cleiam is created",
+            ConversionStatus.NEEDS_HUMAN_REVIEW,
+            False,
+            True,
+            None,
+            None,
+            trace=(
+                DecisionTraceRecord(
+                    1,
+                    "spelling_normalization",
+                    "CORRECTED",
+                    ("cleiam->claim:distance=2",),
+                ),
+            ),
+        )
+
+        self.assertEqual(_spelling_corrections(result), ("cleiam->claim",))
+
+    def test_provider_failure_message_exposes_reason_and_retryability(self) -> None:
+        result = StructuredIntent(
+            "Create customer",
+            ConversionStatus.PROVIDER_FAILURE,
+            False,
+            False,
+            None,
+            None,
+            provider_failure=ProviderFailure(
+                "PROVIDER_UNAVAILABLE", "model failed to load", True
+            ),
+        )
+
+        self.assertEqual(
+            _provider_failure_message(result),
+            "PROVIDER_UNAVAILABLE: model failed to load (Retryable)",
         )
 
     def test_build_corrections_omits_unchanged_and_blank_values(self) -> None:

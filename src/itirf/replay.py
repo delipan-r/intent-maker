@@ -7,6 +7,7 @@ from itirf.contracts import (
     ClientPrincipal,
     ExtractedIntent,
     StructuredIntent,
+    TextNormalizationResult,
     authorize_principal,
 )
 
@@ -22,6 +23,11 @@ class _ReplayProvider:
         if text != self.extracted.source_text:
             raise ValueError("replay source text does not match stored extraction")
         return self.extracted
+
+
+class _IdentityNormalizer:
+    def normalize(self, value: str) -> TextNormalizationResult:
+        return TextNormalizationResult(value, value)
 
 
 def replay_extraction(
@@ -53,6 +59,7 @@ def replay_extraction(
         builder.add_domain_pack(domain_pack)
     framework = (
         builder.with_policy(bundle.policy)
+        .with_normalizer(_IdentityNormalizer())
         .with_client_identifier(bundle.manifest.client_identifier)
         .with_configuration_digest(bundle.configuration_digest)
         .build()

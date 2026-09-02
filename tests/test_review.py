@@ -125,7 +125,7 @@ class ReviewLifecycleTests(unittest.TestCase):
             "test-issuer",
         )
         original = bundle.build_framework().resolve(
-            "Update insurance claim CLM-100", principal=principal
+            "Change insurance claim CLM-100", principal=principal
         )
         self.assertEqual(
             original.conversion_status, ConversionStatus.NEEDS_HUMAN_REVIEW

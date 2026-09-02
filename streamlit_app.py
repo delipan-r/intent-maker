@@ -172,6 +172,26 @@ def _record_active_provider(st, provider_name: str) -> None:
     st.session_state[_ACTIVE_PROVIDER] = provider_name
 
 
+def _spelling_corrections(result) -> tuple[str, ...]:
+    record = next(
+        (item for item in result.trace if item.stage == "spelling_normalization"),
+        None,
+    )
+    if record is None or record.outcome != "CORRECTED":
+        return ()
+    return tuple(item.split(":distance=", 1)[0] for item in record.evidence)
+
+
+def _provider_failure_message(result) -> str | None:
+    if result.provider_failure is None:
+        return None
+    retryable = "Retryable" if result.provider_failure.retryable else "Not retryable"
+    return (
+        f"{result.provider_failure.code}: {result.provider_failure.message} "
+        f"({retryable})"
+    )
+
+
 def _render_pack_builder(
     st,
     bundle,
@@ -487,6 +507,15 @@ def main() -> None:
     result = st.session_state.get("result")
     if result is not None:
         st.subheader(result.conversion_status.value)
+        failure_message = _provider_failure_message(result)
+        if failure_message is not None:
+            st.error(failure_message)
+        corrections = _spelling_corrections(result)
+        if corrections:
+            st.info(
+                "Spelling corrected for semantic mapping: "
+                + ", ".join(corrections)
+            )
         hybrid_trace = next(
             (item for item in reversed(result.trace) if item.stage == "hybrid_selection"),
             None,
@@ -503,17 +532,25 @@ def main() -> None:
             "ambiguities": result.ambiguities,
             "suggestions": [suggestion.value for suggestion in result.suggestions],
             "steps": [step.intent for step in result.steps],
+            "provider_failure": (
+                asdict(result.provider_failure)
+                if result.provider_failure is not None
+                else None
+            ),
         })
 
     case = st.session_state.get("case")
     if case is not None:
         st.subheader(f"Review {case.identifier}")
         pending = case.status == ReviewStatus.PENDING
-        reason = st.text_input("Decision reason")
+        reason = st.text_input(
+            "Decision reason", key=f"review_reason_{case.identifier}"
+        )
         corrected_source = st.text_area(
             "Corrected source text",
             value=case.result.source_text,
             disabled=not pending,
+            key=f"review_source_{case.identifier}",
             help="Refer to the client-approved requirement, user story, or test case.",
         )
         domain_options = ("",) + tuple(
@@ -528,6 +565,7 @@ def main() -> None:
                 else 0
             ),
             disabled=not pending,
+            key=f"review_domain_{case.identifier}",
             help="Refer to the approved business process and private domain manifest.",
         )
         selected_pack = next(
@@ -546,21 +584,25 @@ def main() -> None:
                 else 0
             ),
             disabled=not pending,
+            key=f"review_journey_{case.identifier}",
             help="Refer to the selected domain's approved business_journeys.json.",
         )
         corrected_action = st.text_input(
             "Corrected business action",
             disabled=not pending,
+            key=f"review_action_{case.identifier}",
             help="Refer to the journey definition and approved action aliases.",
         )
         corrected_object = st.text_input(
             "Corrected business object",
             disabled=not pending,
+            key=f"review_object_{case.identifier}",
             help="Refer to the journey definition, vocabulary, and phrases.",
         )
         corrected_outcome = st.text_area(
             "Corrected expected outcome",
             disabled=not pending,
+            key=f"review_outcome_{case.identifier}",
             help="Refer to approved acceptance criteria or the test-management record.",
         )
         corrections = _build_corrections(

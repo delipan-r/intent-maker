@@ -1,4 +1,5 @@
 from itirf.adapters.gliner2_provider import GLiNER2Provider
+from itirf.adapters.grammar_rewriter import LocalTransformersGrammarRewriter
 from itirf.adapters.ollama_provider import OllamaJsonProvider
 from itirf.adapters.ontology_candidate_provider import (
 	GLiNER2OntologyCandidateProvider,
@@ -20,6 +21,7 @@ __all__ = [
 	"InMemoryReviewRepository",
 	"JsonReviewRepository",
 	"GLiNER2Provider",
+	"LocalTransformersGrammarRewriter",
 	"GLiNER2OntologyCandidateProvider",
 	"OllamaJsonProvider",
 	"StructuredOntologyCandidateProvider",

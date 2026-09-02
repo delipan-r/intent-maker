@@ -107,7 +107,7 @@ def create_default_provider_registry() -> DefaultProviderRegistry:
 
     registry = DefaultProviderRegistry().register(
         "mock-insurance",
-        lambda: MockInsuranceProvider(),
+        lambda **configuration: MockInsuranceProvider(**configuration),
         MockInsuranceProvider.capabilities,
     )
     registry.register_lazy(

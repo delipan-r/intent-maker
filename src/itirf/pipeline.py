@@ -25,14 +25,19 @@ from itirf.contracts import (
 from itirf.domain import DomainPack
 from itirf.kernel.ambiguity import evaluate_ambiguities
 from itirf.kernel.expansion import expand_journey, resolve_steps
-from itirf.kernel.normalization import normalize_phrase, normalize_step
+from itirf.kernel.normalization import (
+    DefaultSpellingNormalizer,
+    SemanticEquivalenceGate,
+    normalize_phrase,
+    normalize_step,
+)
 from itirf.kernel.ranking import find_domain, rank_domains, rank_journeys
 from itirf.kernel.validation import validate_extraction, validate_input, validate_output
 from itirf.feedback import FeedbackAdjustment, apply_feedback
 from itirf.policy import DecisionPolicy
 from itirf.ports import IntentProvider
 from itirf.ports import MalformedProviderOutputError, ProviderError
-from itirf.ports.extensions import FeedbackSource
+from itirf.ports.extensions import FeedbackSource, GrammarRewriter, IntentNormalizer
 from itirf.version import __version__
 
 
@@ -48,6 +53,8 @@ class IntentPipeline:
         feedback_source: FeedbackSource | None = None,
         client_identifier: str = "",
         configuration_digest: str = "",
+        normalizer: IntentNormalizer | None = None,
+        grammar_rewriter: GrammarRewriter | None = None,
     ) -> None:
         self._provider = provider
         if not domain_packs:
@@ -57,6 +64,9 @@ class IntentPipeline:
         self._feedback_source = feedback_source
         self._client_identifier = client_identifier
         self._configuration_digest = configuration_digest
+        self._normalizer = normalizer or DefaultSpellingNormalizer(domain_packs)
+        self._grammar_rewriter = grammar_rewriter
+        self._semantic_gate = SemanticEquivalenceGate()
         identifiers = [domain.identifier for domain in self._domain_packs]
         if len(identifiers) != len(set(identifiers)):
             raise ValueError("domain-pack identifiers must be unique")
@@ -83,29 +93,116 @@ class IntentPipeline:
                 rule_id="validation.non_empty_input",
             )
         ]
+        preprocessing = self._normalizer.normalize(text)
+        trace.append(
+            DecisionTraceRecord(
+                sequence=2,
+                stage="spelling_normalization",
+                outcome="CORRECTED" if preprocessing.corrections else "UNCHANGED",
+                evidence=tuple(
+                    f"{correction.original}->{correction.corrected}:"
+                    f"distance={correction.edit_distance}"
+                    for correction in preprocessing.corrections
+                ),
+                rule_id="normalization.ontology_spelling",
+                references=(
+                    EvidenceReference("source_text", "original", text),
+                    EvidenceReference(
+                        "source_text", "provider_input", preprocessing.corrected_text
+                    ),
+                ),
+            )
+        )
+        rewrite = None
+        rewrite_error = ""
+        if self._grammar_rewriter is not None:
+            try:
+                rewrite = self._grammar_rewriter.rewrite(preprocessing.corrected_text)
+            except Exception as error:
+                rewrite_error = str(error) or type(error).__name__
+        rewrite_outcome = "DISABLED"
+        if self._grammar_rewriter is not None:
+            rewrite_outcome = (
+                "UNAVAILABLE"
+                if rewrite_error
+                else "PROPOSED"
+                if rewrite
+                else "UNCHANGED"
+            )
+        trace.append(
+            DecisionTraceRecord(
+                sequence=3,
+                stage="grammar_rewrite",
+                outcome=rewrite_outcome,
+                evidence=(rewrite_error,) if rewrite_error else (),
+                rule_id="normalization.grammar_rewrite",
+                references=(
+                    EvidenceReference(
+                        "source_text",
+                        "proposed_rewrite",
+                        rewrite.text if rewrite is not None else None,
+                    ),
+                ),
+            )
+        )
+        gate_violations = (
+            self._semantic_gate.violations(
+                preprocessing.corrected_text, rewrite.text
+            )
+            if rewrite is not None
+            else ()
+        )
         try:
-            extracted = self._provider.extract(text)
-            validate_extraction(extracted)
-            if (
-                capabilities is not None
-                and extracted.intent_mode not in capabilities.supported_modes
-            ):
-                raise MalformedProviderOutputError(
-                    f"provider returned unsupported mode {extracted.intent_mode.value}"
-                )
+            baseline = self._extract_and_validate(
+                preprocessing.corrected_text, capabilities
+            )
             feedback = (
-                self._feedback_source.adjustments(extracted)
+                self._feedback_source.adjustments(baseline)
                 if self._feedback_source is not None
                 else ()
             )
-            extracted = self._canonicalize_extraction(
-                extracted, active_packs, feedback
+            baseline = self._canonicalize_extraction(
+                baseline, active_packs, feedback
             )
+            extracted = baseline
+            equivalence_outcome = "SKIPPED"
+            if rewrite is not None and rewrite.text != preprocessing.corrected_text:
+                equivalence_outcome = "REJECTED"
+                if not gate_violations:
+                    try:
+                        candidate = self._extract_and_validate(
+                            rewrite.text, capabilities
+                        )
+                        candidate = self._canonicalize_extraction(
+                            candidate, active_packs, feedback
+                        )
+                    except Exception as error:
+                        gate_violations = (
+                            f"candidate_extraction_failed:{type(error).__name__}",
+                        )
+                    else:
+                        if self._extractions_agree(baseline, candidate):
+                            extracted = candidate
+                            equivalence_outcome = "ACCEPTED"
         except Exception as error:
             return self._provider_failure(text, error, trace, active_packs)
         trace.append(
             DecisionTraceRecord(
-                sequence=2,
+                sequence=4,
+                stage="semantic_equivalence",
+                outcome=equivalence_outcome,
+                evidence=gate_violations,
+                rule_id="normalization.dual_extraction_agreement",
+                references=(
+                    EvidenceReference(
+                        "source_text", "selected_provider_input", extracted.source_text
+                    ),
+                ),
+            )
+        )
+        trace.append(
+            DecisionTraceRecord(
+                sequence=5,
                 stage="extraction",
                 outcome="EXTRACTED",
                 evidence=tuple(
@@ -127,7 +224,7 @@ class IntentPipeline:
         normalized_text = normalize_phrase(extracted.source_text)
         trace.append(
             DecisionTraceRecord(
-                sequence=3,
+                sequence=6,
                 stage="normalization",
                 outcome=normalized_text,
                 evidence=(extracted.intent_mode.value,),
@@ -146,7 +243,7 @@ class IntentPipeline:
         suggestions = self._suggest_missing_fields(extracted, active_packs)
         trace.append(
             DecisionTraceRecord(
-                sequence=4,
+                sequence=7,
                 stage="suggestion_generation",
                 outcome="SUGGESTED" if suggestions else "NO_SUGGESTIONS",
                 evidence=tuple(
@@ -171,7 +268,7 @@ class IntentPipeline:
         )
         trace.append(
             DecisionTraceRecord(
-                sequence=5,
+                sequence=8,
                 stage="domain_ranking",
                 outcome=(
                     domain_candidates[0].identifier
@@ -205,7 +302,7 @@ class IntentPipeline:
         )
         trace.append(
             DecisionTraceRecord(
-                sequence=6,
+                sequence=9,
                 stage="journey_ranking",
                 outcome=(
                     journey_candidates[0].identifier
@@ -260,7 +357,7 @@ class IntentPipeline:
         )
         trace.append(
             DecisionTraceRecord(
-                sequence=7,
+                sequence=10,
                 stage="ambiguity_evaluation",
                 outcome="AMBIGUOUS" if ambiguities else "CLEAR",
                 evidence=ambiguities,
@@ -294,7 +391,7 @@ class IntentPipeline:
         )
         trace.append(
             DecisionTraceRecord(
-                sequence=8,
+                sequence=11,
                 stage="confidence_evaluation",
                 outcome=f"{overall:.4f}",
                 evidence=(
@@ -326,7 +423,7 @@ class IntentPipeline:
         warnings = policy_decision.warnings + soft_warnings
         trace.append(
             DecisionTraceRecord(
-                sequence=9,
+                sequence=12,
                 stage="policy_decision",
                 outcome=status.value,
                 evidence=policy_decision.reasons + warnings,
@@ -351,7 +448,7 @@ class IntentPipeline:
             }[extracted.intent_mode]
         trace.append(
             DecisionTraceRecord(
-                sequence=10,
+                sequence=13,
                 stage="journey_expansion",
                 outcome=expansion_outcome,
                 evidence=tuple(step.intent for step in steps),
@@ -385,7 +482,7 @@ class IntentPipeline:
 
         trace.append(
             DecisionTraceRecord(
-                sequence=11,
+                sequence=14,
                 stage="output_validation",
                 outcome="VALID",
                 evidence=(status.value,),
@@ -393,7 +490,7 @@ class IntentPipeline:
             )
         )
         result = StructuredIntent(
-            source_text=extracted.source_text,
+            source_text=text,
             conversion_status=status,
             ready_for_rag_retrieval=eligible,
             human_review_required=status == ConversionStatus.NEEDS_HUMAN_REVIEW,
@@ -439,14 +536,14 @@ class IntentPipeline:
         trace.extend(
             (
                 DecisionTraceRecord(
-                    sequence=2,
+                    sequence=len(trace) + 1,
                     stage="extraction",
                     outcome=ConversionStatus.PROVIDER_FAILURE.value,
                     evidence=(type(error).__name__, failure.message),
                     rule_id="provider.extract",
                 ),
                 DecisionTraceRecord(
-                    sequence=3,
+                    sequence=len(trace) + 2,
                     stage="output_validation",
                     outcome="VALID",
                     evidence=(ConversionStatus.PROVIDER_FAILURE.value,),
@@ -476,6 +573,40 @@ class IntentPipeline:
         )
         validate_output(result)
         return result
+
+    def _extract_and_validate(
+        self, text: str, capabilities
+    ) -> ExtractedIntent:
+        extracted = self._provider.extract(text)
+        validate_extraction(extracted)
+        if (
+            capabilities is not None
+            and extracted.intent_mode not in capabilities.supported_modes
+        ):
+            raise MalformedProviderOutputError(
+                f"provider returned unsupported mode {extracted.intent_mode.value}"
+            )
+        return extracted
+
+    @staticmethod
+    def _extractions_agree(
+        baseline: ExtractedIntent, candidate: ExtractedIntent
+    ) -> bool:
+        return all(
+            getattr(baseline, field) == getattr(candidate, field)
+            for field in (
+                "intent_mode",
+                "business_action",
+                "business_object",
+                "expected_outcome",
+                "steps",
+                "entities",
+                "preconditions",
+                "expected_results",
+                "proposed_domain",
+                "proposed_journey",
+            )
+        )
 
     def _build_metadata(
         self, domain_packs: tuple[DomainPack, ...] | None = None
