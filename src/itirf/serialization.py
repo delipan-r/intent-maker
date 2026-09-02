@@ -49,6 +49,11 @@ def _canonical(value: Any) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
+def artifact_payload_digest(value: Any, redact: bool = False) -> str:
+    payload = _primitive(value, redact)
+    return hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()
+
+
 def serialize_artifact(
     value: Any,
     artifact_type: str,
@@ -60,7 +65,7 @@ def serialize_artifact(
     if not client_identifier.strip():
         raise ValueError("artifact client identifier is required")
     payload = _primitive(value, redact)
-    digest = hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()
+    digest = artifact_payload_digest(value, redact)
     envelope = {
         "artifact_type": artifact_type,
         "artifact_version": ARTIFACT_VERSION,
