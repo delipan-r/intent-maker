@@ -1,3 +1,4 @@
+import ctypes
 import json
 import os
 import shutil
@@ -285,6 +286,46 @@ class TwoDeploymentIsolationTests(unittest.TestCase):
                     link / "artifacts.json",
                     apply=True,
                 )
+
+    @unittest.skipUnless(os.name == "nt", "Windows short-path test")
+    def test_migration_accepts_client_root_short_path_alias(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary = Path(temporary_directory)
+            deployment = temporary / "deployment"
+            self.create_deployment(deployment, "client-a")
+            bundle = load_deployment_bundle(deployment)
+            data_root = temporary / "data"
+            manager = ClientMigrationManager(
+                data_root,
+                DeploymentBinding(
+                    "client-a", "client-a", bundle.manifest.content_digest
+                ),
+                bundle.configuration_digest,
+                bundle.manifest.contract_version,
+                ClientPrincipal(
+                    "client-a", "operator", ("migration-admin",), "issuer"
+                ),
+            )
+            client_root = data_root / "client-a"
+            buffer = ctypes.create_unicode_buffer(32768)
+            length = ctypes.windll.kernel32.GetShortPathNameW(  # type: ignore[attr-defined]
+                str(client_root), buffer, len(buffer)
+            )
+            if length == 0 or length >= len(buffer):
+                self.skipTest("Windows short path is unavailable")
+            short_root = Path(buffer.value)
+            if str(short_root).casefold() == str(client_root).casefold():
+                self.skipTest("Windows 8.3 alias is not enabled for the temporary path")
+            source = temporary / "source.json"
+            source.write_text("[]", encoding="utf-8")
+
+            report = manager.migrate(
+                "artifacts",
+                source,
+                short_root / "artifacts.json",
+            )
+
+            self.assertFalse(report["applied"])
 
 
 if __name__ == "__main__":

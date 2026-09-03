@@ -44,19 +44,21 @@ class ClientMigrationManager:
 
     def _contained(self, path: str | Path) -> Path:
         candidate = Path(os.path.abspath(path))
-        try:
-            relative = candidate.relative_to(self._storage.client_root)
-        except ValueError as error:
-            raise ValueError("migration path escapes client storage namespace") from error
-        current = self._storage.client_root
-        for part in relative.parts:
-            current = current / part
+        client_root = self._storage.client_root.resolve(strict=True)
+        current = candidate
+        while True:
             if current.is_symlink():
                 raise ValueError("migration path cannot contain symlinks")
             if _is_junction(current):
                 raise ValueError("migration path cannot contain junctions")
+            if current.resolve() == client_root:
+                break
+            parent = current.parent
+            if parent == current:
+                raise ValueError("migration path escapes client storage namespace")
+            current = parent
         resolved = candidate.resolve()
-        if not resolved.is_relative_to(self._storage.client_root):
+        if not resolved.is_relative_to(client_root):
             raise ValueError("migration path escapes client storage namespace")
         return resolved
 
