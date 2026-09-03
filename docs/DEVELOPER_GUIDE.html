@@ -587,12 +587,16 @@ match result.conversion_status:
 <td>Framework, provider, domain, policy, contract, and digest provenance.</td>
 </tr>
 <tr>
+<td><code>eligible_for_automation</code></td>
+<td>Computed, technology-neutral downstream eligibility property.</td>
+</tr>
+<tr>
 <td><code>ready_for_rag_retrieval</code></td>
-<td>Whether downstream retrieval is permitted.</td>
+<td>Serialized compatibility field underlying <code>eligible_for_automation</code>; planned for removal in contract 2.0.</td>
 </tr>
 <tr>
 <td><code>phase2_handoff</code></td>
-<td>Nested downstream eligibility data; it is not exported as a separate UI artifact.</td>
+<td>Deprecated nested compatibility data; planned for removal in contract 2.0.</td>
 </tr>
 <tr>
 <td><code>provider_failure</code></td>
@@ -933,6 +937,35 @@ exports = ArtifactExportService(
 )
 full_json = exports.export_structured_intent(&quot;case-123-result&quot;, result)
 </code></pre>
+<p>The structured-intent artifact is the canonical governed record. Build a
+compact, non-persisted automation brief when handing an eligible result to a
+repository-aware retriever or automation generator:</p>
+<pre><code class="language-python">from dataclasses import asdict
+import json
+
+from itirf import create_automation_brief
+
+brief = create_automation_brief(
+    result,
+    &quot;case-123-result&quot;,
+    redact_entity_values=True,
+)
+generator_payload = json.dumps(asdict(brief), indent=2)
+</code></pre>
+<p>The brief contains only the source artifact identifier and integrity digest,
+contract and configuration binding, domain, journey, steps, entities,
+preconditions, expected results, and warnings. It deliberately excludes source
+text, candidates, confidence calculations, decision traces, and the legacy
+<code>phase2_handoff</code>. The source digest equals the integrity digest of the canonical
+unredacted structured-intent payload, allowing generated code and validation
+evidence to be traced back to the exact governed input.</p>
+<p><code>create_automation_brief</code> rejects results that are not eligible for automation.
+Entity values are included by default; use <code>redact_entity_values=True</code> whenever
+the downstream generator does not require those values or its data policy does
+not permit them.</p>
+<p>Standalone <code>phase2_handoff</code> serialization remains readable for compatibility
+but is deprecated. New integrations must export one structured-intent artifact
+and derive an automation brief at the consumer boundary.</p>
 <p>Use redaction before exporting artifacts outside the source system. Redaction
 removes source text and entity or evidence values; confirm the resulting
 artifact against the receiving system's data policy.</p>
@@ -1245,6 +1278,7 @@ python -m unittest tests.test_ontology_review tests.test_pack_compiler tests.tes
 </code></pre>
 <p>Live providers are opt-in:</p>
 <pre><code class="language-powershell">$env:ITIRF_RUN_LIVE_TESTS = &quot;1&quot;
+$env:ITIRF_LIVE_PROVIDERS = &quot;ollama&quot;              # openai, ollama, or gliner2
 $env:OPENAI_API_KEY = &quot;...&quot;                       # only when testing OpenAI
 $env:ITIRF_OPENAI_MODEL = &quot;gpt-4.1-mini&quot;          # optional
 $env:ITIRF_OLLAMA_MODEL = &quot;llama3.2&quot;              # optional
@@ -1253,7 +1287,26 @@ $env:ITIRF_GLINER2_MODEL = &quot;fastino/gliner2-base-v1&quot;  # optional
 python -m unittest tests.test_provider_live_integration -v
 </code></pre>
 <p>Live calls may incur API cost or download large models. Missing prerequisites
-are skipped; configured but failing services cause test failures.</p>
+are skipped; configured but failing services cause test failures. Select one
+provider at a time with <code>ITIRF_LIVE_PROVIDERS</code> so unrelated credentials and
+services are not required.</p>
+<p>For auditable certification, use the runner rather than treating a skipped test
+as evidence:</p>
+<pre><code class="language-powershell"># No cloud secret required; Ollama must already be running locally.
+$env:ITIRF_OLLAMA_BASE_URL = &quot;http://localhost:11434&quot;
+python tools/run_live_certification.py ollama --model llama3.2 `
+    --endpoint $env:ITIRF_OLLAMA_BASE_URL --output ollama-certification.json
+
+# OpenAI remains optional and fails closed when OPENAI_API_KEY is absent.
+python tools/run_live_certification.py openai --model gpt-4.1-mini `
+    --endpoint https://api.openai.com/v1 --output openai-certification.json
+</code></pre>
+<p>The manually dispatched <strong>Local model certification</strong> GitHub workflow installs
+and tests either GLiNER2 or the real transformer grammar stack, then retains a
+credential-free JSON evidence artifact. Supply an immutable grammar-model
+revision for release evidence. GLiNER2 model revision pinning is not exposed by
+the current adapter, so record the repository identifier and resolved runtime
+version in deployment evidence.</p>
 <h2 id="16-extension-points">16. Extension Points<a class="headerlink" href="#16-extension-points" title="Permanent link">&para;</a></h2>
 <p>Protocols under <code>itirf.ports</code> support replacement implementations for:</p>
 <ul>

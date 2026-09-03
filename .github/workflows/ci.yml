@@ -63,3 +63,31 @@ jobs:
         with:
           name: distributions
           path: dist/*
+
+  windows-quick-start:
+    name: Windows quick start
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install editable package
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --upgrade pip
+          .\.venv\Scripts\python.exe -m pip install -e .
+      - name: Run documented quick start
+        run: |
+          $domain = .\.venv\Scripts\itirf.exe validate-domain domains/insurance | ConvertFrom-Json
+          if ($domain.identifier -ne "insurance" -or -not $domain.version) { throw "domain validation failed" }
+          $result = .\.venv\Scripts\python.exe app.py "Verify insurance claim submission is successful" | ConvertFrom-Json
+          $intent = if ($null -ne $result.structured_intent) { $result.structured_intent } else { $result }
+          if ($null -eq $intent.conversion_status) { throw "example output is invalid" }
+      - name: Check README contracts
+        run: .\.venv\Scripts\python.exe -m unittest tests.test_readme -v
+      - name: Check Windows storage boundaries
+        run: >-
+          .\.venv\Scripts\python.exe -m unittest
+          tests.test_storage tests.test_isolation tests.test_isolation_e2e -v

@@ -1,5 +1,7 @@
 import json
+import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -237,6 +239,46 @@ class TwoDeploymentIsolationTests(unittest.TestCase):
             source = temporary / "source.json"
             source.write_text("[]", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "symlink|escapes"):
+                manager.migrate(
+                    "artifacts",
+                    source,
+                    link / "artifacts.json",
+                    apply=True,
+                )
+
+    @unittest.skipUnless(os.name == "nt", "Windows junction test")
+    def test_migration_rejects_junction_destination_component(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary = Path(temporary_directory)
+            deployment = temporary / "deployment"
+            self.create_deployment(deployment, "client-a")
+            bundle = load_deployment_bundle(deployment)
+            data_root = temporary / "data"
+            manager = ClientMigrationManager(
+                data_root,
+                DeploymentBinding(
+                    "client-a", "client-a", bundle.manifest.content_digest
+                ),
+                bundle.configuration_digest,
+                bundle.manifest.contract_version,
+                ClientPrincipal(
+                    "client-a", "operator", ("migration-admin",), "issuer"
+                ),
+            )
+            outside = temporary / "outside"
+            outside.mkdir()
+            link = data_root / "client-a" / "linked"
+            result = subprocess.run(
+                ["cmd", "/c", "mklink", "/J", str(link), str(outside)],
+                capture_output=True,
+                text=True,
+            )
+            if result.returncode != 0:
+                self.skipTest(f"directory junctions unavailable: {result.stderr}")
+            source = temporary / "source.json"
+            source.write_text("[]", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "junction"):
                 manager.migrate(
                     "artifacts",
                     source,

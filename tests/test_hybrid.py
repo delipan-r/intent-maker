@@ -1,4 +1,5 @@
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
 from itirf import (
@@ -134,6 +135,58 @@ class HybridResolverTests(unittest.TestCase):
         )
 
         self.assertNotEqual(first.configuration_digest, second.configuration_digest)
+
+    def test_concurrent_challenger_rescue_is_consistent(self) -> None:
+        hybrid = self.hybrid(
+            self.provider("unknown", "unknown", 0.60),
+            self.provider("submit", "claim", 0.90),
+        ).build_framework()
+
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            results = tuple(
+                executor.map(
+                    lambda _: hybrid.resolve(
+                        "Verify insurance claim submission is successful",
+                        principal=self.principal,
+                    ),
+                    range(32),
+                )
+            )
+
+        self.assertTrue(all(result.journey == "claim_submission" for result in results))
+        self.assertTrue(all(result.trace[-1].outcome == "FALLBACK_SELECTED" for result in results))
+        self.assertEqual(
+            {result.metadata.configuration_digest for result in results},  # type: ignore[union-attr]
+            {hybrid.configuration_digest},
+        )
+
+    def test_concurrent_challenger_failure_preserves_baseline(self) -> None:
+        hybrid = self.hybrid(
+            self.provider("unknown", "unknown", 0.60),
+            FailingProvider(),
+        ).build_framework()
+
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            results = tuple(
+                executor.map(
+                    lambda _: hybrid.resolve(
+                        "Verify insurance claim submission is successful",
+                        principal=self.principal,
+                    ),
+                    range(32),
+                )
+            )
+
+        self.assertTrue(
+            all(
+                result.conversion_status == ConversionStatus.NEEDS_HUMAN_REVIEW
+                for result in results
+            )
+        )
+        self.assertTrue(all(result.trace[-1].outcome == "PRIMARY_SELECTED" for result in results))
+        self.assertTrue(
+            all("provider failed" in result.trace[-1].evidence[0] for result in results)
+        )
 
 
 if __name__ == "__main__":

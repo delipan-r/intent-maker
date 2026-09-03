@@ -98,27 +98,52 @@ be reviewed against the owning organization's approved business sources.
 ## Requirements
 
 - Python 3.12 or newer;
-- PowerShell commands below assume Windows;
-- optional provider and UI dependencies are installed through project extras;
+- PowerShell and POSIX shell commands are provided below;
+- optional provider, authoring, documentation, and UI dependencies are installed
+    through project extras;
 - live OpenAI, Ollama, and GLiNER2 use must be enabled and configured separately.
 
 ## Quick Start
 
-Create an environment, install the package, and validate a domain:
+Create an environment, install the package, and validate a domain.
+
+### Windows PowerShell
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\itirf.exe validate-domain domains/insurance
-```
-
-Run the included deterministic example:
-
-```powershell
-$env:PYTHONPATH = "$PWD\src"
 .\.venv\Scripts\python.exe app.py "Verify insurance claim submission is successful"
 ```
+
+### Linux and macOS
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e .
+.venv/bin/itirf validate-domain domains/insurance
+.venv/bin/python app.py "Verify insurance claim submission is successful"
+```
+
+Successful validation prints JSON containing the pack identifier and version
+and exits with status `0`. The deterministic example prints structured-intent
+JSON and does not make a network request.
+
+### Optional Extras
+
+| Extra | Install when you need |
+| --- | --- |
+| `review-ui` | The Streamlit review application |
+| `gliner2` | Local GLiNER2 extraction and model loading |
+| `grammar-rewrite` | Local transformer-based grammar rewriting |
+| `domain-authoring` | Source ingestion and private-pack draft authoring |
+| `docs` | HTML guide and presentation generation |
+
+Install one or more extras with `python -m pip install -e
+".[review-ui,domain-authoring]"`. OpenAI and Ollama providers use runtime HTTP
+configuration and do not require a project extra.
 
 ### Review UI
 
@@ -158,7 +183,10 @@ There is no unauthenticated fallback. In production, users sign in through the
 deployment's OIDC identity provider; the proxy supplies the bearer token and
 the application validates its client identity, subject, and roles. Production
 does not use `ITIRF_DEV_BEARER_TOKEN` or expose the development strategy
-selector.
+selector. Production startup requires `ITIRF_DEPLOYMENT_ROOT`,
+`ITIRF_DATA_ROOT`, `ITIRF_OIDC_ISSUER`, `ITIRF_OIDC_AUDIENCE`, and
+`ITIRF_OIDC_JWKS_URL`. See [Client Isolation](docs/CLIENT_ISOLATION.md) for the
+deployment and identity boundary.
 
 ## Provider Options
 
@@ -192,17 +220,19 @@ framework = (
 
 result = framework.resolve("Submit an insurance claim")
 
-match result.conversion_status:
-    case ConversionStatus.PASSED | ConversionStatus.PASSED_WITH_WARNING:
-        consume(result)
-    case ConversionStatus.NEEDS_HUMAN_REVIEW:
-        create_review_case(result)
-    case ConversionStatus.PROVIDER_FAILURE:
-        handle_provider_failure(result.provider_failure)
+print(f"status: {result.conversion_status.value}")
+if result.conversion_status is ConversionStatus.PROVIDER_FAILURE:
+    print(f"provider failure: {result.provider_failure}")
+else:
+    print(f"domain: {result.domain}")
+    print(f"journey: {result.journey}")
+    print(f"human review required: {result.human_review_required}")
 ```
 
-For multi-domain, manifest-based, request-context, and custom-provider examples,
-see the [Developer Guide](docs/DEVELOPER_GUIDE.md).
+This standalone builder is suitable for learning and deterministic local use.
+Production integrations should use a deployment-bound manifest and verified
+`ClientPrincipal`. For multi-domain, deployment-bound, request-context, and
+custom-provider examples, see the [Developer Guide](docs/DEVELOPER_GUIDE.md).
 
 ## Result Statuses
 
@@ -237,7 +267,43 @@ $env:PYTHONPATH = "$PWD\src"
 
 Live provider tests are opt-in through `ITIRF_RUN_LIVE_TESTS=1`; see the
 [Developer Guide](docs/DEVELOPER_GUIDE.md) before enabling network calls or
-model downloads.
+model downloads. Use `ITIRF_LIVE_PROVIDERS` to select only `openai`, `ollama`,
+or `gliner2`. OpenAI is skipped without `OPENAI_API_KEY` and is not considered
+certified unless its credential-gated test passes; no OpenAI secret is required
+for normal development or release configurations that do not claim it.
+
+## CLI Overview
+
+The CLI groups commands by operational purpose:
+
+| Purpose | Commands |
+| --- | --- |
+| Configuration and quality | `validate-domain`, `validate-policy`, `validate-manifest`, `run-fixtures`, `evaluate` |
+| Analysis and replay | `benchmark`, `replay`, `diff` |
+| Operations and governance | `migrate-client-data`, `rollback-client-data`, `validate-release-evidence` |
+| Private-pack lifecycle | `pack-draft-create`, `pack-draft-extract`, `pack-draft-import-proposals-json`, `pack-draft-import-definition`, `pack-draft-import-definition-json`, `pack-draft-approve`, `pack-draft-validate`, `pack-draft-status`, `pack-draft-publish`, `pack-rollback` |
+
+Run `itirf --help` for command discovery. There is no `itirf resolve` command;
+use the SDK, `app.py`, or the Streamlit application for new raw-text
+resolutions. Deployment-bound operations require the roots and operator context
+described in the [CLI reference](docs/DEVELOPER_GUIDE.md#12-cli-reference).
+
+## Upcoming Automation Integration
+
+> The APIs in this section are implemented on the unreleased development
+> branch and are not part of the tagged `0.9.0` release.
+
+The complete structured-intent JSON remains the governed audit artifact.
+Downstream RAG or automation generators should consume a compact brief derived
+with `create_automation_brief(result, artifact_id)`. The brief carries the
+approved domain, journey, steps, entities, preconditions, expected results, and
+source integrity digest without copying ranking candidates or the decision
+trace. Ineligible results are rejected before generation.
+
+The older `phase2_handoff` payload and `ready_for_rag_retrieval` field remain in
+contract `1.6.0` for compatibility. New code should use the computed
+`eligible_for_automation` property and the derived automation brief. The legacy
+fields are planned for removal in contract `2.0.0`.
 
 ## Current Limitations
 
@@ -263,6 +329,12 @@ model downloads.
 - [Migration Guide](docs/MIGRATIONS.md): stored-artifact migrations.
 - [Traceability Matrix](docs/TRACEABILITY.md): requirements mapped to tests.
 - [Changelog](CHANGELOG.md): version history.
+
+For installation or command failures, first run `python -m pip check` and
+`itirf --help`. Missing Streamlit, GLiNER2, transformer, or source-document
+dependencies usually indicate that the corresponding optional extra was not
+installed. Configuration and authentication failures are fail-closed; consult
+the Developer Guide troubleshooting section rather than bypassing validation.
 
 ## Repository Safety
 

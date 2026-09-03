@@ -7,13 +7,24 @@ from itirf.contracts import ExtractedIntent
 
 
 LIVE_ENABLED = os.getenv("ITIRF_RUN_LIVE_TESTS") == "1"
+LIVE_PROVIDERS = frozenset(
+    provider.strip().casefold()
+    for provider in os.getenv(
+        "ITIRF_LIVE_PROVIDERS", "openai,ollama,gliner2"
+    ).split(",")
+    if provider.strip()
+)
 
 
-def require_live(test: object) -> object:
-    return unittest.skipUnless(
-        LIVE_ENABLED,
-        "set ITIRF_RUN_LIVE_TESTS=1 to enable external provider calls",
-    )(test)
+def require_live_provider(name: str):
+    def decorate(test: object) -> object:
+        return unittest.skipUnless(
+            LIVE_ENABLED and name in LIVE_PROVIDERS,
+            f"set ITIRF_RUN_LIVE_TESTS=1 and select {name!r} in "
+            "ITIRF_LIVE_PROVIDERS",
+        )(test)
+
+    return decorate
 
 
 class LiveProviderIntegrationTests(unittest.TestCase):
@@ -23,7 +34,7 @@ class LiveProviderIntegrationTests(unittest.TestCase):
         self.assertLessEqual(result.confidence, 1.0)
         self.assertTrue(result.business_action or result.business_object)
 
-    @require_live
+    @require_live_provider("openai")
     @unittest.skipUnless(
         os.getenv("OPENAI_API_KEY"),
         "OPENAI_API_KEY is required for the live OpenAI test",
@@ -37,7 +48,7 @@ class LiveProviderIntegrationTests(unittest.TestCase):
 
         self.assert_valid_intent(provider.extract("Book a flight"))
 
-    @require_live
+    @require_live_provider("ollama")
     def test_ollama_actual_server_and_model(self) -> None:
         provider = OllamaJsonProvider(
             model=os.getenv("ITIRF_OLLAMA_MODEL", "llama3.2"),
@@ -46,7 +57,7 @@ class LiveProviderIntegrationTests(unittest.TestCase):
 
         self.assert_valid_intent(provider.extract("Book a hotel"))
 
-    @require_live
+    @require_live_provider("gliner2")
     @unittest.skipUnless(
         importlib.util.find_spec("gliner2") is not None,
         "install gliner2 to validate its actual runtime and model API",

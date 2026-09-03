@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
+import re
 from typing import Any, Mapping
 
 
@@ -32,6 +34,28 @@ def _digest(value: Mapping[str, Any], field: str) -> str:
 def _required_true(value: Mapping[str, Any], field: str) -> None:
     if value.get(field) is not True:
         raise ValueError(f"release evidence {field} must be true")
+
+
+def _timestamp(value: Mapping[str, Any], field: str) -> str:
+    item = _required_text(value, field)
+    if not re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})",
+        item,
+    ):
+        raise ValueError(
+            f"release evidence {field} must be an RFC 3339 timestamp"
+        )
+    try:
+        parsed = datetime.fromisoformat(item.replace("Z", "+00:00"))
+    except ValueError as error:
+        raise ValueError(
+            f"release evidence {field} must be an RFC 3339 timestamp"
+        ) from error
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError(
+            f"release evidence {field} must include a timezone offset"
+        )
+    return item
 
 
 @dataclass(frozen=True)
@@ -80,7 +104,7 @@ def validate_production_release_evidence(
     storage_adapter = _required_text(storage, "adapter")
     _required_true(storage, "encryption_at_rest")
     _required_true(storage, "backup_restore_tested")
-    _required_text(storage, "tested_at")
+    _timestamp(storage, "tested_at")
 
     canary = _mapping(value.get("canary"), "canary")
     _exact_fields(
@@ -90,7 +114,7 @@ def validate_production_release_evidence(
     )
     _required_true(canary, "completed")
     _required_true(canary, "rollback_rehearsed")
-    _required_text(canary, "completed_at")
+    _timestamp(canary, "completed_at")
     canary_digest = _digest(canary, "report_digest")
 
     acceptance = _mapping(value.get("client_acceptance"), "client_acceptance")
@@ -101,7 +125,7 @@ def validate_production_release_evidence(
     )
     _required_true(acceptance, "accepted")
     accepted_by = _required_text(acceptance, "accepted_by")
-    _required_text(acceptance, "accepted_at")
+    _timestamp(acceptance, "accepted_at")
 
     security = _mapping(value.get("security_review"), "security_review")
     _exact_fields(
@@ -120,7 +144,7 @@ def validate_production_release_evidence(
     _required_true(security, "completed")
     _required_true(security, "independent")
     reviewer = _required_text(security, "reviewer")
-    _required_text(security, "completed_at")
+    _timestamp(security, "completed_at")
     security_digest = _digest(security, "report_digest")
     if security.get("unresolved_high") != 0 or security.get("unresolved_critical") != 0:
         raise ValueError("production release has unresolved high or critical findings")

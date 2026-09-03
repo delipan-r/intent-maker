@@ -60,6 +60,18 @@ class ReleaseConformanceTests(unittest.TestCase):
         self.assertIn("pyproject-build", workflow)
         self.assertIn("streamlit.testing.v1", workflow)
 
+    def test_optional_certification_and_windows_security_are_wired(self) -> None:
+        ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(
+            encoding="utf-8"
+        )
+        certification = (
+            ROOT / ".github" / "workflows" / "local-model-certification.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn("windows-latest", ci)
+        self.assertIn("tests.test_isolation_e2e", ci)
+        self.assertIn("tools/run_live_certification.py", certification)
+        self.assertIn("actions/upload-artifact@v4", certification)
+
     def test_distribution_configuration_contains_no_domain_data(self) -> None:
         configuration = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         self.assertNotIn("data/insurance", configuration)

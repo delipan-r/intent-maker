@@ -57,6 +57,52 @@ class ProductionGovernanceTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             validate_production_release_evidence(self.evidence(), "client-b")
 
+    def test_partial_and_malformed_evidence_fails_closed(self) -> None:
+        cases = {
+            "unsupported schema": ("schema_version", "2.0"),
+            "missing storage": ("production_storage", None),
+            "string boolean": ("production_storage.encryption_at_rest", "true"),
+            "incomplete canary": ("canary.completed", False),
+            "rollback not rehearsed": ("canary.rollback_rehearsed", False),
+            "missing accepter": ("client_acceptance.accepted_by", None),
+            "dependent review": ("security_review.independent", False),
+            "invalid digest length": ("canary.report_digest", "a" * 63),
+            "invalid digest characters": ("security_review.report_digest", "g" * 64),
+            "unresolved critical": ("security_review.unresolved_critical", 1),
+        }
+        for name, (path, replacement) in cases.items():
+            with self.subTest(name=name):
+                evidence = copy.deepcopy(self.evidence())
+                container = evidence
+                parts = path.split(".")
+                for part in parts[:-1]:
+                    container = container[part]
+                if replacement is None and len(parts) == 1:
+                    del container[parts[-1]]
+                else:
+                    container[parts[-1]] = replacement
+                with self.assertRaises((TypeError, ValueError)):
+                    validate_production_release_evidence(evidence, "client-a")
+
+    def test_timestamps_must_be_rfc3339_with_timezone(self) -> None:
+        for timestamp in (
+            "not-a-date",
+            "2026-08-20T00:00:00",
+            "2026-08-20 00:00:00+00:00",
+            "",
+        ):
+            with self.subTest(timestamp=timestamp):
+                evidence = self.evidence()
+                evidence["canary"]["completed_at"] = timestamp
+                with self.assertRaisesRegex(ValueError, "timestamp|timezone|required"):
+                    validate_production_release_evidence(evidence, "client-a")
+
+    def test_extra_nested_field_is_rejected(self) -> None:
+        evidence = self.evidence()
+        evidence["canary"]["unverified_note"] = "ignored"
+        with self.assertRaisesRegex(ValueError, "fields are invalid"):
+            validate_production_release_evidence(evidence, "client-a")
+
 
 if __name__ == "__main__":
     unittest.main()

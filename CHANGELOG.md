@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Added a compact, derived `AutomationBrief` contract for repository-aware RAG
+  and automation generators, bound to the canonical structured-intent payload
+  digest and supporting entity-value redaction.
+- Added the technology-neutral `eligible_for_automation` property while
+  retaining `ready_for_rag_retrieval` and `phase2_handoff` for contract 1.6
+  compatibility.
+
 ## 0.9.0 - 2026-08-20
 
 - Added fail-closed client isolation with validated principals and deployment

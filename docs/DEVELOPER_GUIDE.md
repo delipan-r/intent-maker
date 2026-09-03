@@ -332,8 +332,9 @@ Important `StructuredIntent` fields include:
 | `suggestions` | Ranked alternatives for missing or uncertain fields. |
 | `trace` | Ordered rule outcomes and evidence for audit or diagnosis. |
 | `metadata` | Framework, provider, domain, policy, contract, and digest provenance. |
-| `ready_for_rag_retrieval` | Whether downstream retrieval is permitted. |
-| `phase2_handoff` | Nested downstream eligibility data; it is not exported as a separate UI artifact. |
+| `eligible_for_automation` | Computed, technology-neutral downstream eligibility property. |
+| `ready_for_rag_retrieval` | Serialized compatibility field underlying `eligible_for_automation`; planned for removal in contract 2.0. |
+| `phase2_handoff` | Deprecated nested compatibility data; planned for removal in contract 2.0. |
 | `provider_failure` | Typed provider failure details when extraction failed. |
 
 Do not treat the overall confidence score as the only acceptance rule. Policy
@@ -660,6 +661,41 @@ exports = ArtifactExportService(
 full_json = exports.export_structured_intent("case-123-result", result)
 ```
 
+The structured-intent artifact is the canonical governed record. Build a
+compact, non-persisted automation brief when handing an eligible result to a
+repository-aware retriever or automation generator:
+
+```python
+from dataclasses import asdict
+import json
+
+from itirf import create_automation_brief
+
+brief = create_automation_brief(
+    result,
+    "case-123-result",
+    redact_entity_values=True,
+)
+generator_payload = json.dumps(asdict(brief), indent=2)
+```
+
+The brief contains only the source artifact identifier and integrity digest,
+contract and configuration binding, domain, journey, steps, entities,
+preconditions, expected results, and warnings. It deliberately excludes source
+text, candidates, confidence calculations, decision traces, and the legacy
+`phase2_handoff`. The source digest equals the integrity digest of the canonical
+unredacted structured-intent payload, allowing generated code and validation
+evidence to be traced back to the exact governed input.
+
+`create_automation_brief` rejects results that are not eligible for automation.
+Entity values are included by default; use `redact_entity_values=True` whenever
+the downstream generator does not require those values or its data policy does
+not permit them.
+
+Standalone `phase2_handoff` serialization remains readable for compatibility
+but is deprecated. New integrations must export one structured-intent artifact
+and derive an automation brief at the consumer boundary.
+
 Use redaction before exporting artifacts outside the source system. Redaction
 removes source text and entity or evidence values; confirm the resulting
 artifact against the receiving system's data policy.
@@ -939,6 +975,7 @@ Live providers are opt-in:
 
 ```powershell
 $env:ITIRF_RUN_LIVE_TESTS = "1"
+$env:ITIRF_LIVE_PROVIDERS = "ollama"              # openai, ollama, or gliner2
 $env:OPENAI_API_KEY = "..."                       # only when testing OpenAI
 $env:ITIRF_OPENAI_MODEL = "gpt-4.1-mini"          # optional
 $env:ITIRF_OLLAMA_MODEL = "llama3.2"              # optional
@@ -948,7 +985,30 @@ python -m unittest tests.test_provider_live_integration -v
 ```
 
 Live calls may incur API cost or download large models. Missing prerequisites
-are skipped; configured but failing services cause test failures.
+are skipped; configured but failing services cause test failures. Select one
+provider at a time with `ITIRF_LIVE_PROVIDERS` so unrelated credentials and
+services are not required.
+
+For auditable certification, use the runner rather than treating a skipped test
+as evidence:
+
+```powershell
+# No cloud secret required; Ollama must already be running locally.
+$env:ITIRF_OLLAMA_BASE_URL = "http://localhost:11434"
+python tools/run_live_certification.py ollama --model llama3.2 `
+    --endpoint $env:ITIRF_OLLAMA_BASE_URL --output ollama-certification.json
+
+# OpenAI remains optional and fails closed when OPENAI_API_KEY is absent.
+python tools/run_live_certification.py openai --model gpt-4.1-mini `
+    --endpoint https://api.openai.com/v1 --output openai-certification.json
+```
+
+The manually dispatched **Local model certification** GitHub workflow installs
+and tests either GLiNER2 or the real transformer grammar stack, then retains a
+credential-free JSON evidence artifact. Supply an immutable grammar-model
+revision for release evidence. GLiNER2 model revision pinning is not exposed by
+the current adapter, so record the repository identifier and resolved runtime
+version in deployment evidence.
 
 ## 16. Extension Points
 

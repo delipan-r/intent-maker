@@ -1,3 +1,5 @@
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -64,6 +66,25 @@ class ClientStorageTests(unittest.TestCase):
             except OSError as error:
                 self.skipTest(f"directory symlinks unavailable: {error}")
             with self.assertRaisesRegex(ValueError, "symlink"):
+                ClientStorageFactory(
+                    root,
+                    DeploymentBinding("client-a", "client-a", "a" * 64),
+                )
+
+    @unittest.skipUnless(os.name == "nt", "Windows junction test")
+    def test_factory_rejects_namespace_junction(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            target = root / "client-b"
+            target.mkdir()
+            result = subprocess.run(
+                ["cmd", "/c", "mklink", "/J", str(root / "client-a"), str(target)],
+                capture_output=True,
+                text=True,
+            )
+            if result.returncode != 0:
+                self.skipTest(f"directory junctions unavailable: {result.stderr}")
+            with self.assertRaisesRegex(ValueError, "junction"):
                 ClientStorageFactory(
                     root,
                     DeploymentBinding("client-a", "client-a", "a" * 64),

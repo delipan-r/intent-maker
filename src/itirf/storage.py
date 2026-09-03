@@ -12,6 +12,11 @@ from itirf.pack_builder import JsonPackDraftRepository
 from itirf.sqlite_storage import SqliteClientStore
 
 
+def _is_junction(path: Path) -> bool:
+    is_junction = getattr(path, "is_junction", None)
+    return bool(is_junction and is_junction())
+
+
 class ClientStorageFactory:
     def __init__(self, data_root: str | Path, binding: DeploymentBinding) -> None:
         root = Path(data_root).resolve()
@@ -20,6 +25,8 @@ class ClientStorageFactory:
         namespace_path = root / binding.storage_namespace
         if namespace_path.is_symlink():
             raise ValueError("client storage namespace cannot be a symlink")
+        if _is_junction(namespace_path):
+            raise ValueError("client storage namespace cannot be a junction")
         client_root = namespace_path.resolve()
         if not client_root.is_relative_to(root):
             raise ValueError("client storage escapes deployment data root")

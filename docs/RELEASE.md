@@ -20,7 +20,11 @@ The preview is releasable only when all gates pass:
   unresolved critical, high, medium, or low repository-controlled findings.
 
 Live OpenAI and Ollama validation is required only for a release claiming those
-deployments as verified. Record model, endpoint/runtime version, date, and result.
+deployments as verified. A skipped test is not certification. Run
+`tools/run_live_certification.py` in the approved environment and retain its
+credential-free evidence together with the endpoint/runtime version. OpenAI is
+not a verified deployment when `OPENAI_API_KEY` is unavailable; this does not
+block releases that do not claim OpenAI support.
 
 ## 1.0.0 Readiness
 
