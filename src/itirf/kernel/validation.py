@@ -17,12 +17,12 @@ def validate_output(result: StructuredIntent) -> None:
         ConversionStatus.PASSED,
         ConversionStatus.PASSED_WITH_WARNING,
     }
-    if result.ready_for_rag_retrieval != eligible:
-        raise ValueError("RAG eligibility is inconsistent with conversion status")
+    if result.eligible_for_automation != eligible:
+        raise ValueError("automation eligibility is inconsistent with conversion status")
     expected_review = result.conversion_status == ConversionStatus.NEEDS_HUMAN_REVIEW
     if result.human_review_required != expected_review:
         raise ValueError("review requirement is inconsistent with conversion status")
     if result.phase2_handoff is None:
         raise ValueError("Phase 2 handoff contract is required")
-    if result.phase2_handoff.eligible != result.ready_for_rag_retrieval:
+    if result.phase2_handoff.eligible != result.eligible_for_automation:
         raise ValueError("Phase 2 handoff eligibility is inconsistent")

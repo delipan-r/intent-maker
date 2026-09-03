@@ -5,7 +5,13 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from itirf import IntentFrameworkBuilder, load_domain_pack, load_policy_pack
+from itirf import (
+    IntentFrameworkBuilder,
+    artifact_payload_digest,
+    create_automation_brief,
+    load_domain_pack,
+    load_policy_pack,
+)
 from itirf.adapters import create_default_provider_registry
 
 
@@ -24,7 +30,21 @@ def main() -> None:
         .build()
     )
     result = framework.resolve(args.test_case)
-    print(json.dumps(asdict(result), indent=2))
+    source_digest = artifact_payload_digest(result)
+    brief = (
+        create_automation_brief(result, f"cli-{source_digest[:12]}")
+        if result.eligible_for_automation
+        else None
+    )
+    print(
+        json.dumps(
+            {
+                "structured_intent": asdict(result),
+                "automation_brief": asdict(brief) if brief is not None else None,
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

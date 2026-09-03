@@ -162,7 +162,7 @@ class ReviewService:
             self._principal,
             (domain,) if domain else None,
         )
-        if not final_result.ready_for_rag_retrieval:
+        if not final_result.eligible_for_automation:
             raise ValueError("approved corrections did not produce an eligible result")
         if domain and final_result.domain != domain:
             raise ValueError("resolved domain does not match approved correction")

@@ -64,6 +64,10 @@ class SerializationTests(unittest.TestCase):
         serialized = serialize_structured_intent(result, redact=True)
         self.assertNotIn("secret text", serialized)
         self.assertIn("[REDACTED]", serialized)
+        self.assertEqual(
+            deserialize_structured_intent(serialized, "local-demo").source_text,
+            "[REDACTED]",
+        )
 
     def test_structured_intent_round_trips(self) -> None:
         serialized = serialize_structured_intent(self.review_case().result)
